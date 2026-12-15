@@ -25,19 +25,26 @@
 - 主人移动时按距离切换走路/小跑/疾跑；回床或休息时暂停跟随
 - 游泳时稳定泳姿，主人上岸后女仆寻找岸边并跟上
 
-### 沉浸式飞机联动
-
-Immersive Aircraft 相关改动已独立到 `maidtweaks-aircraft` 分支：女仆座位高度对齐玩家、解除座椅视角限制、创造破坏/致命损毁前安全下车、女仆载具状态跟随主人、第一人称驾驶舱动态模糊关闭、Civilian Aviation 异常灯光特效停用。
+### Immersive Aircraft 联动
+- 使用官方 `VehicleEntity` / `WarshipEntity` 类判定载具
+- 女仆座位高度与玩家一致（本模组自行实现的微调）
+- 解除座椅 ±105°/±85° 视角夹角锁定，保留机身跟随避免第一人称抖动
+- 创造模式打掉飞机或致命损毁前，所有乘员先安全下车，不再跟着飞机消失
+- 女仆载具状态跟随主人：主人不在同一载具时，女仆不会自己上机；已经上机的会被传送到下方安全地面
+- 防止女仆被 Immersive Aircraft 自动上机（需在 `immersive_aircraft.json` 设置 `"touhou_little_maid:maid": false`，见可选联动文档）
+- 第一人称驾驶舱关闭 Photon 动态模糊（需给 Photon 增加 uniform）
+- Civilian Aviation 异常灯光锥体/光晕整体停用
 
 ### 其他
 - 自动随机送礼关闭方法记录在外部配置说明（Touhou Maid Affection 的 `randomGiftBehavior.enabled = false`）
-- 外部配置说明见 `docs/OPTIONAL_INTEGRATIONS.md`；沉浸式飞机与 Photon 补丁说明见 `maidtweaks-aircraft` 分支
+- 外部配置与 Photon 补丁片段见 `docs/OPTIONAL_INTEGRATIONS.md`
 
 ## 兼容性
 
 - Minecraft 1.21.1 + NeoForge 21.1.x + Touhou Little Maid [1.5.4,1.6)
+- 可选：Immersive Aircraft 1.7.0+1.21.1
 - 可选：Civillis（文礼）2.0.1-release
-- Immersive Aircraft / Photon 联动：见 `maidtweaks-aircraft` 分支
+- 可选：Photon 着色器（动态模糊联动）
 - 许可证：MIT
 
 ---

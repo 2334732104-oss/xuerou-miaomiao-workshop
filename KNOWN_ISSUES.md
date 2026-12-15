@@ -25,6 +25,3 @@
 
 - 与 Lithium/C2ME 的 PalettedContainer mixin 有已知日志级覆盖警告，当前运行正常
 - 与 TACZ 1.1.8 hotfix r6 联测；其他 TACZ 版本未验证
-## 分支说明
-
-- 沉浸式飞机（Immersive Aircraft / Photon / Civilian Aviation）相关联动独立在 `maidtweaks-aircraft` 分支。

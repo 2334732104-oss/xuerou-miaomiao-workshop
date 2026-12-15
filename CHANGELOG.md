@@ -8,7 +8,8 @@
 - 关闭主动爬梯寻路；女仆空闲游荡改用原版 `RandomStroll` 村民参数（0.4 / 10×7）
 - 家园范围混合判定：床 32 格 + Civillis（文礼）城镇中心/高文明区；夜间以家园床为中心搜索并走回
 - 跟随距离/不可达传送、泳姿稳定与上岸寻岸、回床/切班逻辑整理
-- Immersive Aircraft 相关改动（座位齐平、视角解锁、安全下车、载具状态跟随、Photon 动态模糊、Civilian Aviation 灯光）独立到 `maidtweaks-aircraft` 分支
+- Immersive Aircraft：女仆座位与玩家齐平、解除座椅视角锁定、创造破坏/致命损毁前安全下车、女仆载具状态跟随主人
+- Photon 第一人称驾驶舱动态模糊关闭；Civilian Aviation 异常灯光锥体/光晕停用
 - 自动随机送礼关闭指引（Touhou Maid Affection 外部配置）
 - 新增 `swim.stabilizeSwimState` 配置项
 
