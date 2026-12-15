@@ -10,15 +10,24 @@
     "MaidNodeEvaluatorMixin",
     "NodeEvaluatorAccessor",
     "LivingEntitySleepMixin",
-    "MaidScheduleMixin"
+    "MaidScheduleMixin",
+    "MaidAwaitTaskMixin",
+    "MaidFollowOwnerTaskMixin",
+    "SchedulePosMixin",
+    "EntityMaidTeleportMixin",
+    "MaidConfigManagerMixin",
+    "EntityMaidRestrictionMixin",
+    "MaidBrainStrollMixin"
   ],
   "client": [
     "PauseScreenSaveMixin",
     "CreativeInventoryTimingMixin",
-    "MaidFollowOwnerTaskMixin",
-    "MaidAwaitTaskMixin",
     "MaidMealRateMixin",
-    "ScreenWidgetAccessor"
+    "MaidSwimManagerMixin",
+    "ScreenWidgetAccessor",
+    "OptionsKeybindMixin"
   ],
-  "injectors": { "defaultRequire": 1 }
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

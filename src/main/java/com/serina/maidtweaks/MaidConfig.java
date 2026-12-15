@@ -66,6 +66,7 @@ public final class MaidConfig {
     public static final ModConfigSpec.BooleanValue SWIM_DOLPHINS_GRACE;
     public static final ModConfigSpec.BooleanValue SWIM_WATER_BREATHING;
     public static final ModConfigSpec.IntValue SWIM_BUFF_DURATION;
+    public static final ModConfigSpec.BooleanValue STABILIZE_SWIM_STATE;
 
     // 铃铛
     public static final ModConfigSpec.BooleanValue BELL_ENABLED;
@@ -198,6 +199,8 @@ public final class MaidConfig {
                 .define("waterBreathing", true);
         SWIM_BUFF_DURATION = b.comment("增益持续时间，单位：tick（默认 240，20 tick = 1 秒）")
                 .defineInRange("buffDurationTicks", 240, 20, 2400);
+        STABILIZE_SWIM_STATE = b.comment("稳定游泳姿态：仅在水中且离地时切换泳姿，避免岸边抽搐（true/false，默认 true）")
+                .define("stabilizeSwimState", true);
         b.pop();
 
         b.comment("仆人铃召唤：跨维度、右键即传、未加载区块自动加载")

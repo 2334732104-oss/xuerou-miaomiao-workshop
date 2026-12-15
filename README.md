@@ -1,5 +1,8 @@
 # 女仆微调 (Maid Tweaks)
 
+> **测试版（Beta）提示：本分支为测试版，不保证稳定运行。使用前请先备份存档，并先在测试存档验证；不要直接用于长期存档。**
+
+
 Touhou Little Maid 的体验向微调模组。所有功能都尽量采用事件驱动实现，避免常驻轮询。
 
 ## 功能
@@ -11,8 +14,21 @@ Touhou Little Maid 的体验向微调模组。所有功能都尽量采用事件�
 - **悬崖/深水规避**：寻路对落差和水域加高代价，狭窄空间仍可贴墙通过
 - **坠落保护**：女仆不会受到坠落伤害
 - **游泳 buff**：和女仆一起游泳时，双方获得海豚的恩惠 + 水下呼吸
-- **摇铃召唤**：绑定女仆后右键摇铃即可召唤；跨维度通过手动迁移实体实现，未加载区块会强制加载并等待实体出现\n- **与 Maid Guard 配合**：护卫功能已拆分为独立模组 `maidguard`，本模组只保留睡觉/床/摇铃/安全/游泳/保存等体验修正
+- **摇铃召唤**：绑定女仆后右键摇铃即可召唤；跨维度通过手动迁移实体实现，未加载区块会强制加载并等待实体出现
+- **与 Maid Guard 配合**：护卫功能已拆分为独立模组 `maidguard`，本模组只保留睡觉/床/摇铃/安全/游泳/保存等体验修正
 - **手动存档**：暂停菜单底部新增「保存世界」按钮
+
+
+## 1.0.3-beta 新增
+
+- **键位保护可编辑**：打开按键设置时暂停恢复；用户保存后自动写入新的基准快照，不再被模组被动覆写
+- **家园范围混合判定**：绑定床 32 格 + Civillis（文礼）城镇中心/高文明区；夜间会从家园范围内走回自己的床
+- **村民式游荡**：空闲时使用原版 `RandomStroll` 的 0.4 速度、10×7 搜索范围；家园限制与夜间回床仍由 TLM / 本模组处理
+- **跟随与游泳**：安全跟随步态、超过 64 格/不可达传送、上岸寻岸与泳姿稳定
+- **沉浸式飞机联动**：相关改动已独立到 `maidtweaks-aircraft` 分支（女仆座位齐平、座椅视角解锁、安全下车、载具状态跟随主人、第一人称动态模糊与异常灯光修复）
+- **可选依赖**：Immersive Aircraft、Civillis 使用官方类；没有安装时相关联动自动跳过
+
+外部配置说明见 [docs/OPTIONAL_INTEGRATIONS.md](docs/OPTIONAL_INTEGRATIONS.md)；沉浸式飞机与 Photon 补丁说明在 `maidtweaks-aircraft` 分支。
 
 ## 依赖与兼容性
 
@@ -20,6 +36,7 @@ Touhou Little Maid 的体验向微调模组。所有功能都尽量采用事件�
 - NeoForge 21.1.x
 - [Touhou Little Maid](https://modrinth.com/mod/touhou-little-maid) **1.5.4（`[1.5.4,1.6)`）**
 - **不需要 Farmer's Delight 或其他模组**；危险方块标签只引用原版方块
+- 可选联动：[Civillis / 文礼](https://modrinth.com/mod/civillis)（未安装时自动跳过）；Immersive Aircraft 联动见 `maidtweaks-aircraft` 分支
 - 客户端与服务端都建议安装；仅在客户端安装时服务端侧行为不会生效
 
 > 女仆的驯服/诱惑食物由 TLM 自己的配置 `touhou_little_maid-common.toml` 决定。
@@ -36,7 +53,7 @@ Touhou Little Maid 的体验向微调模组。所有功能都尽量采用事件�
 ./gradlew build
 ```
 
-产物在 `build/libs/maidtweaks-1.0.0.jar`。
+产物在 `build/libs/maidtweaks-1.0.3-beta.jar`。
 
 ## 配置
 

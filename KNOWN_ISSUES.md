@@ -1,5 +1,8 @@
 # 已知问题 / 限制
 
+> **测试版（Beta）提示：本分支为测试版，不保证稳定运行。使用前请先备份存档，并先在测试存档验证；不要直接用于长期存档。**
+
+
 ## 环境
 
 - 仅支持 **Minecraft 1.21.1 + NeoForge 21.1.x + Touhou Little Maid [1.5.4,1.6)**
@@ -22,3 +25,6 @@
 
 - 与 Lithium/C2ME 的 PalettedContainer mixin 有已知日志级覆盖警告，当前运行正常
 - 与 TACZ 1.1.8 hotfix r6 联测；其他 TACZ 版本未验证
+## 分支说明
+
+- 沉浸式飞机（Immersive Aircraft / Photon / Civilian Aviation）相关联动独立在 `maidtweaks-aircraft` 分支。

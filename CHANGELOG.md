@@ -1,5 +1,17 @@
 # Changelog
 
+> 测试版不保证稳定运行，请先备份存档并在测试存档验证。
+
+## 1.0.3-beta (2026-12-15)
+
+- 键位保护可编辑：编辑态暂停恢复，用户保存后捕获为新基准，不再被动覆写
+- 关闭主动爬梯寻路；女仆空闲游荡改用原版 `RandomStroll` 村民参数（0.4 / 10×7）
+- 家园范围混合判定：床 32 格 + Civillis（文礼）城镇中心/高文明区；夜间以家园床为中心搜索并走回
+- 跟随距离/不可达传送、泳姿稳定与上岸寻岸、回床/切班逻辑整理
+- Immersive Aircraft 相关改动（座位齐平、视角解锁、安全下车、载具状态跟随、Photon 动态模糊、Civilian Aviation 灯光）独立到 `maidtweaks-aircraft` 分支
+- 自动随机送礼关闭指引（Touhou Maid Affection 外部配置）
+- 新增 `swim.stabilizeSwimState` 配置项
+
 ## 1.0.2-beta (2026-12-08)
 
 Beta 预发布。详细说明见 [RELEASE_NOTES.md](RELEASE_NOTES.md)。
