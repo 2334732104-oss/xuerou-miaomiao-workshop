@@ -89,9 +89,11 @@
 - 远距/出视野传送独立于主人是否移动；出视野阈值 = `renderDistanceChunks * 16`。
 - 主人移动判定：服务端每 tick 记录玩家位置差（阈值 0.0004，约 0.02 格/tick）+ 10 tick 宽限；同时兼容载具位移、水中状态、旧的速度/行走动画判定。
 - 主人静止且距离 ≤32（非游泳回岸）：清除残留的主人 `WALK_TARGET`/`PATH`/`LOOK_TARGET`，不强行拉回。
+- 跟随收尾：主人从移动转为停止时，如果本次移动触发过跟随，女仆会向主人收尾拉回一次；到达 `followStopDistance`（2 格）后看向主人约 30 tick，并暂停游荡 30 tick，然后恢复安静游荡，直到下一次主人移动再触发。
 - 跟随启动距离 4 格；停止距离 2 格；8 格切小跑（0.5）；14 格切跑步动画；步速 0.4。
 - 空闲游荡：参考原版猫 `WaterAvoidingRandomStrollGoal`（基础 interval 120，`Goal.reducedTickDelay` 折半随机检查 → 期望约 60 tick / 3 秒，搜索 10×7）。女仆保持 0.4 步速，由 `MaidIdleRoamHandler` 每 50–70 tick 调度一次，跟随/家园两种模式都启用；家园目标限制在家园范围与 `radius-2` 内，带兜底取点与 20 tick 卡死目标清理。
-- 主人/女仆都在水中：保持主人目标，不强制找岸；仅主人在岸上时触发游泳回岸。
+- 主人/女仆都在水中：保持主人目标，不强制找岸；主人在岸、女仆在水中：启用「狗式上岸」。
+- 狗式上岸：使用基本地面导航（`MaidPathNavigation`，`canFloat=false`）+ `PathType.WATER` 寻路惩罚 0；`MaidNavigationManagerMixin` 在狗模式期间抑制 TLM 两栖水导航并把 `wantToSwim` 保持 false；非家园直接以主人为目标（每 10 tick `navigation.moveTo(owner)`），家园用 `LandRandomPos(15,7)` 选岸上目标；离水并 `onGround` 后退出狗模式、恢复地面跟随/家园限制。
 
 ### 3.2 家园模式睡眠优先
 - 家园模式 + 日程 REST + 睡眠启用：`MaidSleepHandler.isHomeRestSleepBypass` 生效。
@@ -123,11 +125,12 @@
 
 ### 4.1 女仆跟随 / 游荡 / 睡眠
 - `MaidFollowHandler.java`：服务端跟随监督；位置差移动检测（`PlayerTickEvent.Post`）、远距/出视野传送、`isOwnerMoving`、`clearOwnerTarget`、`maintainFollowTarget`。
-- `mixin/MaidFollowOwnerTaskMixin.java`：替换 TLM 跟随任务起点；步态、游泳分支、主人静止时清除旧目标。
+- `mixin/MaidFollowOwnerTaskMixin.java`：替换 TLM 跟随任务起点；步态、游泳分支、markFollowTriggered、主人静止时交给 `handleOwnerIdle` 做收尾/游荡切换。
 - `mixin/MaidAwaitTaskMixin.java`：保留主人目标/回床目标/范围内游荡目标，避免 TLM 边界擦除。
 - `mixin/MaidBrainStrollMixin.java`：替换 TLM RandomStroll 为 0.4/10×7 边界感知游荡；家园模式目标必须落在限制内。
 - `MaidIdleRoamHandler.java`：独立空闲游荡调度器；参考猫的约 60 tick 节奏，跟随/家园模式都工作；清理 20 tick 卡死目标；家园兜底取点。
-- `MaidSwimFollowHandler.java`：水中目标选择；主人在岸上时先上岸、不直接追主人；主人也在水中时追主人；到岸清状态、恢复 ground navigation。
+- `MaidSwimFollowHandler.java`：狗式上岸（dog landing）状态机；主人水中时跟主人，主人在岸时用狗式地面导航上岸，离水落地清状态。
+- `mixin/MaidNavigationManagerMixin.java`：狗式上岸期间跳过 TLM `MaidNavigationManager.tick`，保持 basic ground nav 与 `wantToSwim=false`。
 - `MaidSwimManagerMixin.java`：泳姿稳定；只在 `wantToSwim && wet && !onGround` 时显示游泳姿态。
 - `MaidSleepHandler.java`：自动找床/回床/睡眠；`isHomeRestSleepBypass`、`resetForSummon`、临时扩大家园限制到床。
 - `mixin/SchedulePosMixin.java`：回床/睡眠/游泳期间跳过 TLM SchedulePos 回中心。
@@ -237,7 +240,7 @@
 - 航标灯使用临时原版 light 方块；异常硬崩溃可能留下不可见光源；不修改第三方模组 jar。
 - 原版 light 方块无颜色；红绿航标色只体现在飞机灯罩模型上。
 - 空闲游荡调度针对 idle 任务和允许 look-and-random-walk 的任务；工作类任务自身目标优先。
-- 跟随距离 32 格（2 区块）；主人静止且距离 ≤32 时女仆自由游荡，超过 32 或出视野才传送。
+- 跟随距离 32 格（2 区块）；主人静止时自由游荡，超过 32 或出视野才传送；主人停下后仅收尾拉回一次并看一眼。
 - 资源包锁/键位保护只在客户端生效；基准文件位于 `config/maidtweaks/`。
 - 载具右键女仆背包只在主手空手时接管；手持物品保留原交互。
 

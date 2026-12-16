@@ -2,6 +2,7 @@ package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.MinecraftServer;
@@ -42,6 +43,11 @@ public final class MaidFollowHandler {
     private static final int POST_TELEPORT_PATH_GRACE_TICKS = 60;
     private static final double OWNER_MOVE_EPSILON_SQR = 0.0004;
     private static final int OWNER_MOVING_GRACE_TICKS = 10;
+    private static final Map<UUID, Long> RECALL_UNTIL = new ConcurrentHashMap<>();
+    private static final Set<UUID> FOLLOW_ARMED = ConcurrentHashMap.newKeySet();
+    private static final int RECALL_MAX_TICKS = 100;
+    private static final int RECALL_LOOK_TICKS = 30;
+    private static final Map<UUID, Long> LOOK_OWNER_UNTIL = new ConcurrentHashMap<>();
 
     private MaidFollowHandler() {
     }
@@ -53,6 +59,14 @@ public final class MaidFollowHandler {
         if (server.getTickCount() % CHECK_INTERVAL_TICKS != 0) return;
         for (ServerLevel level : server.getAllLevels()) {
             for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, m -> true)) {
+                Long lookUntil = LOOK_OWNER_UNTIL.get(maid.getUUID());
+                if (lookUntil != null && maid.level().getGameTime() > lookUntil) {
+                    LOOK_OWNER_UNTIL.remove(maid.getUUID());
+                    try {
+                        maid.getBrain().eraseMemory(MemoryModuleType.LOOK_TARGET);
+                    } catch (Throwable ignored) {
+                    }
+                }
                 if (!maid.isAlive() || !maid.canBrainMoving() || maid.isSleeping() || maid.isHomeModeEnable()) continue;
                 if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")) continue;
                 if (MaidSleepHandler.isSleepTimeAtHome(maid)) continue;
@@ -93,10 +107,11 @@ public final class MaidFollowHandler {
         boolean ownerMoving = MaidFollowHandler.isOwnerMoving(owner);
         if (!ownerMoving) {
             if (!MaidFollowHandler.isSwimFollowActive(maid, owner, distSqr)) {
-                MaidFollowHandler.clearOwnerTarget(maid, owner);
+                MaidFollowHandler.handleOwnerIdle(maid, owner, distSqr);
             }
             return;
         }
+        RECALL_UNTIL.remove(maid.getUUID());
         MaidFollowHandler.maintainFollowTarget(maid, owner, distSqr);
         UUID id = maid.getUUID();
         if (distSqr <= MIN_PATH_CHECK_DISTANCE_SQR) {
@@ -140,6 +155,71 @@ public final class MaidFollowHandler {
             if (vehicle.getDeltaMovement().horizontalDistanceSqr() > 0.0025) return true;
         }
         return false;
+    }
+
+    public static void markFollowTriggered(EntityMaid maid) {
+        FOLLOW_ARMED.add(maid.getUUID());
+    }
+
+    public static boolean isRecallPending(EntityMaid maid) {
+        return RECALL_UNTIL.containsKey(maid.getUUID());
+    }
+
+    public static void handleOwnerIdle(EntityMaid maid, LivingEntity owner, double distSqr) {
+        UUID id = maid.getUUID();
+        long now = maid.level().getGameTime();
+        int stopDistance = MaidConfig.FOLLOW_STOP_DISTANCE.get();
+        double stopSqr = (double) stopDistance * stopDistance;
+        Long until = RECALL_UNTIL.get(id);
+        if (until != null) {
+            if (distSqr <= stopSqr) {
+                MaidFollowHandler.finishRecall(maid, owner);
+                return;
+            }
+            if (now > until) {
+                RECALL_UNTIL.remove(id);
+                MaidFollowHandler.clearOwnerTarget(maid, owner);
+                return;
+            }
+            MaidFollowHandler.ensureRecallTarget(maid, owner, distSqr, stopDistance);
+            return;
+        }
+        if (FOLLOW_ARMED.remove(id)) {
+            if (distSqr > stopSqr) {
+                RECALL_UNTIL.put(id, now + RECALL_MAX_TICKS);
+                MaidFollowHandler.ensureRecallTarget(maid, owner, distSqr, stopDistance);
+            } else {
+                MaidFollowHandler.finishRecall(maid, owner);
+            }
+            return;
+        }
+        MaidFollowHandler.clearOwnerTarget(maid, owner);
+    }
+
+    private static void finishRecall(EntityMaid maid, LivingEntity owner) {
+        UUID id = maid.getUUID();
+        RECALL_UNTIL.remove(id);
+        MaidFollowHandler.clearOwnerTarget(maid, owner);
+        try {
+            maid.getBrain().setMemory(MemoryModuleType.LOOK_TARGET, new EntityTracker(owner, true));
+            maid.getLookControl().setLookAt(owner, 30.0f, 30.0f);
+            LOOK_OWNER_UNTIL.put(id, maid.level().getGameTime() + RECALL_LOOK_TICKS);
+        } catch (Throwable ignored) {
+        }
+        MaidIdleRoamHandler.delayRoam(maid, RECALL_LOOK_TICKS);
+    }
+
+    private static void ensureRecallTarget(EntityMaid maid, LivingEntity owner, double distSqr, int stopDistance) {
+        if (maid.isInWater() && !owner.isInWater()) return;
+        double jogDistance = MaidConfig.FOLLOW_JOG_DISTANCE.get();
+        double speed = distSqr > jogDistance * jogDistance
+                ? MaidConfig.FOLLOW_JOG_SPEED.get()
+                : MaidConfig.FOLLOW_WALK_SPEED.get();
+        if (!MaidFollowHandler.tracksOwner(maid, owner)) {
+            BehaviorUtils.setWalkAndLookTargetMemories(maid, owner, (float) speed, stopDistance);
+        }
+        maid.setSprinting(false);
+        maid.getPersistentData().remove("maidtweaks_follow_sprint");
     }
 
     public static boolean isSwimFollowActive(EntityMaid maid, LivingEntity owner, double distSqr) {
@@ -227,9 +307,10 @@ public final class MaidFollowHandler {
      */
     private static void maintainFollowTarget(EntityMaid maid, LivingEntity owner, double distSqr) {
         if (maid.isInWater() && !owner.isInWater()) return;
-        if (MaidFollowHandler.tracksOwner(maid, owner)) return;
         double start = MaidConfig.FOLLOW_START_DISTANCE.get();
         if (distSqr <= start * start) return;
+        MaidFollowHandler.markFollowTriggered(maid);
+        if (MaidFollowHandler.tracksOwner(maid, owner)) return;
         double jogDistance = MaidConfig.FOLLOW_JOG_DISTANCE.get();
         boolean jogging = distSqr > jogDistance * jogDistance;
         double speed = jogging ? MaidConfig.FOLLOW_JOG_SPEED.get() : MaidConfig.FOLLOW_WALK_SPEED.get();

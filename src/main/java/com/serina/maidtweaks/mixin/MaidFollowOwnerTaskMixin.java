@@ -61,14 +61,14 @@ public abstract class MaidFollowOwnerTaskMixin {
         if (maid.isInWater() && !owner.isInWater() && MaidConfig.SWIM_FOLLOW_TO_LAND.get()) {
             maid.setSprinting(false);
             maid.getPersistentData().remove("maidtweaks_follow_sprint");
-            MaidSwimFollowHandler.ensureSwimTarget(level, maid, owner);
+            MaidSwimFollowHandler.ensureDogLanding(level, maid, owner);
             ci.cancel();
             return;
         }
         boolean ownerFollowActive = MaidFollowHandler.isOwnerMoving(owner)
                 || owner.isInWater() || owner.isUnderWater();
         if (!ownerFollowActive) {
-            MaidFollowHandler.clearOwnerTarget(maid, owner);
+            MaidFollowHandler.handleOwnerIdle(maid, owner, distSqr);
             ci.cancel();
             return;
         }        double startDistance = MaidConfig.FOLLOW_START_DISTANCE.get();
@@ -76,6 +76,7 @@ public abstract class MaidFollowOwnerTaskMixin {
             ci.cancel();
             return;
         }
+        MaidFollowHandler.markFollowTriggered(maid);
         double jogDistance = MaidConfig.FOLLOW_JOG_DISTANCE.get();
         double runDistance = MaidConfig.FOLLOW_RUN_ANIMATION_DISTANCE.get();
         boolean jogging = distSqr > jogDistance * jogDistance;

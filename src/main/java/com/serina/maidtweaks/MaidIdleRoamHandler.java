@@ -95,6 +95,10 @@ public final class MaidIdleRoamHandler {
             NEXT_ROAM.put(id, now + 20L);
         }
     }
+    public static void delayRoam(EntityMaid maid, int ticks) {
+        NEXT_ROAM.put(maid.getUUID(), maid.level().getGameTime() + Math.max(1, ticks));
+    }
+
     private static boolean isEligible(EntityMaid maid) {
         if (!maid.isAlive() || !maid.canBrainMoving() || maid.isSleeping() || maid.isPassenger()) return false;
         if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
@@ -115,6 +119,7 @@ public final class MaidIdleRoamHandler {
 
     private static boolean isFollowActive(EntityMaid maid) {
         if (maid.isHomeModeEnable()) return false;
+        if (MaidFollowHandler.isRecallPending(maid)) return true;
         LivingEntity owner = maid.getOwner();
         if (owner == null || owner.level() != maid.level() || owner.isSpectator() || owner.isDeadOrDying()) return false;
         double distSqr = maid.distanceToSqr(owner);

@@ -148,3 +148,34 @@
 - 回滚备份：本地最终交接备份目录。
 - 发布验证：提交 `d4af795` 已推送到 `maidtweaks-aircraft`；GitHub Actions Build 成功（run 49787120267）；本地最终交接备份目录已生成。
 - 后续：每次改动继续追加本日志。
+
+### 2026-12-16 19:50 - 上岸改为原版狗逻辑
+
+- 类型：用户要求 / 修复 / 实机启动验证（功能待用户确认）
+- 现象：上一版水岸方块扫描仍不够自然，用户要求参考原版狗。
+- 原版狗调研：
+  - `Wolf` 使用 `FollowOwnerGoal(wolf, 1.0, 10.0F, 2.0F)` + `WaterAvoidingRandomStrollGoal(wolf, 1.0)`。
+  - `FollowOwnerGoal.start` 把 `PathType.WATER` 寻路惩罚设为 0，`tick` 每 10 tick `navigation.moveTo(owner)`。
+  - 狗使用 `GroundPathNavigation`（`WalkNodeEvaluator.canFloat=false`）；`PathNavigation.canUpdatePath()` 在 `isInLiquid()` 时为 true；`MoveControl` 在目标高于可跨高度时 `jump()`；`LivingEntity` 水中跳跃调用 `Mob.jumpInLiquidInternal`，因为 `navigation.canFloat()==false` 直接 `deltaMovement += (0, 0.3, 0)`，从而跳上岸。
+  - 狗在水中随机目标用 `LandRandomPos(15, 7)`，不在岸边扫描。
+- 改动文件：`MaidSwimFollowHandler.java`（dog landing 状态机）、新增 `mixin/MaidNavigationManagerMixin.java`、`mixin/MaidFollowOwnerTaskMixin.java`、`maidtweaks.mixins.json`
+- 实现：狗模式期间保持 basic ground navigation、`wantToSwim=false`、WATER 惩罚 0；非家园直接以主人为目标并每 10 tick `moveTo(owner)`；家园用 `LandRandomPos(15,7)`；离水且 onGround 退出并恢复地面跟随/家园限制。
+- 构建验证：本地 `compileJava`、仓库 `./gradlew build` 成功。
+- 实机验证：部署后进入世界 `12138` 正常，资源包锁 12 packs、键位 258；上岸行为待用户确认。
+- 回滚备份：`dog-landing-backup-20261216_195037`
+- 遗留：无。
+
+### 2026-12-16 20:00 - 跟随停止后的收尾拉回一次、看一眼再游荡
+
+- 类型：需求细化 / 修复 / 实机启动验证（功能待用户确认）
+- 预期：主人不离开时女仆像猫一样在附近做自己的事不打扰；主人离开时女仆跟上来；主人再次停下时女仆凑过来看一眼，然后继续在旁边安静游荡。
+- 实现：
+  - `MaidFollowHandler` 新增 `FOLLOW_ARMED`、`RECALL_UNTIL`、`LOOK_OWNER_UNTIL`。
+  - 跟随真正触发（主人移动且距离 > startDistance=4）时置位 `FOLLOW_ARMED`；主人停下后 `handleOwnerIdle` 发起一次收尾拉回，最多 100 tick。
+  - 到达 stopDistance=2 后 `finishRecall`：清行走目标、`LOOK_TARGET` 指向主人 30 tick、调用 `MaidIdleRoamHandler.delayRoam(30)` 暂停游荡；然后恢复猫频率游荡，直到下一次主人移动触发。
+  - `MaidIdleRoamHandler.isFollowActive` 识别 recall pending，避免收尾阶段被随机游荡抢占。
+- 改动文件：`MaidFollowHandler.java`、`MaidFollowOwnerTaskMixin.java`、`MaidIdleRoamHandler.java`
+- 构建验证：本地 `compileJava` 与仓库 `./gradlew build` 成功。
+- 实机验证：部署后进入世界正常，资源包锁/键位保护正常；行为待用户确认。
+- 回滚备份：`recall-once-backup-20261216_195407`、`recall-look-backup-20261216_195711`
+- 遗留：若用户希望收尾使用传送而非走路，可再改；当前为走路收尾，>32 仍走远距传送。
