@@ -95,8 +95,8 @@ public final class MaidConfig {
                 .define("safeFollowEnabled", true);
         FOLLOW_WALK_SPEED = b.comment("跟随移动速度（默认 0.6）")
                 .defineInRange("followWalkSpeed", 0.6, 0.2, 1.0);
-        FOLLOW_WALK_DISTANCE = b.comment("超过该距离才允许传送，单位：格（默认 64）")
-                .defineInRange("followWalkDistance", 64, 16, 128);
+        FOLLOW_WALK_DISTANCE = b.comment("超过该距离才允许传送，单位：格（默认 32，即 2 区块）")
+                .defineInRange("followWalkDistance", 32, 16, 128);
         FOLLOW_START_DISTANCE = b.comment("主人移动时超过该距离才开始跟，单位：格（默认 4）")
                 .defineInRange("followStartDistance", 4, 2, 16);
         FOLLOW_STOP_DISTANCE = b.comment("跟随时停在离主人多远，单位：格（默认 2）")

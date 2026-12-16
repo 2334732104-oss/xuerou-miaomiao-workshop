@@ -21,7 +21,10 @@
     "VehicleSeatRotationMixin",
     "WarshipSeatRotationMixin",
     "EntitySeatAttachmentMixin",
-    "VehiclePassengerDismountMixin"
+    "VehiclePassengerDismountMixin",
+    "AircraftWaterDismountMixin",
+    "BuzzardBoardFixMixin",
+    "CivilianAnyPlayerControlMixin"
   ],
   "client": [
     "PauseScreenSaveMixin",
@@ -31,7 +34,8 @@
     "ScreenWidgetAccessor",
     "OptionsKeybindMixin",
     "CivilianAviationLightMixin",
-    "IrisProgramMixin"
+    "IrisProgramMixin",
+    "OptionsResourcePackMixin"
   ],
   "injectors": {
     "defaultRequire": 1

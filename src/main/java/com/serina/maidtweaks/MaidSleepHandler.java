@@ -41,6 +41,7 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -171,6 +172,40 @@ public final class MaidSleepHandler {
             }
         }
         return true;
+    }
+
+    public static boolean isHomeRestSleepBypass(EntityMaid maid) {
+        return ((Boolean) MaidConfig.ENABLED.get()).booleanValue()
+                && ((Boolean) MaidConfig.SLEEP_ENABLED.get()).booleanValue()
+                && maid.isAlive()
+                && maid.isHomeModeEnable()
+                && maid.getScheduleDetail() == Activity.REST;
+    }
+
+    public static void resetForSummon(EntityMaid maid) {
+        maid.getPersistentData().remove(GOING_TO_BED);
+        maid.getPersistentData().remove("maidtweaks_swim_to_land");
+        maid.getPersistentData().remove("maidtweaks_follow_sprint");
+        maid.getPersistentData().remove(FALLBACK_ORIGINAL);
+        BED_TARGETS.remove(maid.getUUID());
+        RETRIES.remove(maid.getUUID());
+        FALLBACKS.remove(maid.getUUID());
+        SLEEP_ATTEMPT.remove(maid.getUUID());
+        try {
+            Brain brain = maid.getBrain();
+            brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+            brain.eraseMemory(MemoryModuleType.LOOK_TARGET);
+            brain.eraseMemory(MemoryModuleType.PATH);
+            brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
+        } catch (Throwable ignored) {
+        }
+        try {
+            maid.getNavigation().stop();
+        } catch (Throwable ignored) {
+        }
+        maid.setSprinting(false);
+        maid.setDeltaMovement(Vec3.ZERO);
+        maid.fallDistance = 0.0f;
     }
 
     public static boolean isSleepTimeAtHome(EntityMaid maid) {
@@ -366,7 +401,8 @@ public final class MaidSleepHandler {
                 if (owner == null || owner.blockPosition().distSqr(bed) > (double)ownerHomeRadius * (double)ownerHomeRadius) continue;
             }
             if (hadRestriction) {
-                maid.restrictTo(bed, 64);
+                int pathRadius = Math.max(64, (int) Math.ceil(Math.sqrt(bed.distSqr(maid.blockPosition()))) + 8);
+                maid.restrictTo(bed, pathRadius);
             }
             var path = maid.getNavigation().createPath(bed, 1);
             if (path != null && path.canReach()) {

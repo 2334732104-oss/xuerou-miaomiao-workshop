@@ -70,6 +70,13 @@ Touhou Little Maid 的体验向微调模组。所有功能都尽量采用事件�
 | `bell` | `enabled`、`crossDimension`、`instantSummon`、`loadUnloadedChunk` |
 | `client` | `saveButton` |
 
+## 开发与交接文档
+
+- [开发交接手册](docs/DEV_HANDOVER.md)：当前行为、固定成功流程、错误与经验目录、交接检查表
+- [开发验证与试错日志](docs/VALIDATION_LOG.md)：每次验证/试错必须追加记录
+
+> Beta 分支不保证稳定；所有改动先备份存档并在测试存档验证。
+
 ## 已知限制
 
 - 女仆饥饿速率未修改：TLM 1.5.4 中没有被动饥饿递减逻辑

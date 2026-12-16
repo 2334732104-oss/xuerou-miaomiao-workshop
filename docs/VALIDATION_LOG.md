@@ -1,0 +1,149 @@
+# 开发验证与试错日志
+
+> 规则：每次验证、试错、修复后都必须追加记录。禁止只把结论留在聊天里。  
+> 本文件不记录本机绝对路径、玩家名、UUID、密钥或存档内容；本地备份只写目录名。
+
+## 记录模板
+
+```markdown
+### YYYY-MM-DD HH:mm - 标题
+- 类型：试错 / 修复 / 实机验证 / 发布
+- 现象：
+- 根因：
+- 改动文件：
+- 构建验证：
+- 实机验证：
+- 回滚备份：
+- 遗留问题 / 下一步：
+```
+
+---
+
+### 2026-12-16 11:45 - 飞机座位/视角试错（Trimotor、双翼机）
+
+- 类型：试错 / 修复
+- 现象：Trimotor 驾驶舱视线偏低，尝试抬高；双翼机需要净视线 +0.25 格。
+- 根因/过程：
+  - 先把 Trimotor 驾驶位坐姿抬高 0.25 格，实机观察脑袋顶到舱顶并穿模。
+  - 双翼机采用数据包：座位 +0.25，移除负镜头偏移，净视线 +0.25。
+  - 用户确认 Trimotor 驾驶舱已无空间，最终恢复原版坐姿与视线。
+- 改动文件：世界数据包 `maidtweaks-aircraft-tuning`（非模组源码）；双翼机 override 保留座位 +0.25、无 `cameraOffsetY`。
+- 构建验证：数据包 JSON 校验通过；世界加载加载启用。
+- 实机验证：用户确认 Trimotor 恢复后正常；Hina 头部顶舱顶说明无空间。
+- 回滚备份：`aircraft-roam-fix2-backup-20261216_120524`、`navlights-trimotor-revert-backup-20261216_121327`
+- 遗留：不要再次抬高 Trimotor 坐姿/视线。
+
+### 2026-12-16 12:00 - 空闲女仆边界掉头修复（第一版，后续发现回归）
+
+- 类型：试错 / 修复
+- 现象：女仆走到边界就掉头回主人。
+- 根因：先前人工 idle leash 与随机目标越界被 `MaidAwaitTask` 擦除；TLM 1.5.4 `hasRestriction` 只在家园模式返回 true，旧动态游荡圆心失效。
+- 改动文件：`MaidFollowOwnerTaskMixin.java`、`MaidFollowHandler.java`、`MaidBrainStrollMixin.java`、`MaidAwaitTaskMixin.java`
+- 构建验证：本地 `compileJava` 成功；live jar overlay 后加载无 mixin 错误。
+- 实机验证：后续暴露过度收紧回归（见下一条）。
+- 回滚备份：`aircraft-roam-fix2-backup-20261216_120524`
+- 遗留：接下来修复 follow/swim/teleport 回归。
+
+### 2026-12-16 12:30 - 跟随/远距传送/游泳全部失效（回归定位与修复）
+
+- 类型：试错 / 修复
+- 现象：主人移动/传送/载具时女仆站桩；远距传送不生效；游泳不跟随；主人静止时仍有旧主人目标。
+- 根因：
+  - 过度收紧：`MaidFollowHandler.tickFollow` 开头 `if (!ownerMoving) return;`，且 `MaidFollowOwnerTaskMixin` 在主人静止时直接取消 TLM 跟随任务。
+  - 服务端玩家 `getDeltaMovement`/`walkAnimation` 在传送、载具、水中不可靠，导致移动判定恒 false。
+  - 既有 `WALK_TARGET`（EntityTracker owner）在主人停止后残留。
+  - `MaidSwimFollowHandler` 在主人也在水中时仍强制找岸。
+- 改动文件：
+  - `MaidFollowHandler.java`：新增 `PlayerTickEvent.Post` 每 tick 位置差跟踪（0.0004 阈值 + 10 tick 宽限）；远距/出视野传送移到移动判定前；`isOwnerMoving` 兼容载具与水中；`clearOwnerTarget`；`maintainFollowTarget`。
+  - `MaidFollowOwnerTaskMixin.java`：远距优先；水中/游泳分支；静止清旧目标；gait 调整。
+  - `MaidSwimFollowHandler.java`：主人水中保持主人目标；主人在岸才找岸；家园模式只回岸。
+  - `MaidIdleRoamHandler.java`、`SchedulePosMixin.java`、`MaidAwaitTaskMixin.java`、`MaidBrainStrollMixin.java`、`MaidSleepHandler.java`：空闲游荡、家园睡眠旁路与清理。
+  - `MaidSummonUtil.java`、`ServantBellMixin.java`、`ServantBellSummonQueue.java`：摇铃到达清状态、跨维度 NBT 迁移、最新时间戳与 60 秒超时。
+- 构建验证：本地 `compileJava` 成功；仓库 `./gradlew build` 成功（后续同步时）。
+- 实机验证：世界正常进入，无 Mixin/FML 错误；用户确认「不再随时被拽回主人身边」；空闲女仆位置采样出现位移。
+- 回滚备份：`maid-bell-swim-fix-backup-20261216_123932`、`maid-follow-tracker-backup-20261216_125346`
+- 遗留：上岸水边抽搐另见后续条目。
+### 2026-12-16 12:45 - 摇铃传送后走回原位 / 全图摇铃非 100%
+
+- 类型：修复 / 实机启动验证（功能待用户确认）
+- 现象：摇铃传送后女仆走回原位置；跨维度或未加载区块摇铃失败。
+- 根因：
+  - `MaidSummonUtil.arrive` 未清 `WALK_TARGET`/`PATH`/回床/骑乘状态。
+  - TLM 1.5.4 的 `EntityMaid.changeDimension` 仅当前维度随机传送并返回 null，跨维度路径失效。
+  - `MaidWorldData` 追加重复记录，队列取第一条可能过期；600 tick 超时偏短；乘客/睡眠未先处理。
+- 改动文件：`MaidSummonUtil.java`、`ServantBellMixin.java`、`ServantBellSummonQueue.java`、`MaidSleepHandler.java`
+- 构建验证：本地 `compileJava` 成功；仓库 `./gradlew build` 成功。
+- 实机验证：世界进入、无 Mixin/FML 错误；跨维度/未加载队列功能待用户实机确认。
+- 回滚备份：`maid-bell-swim-fix-backup-20261216_123932`
+- 遗留：若 TLM WorldData 完全无记录，未加载女仆无法定位（已知限制）。
+
+### 2026-12-16 12:50 - 家园睡眠优先与载具右键背包 GUI
+
+- 类型：功能实现
+- 需求：家园模式进入 REST 无视家园/跟随边界直接走床（不传送）；载具右键打开女仆背包 GUI。
+- 实现：
+  - `MaidSleepHandler.isHomeRestSleepBypass` + `resetForSummon`；`SchedulePosMixin`/`MaidAwaitTaskMixin`/`MaidBrainStrollMixin` 在 REST 旁路；床路径限制扩为 `max(64, 距离+8)`。
+  - `MaidVehicleInteractHandler`：空主手右键女仆乘客直接开 GUI；右键载具且骑乘/潜行/载具已满时打开最近自有女仆背包；保留正常上车。
+- 构建验证：本地与仓库构建成功。
+- 实机验证：世界加载无错误；具体交互待用户确认。
+- 回滚备份：`maid-bell-swim-fix-backup-20261216_123932`
+- 遗留：如用户希望站起来时普通右键也开背包，需要再调整触发边界。
+
+### 2026-12-16 13:00 - Mixin 加载崩溃导致材质包再次丢失
+
+- 类型：试错 / 修复
+- 现象：游戏卡加载界面，材质包看起来又掉了。
+- 根因：`ServantBellMixin` 中新增了 `public static summonMaid` 辅助方法；Mixin 校验失败，模组加载阶段崩溃，`ResourcePackLock` 尚未运行。
+- 改动文件：`ServantBellMixin.java`、`MaidSummonUtil.java`
+- 修复：把辅助方法移到普通类 `MaidSummonUtil`；Mixin 里只保留 private 注入方法和 private `@Shadow`。
+- 构建验证：本地与仓库 `./gradlew build` 成功。
+- 实机验证：世界重新进入；日志 `resource pack lock active (12 packs)`、`keybind guard active (258 golden bindings)`；`options.txt` 中 12 个材质包 + fabric 恢复。
+- 回滚备份：`maid-bell-swim-fix-backup-20261216_123932`（崩溃版本前）
+- 经验：Mixin 类禁止非 private 静态辅助方法；加载失败先查 `Mixin apply ... failed`。
+
+### 2026-12-16 13:05 - 跟随范围 64 → 32 格（2 区块）
+
+- 类型：配置变更
+- 需求：跟随模式 64 格范围过大，改为 32 格。
+- 改动：live `config/maidtweaks-common.toml` 的 `followWalkDistance` 64→32；仓库 `MaidConfig.java` 默认值 64→32（范围 16–128 保持）。
+- 构建验证：仓库 `./gradlew build` 成功。
+- 实机验证：保存世界后重启并进入世界；配置生效；资源包锁与键位保护正常。
+- 回滚备份：`follow-range32-backup-20261216_125753`
+- 遗留：远距传送阈值同步为 32；规则文档同步更新。
+
+### 2026-12-16 13:10 - 空闲女仆站桩修复：猫频率游荡
+
+- 类型：修复 / 实机验证 / 用户确认
+- 现象：跟随或家园模式下，空闲女仆仍可能长时间站桩。
+- 根因：TLM `MaidRunOne` 权重含 `DoNothing(30-60)` 与多种观察目标，RandomStroll 不保证触发；家园边界过滤可能 16 次全失败；陈旧 `WALK_TARGET` 使 absent 条件永远不满足。
+- 改动文件：新增 `MaidIdleRoamHandler.java`；`MaidBrainStrollMixin.java`、`MaidAwaitTaskMixin.java`、`MaidFollowHandler.java`、`MaidSwimFollowHandler.java`
+- 实现：参考原版猫 `WaterAvoidingRandomStrollGoal`（`RandomStrollGoal.DEFAULT_INTERVAL=120`，`Goal.reducedTickDelay(120)=60` → 约 60 tick / 3 秒一次，10×7，猫速度 0.8）；女仆用 0.4 步速、50–70 tick 调度，跟随与家园模式均运行，家园边界内选点+高度图兜底，idle 任务 20 tick 导航不动则清陈旧目标。
+- 构建验证：本地 `compileJava`、仓库 `./gradlew build` 成功。
+- 实机验证：进入世界后连续采样，非家园空闲女仆坐标持续变化、家园女仆也有小范围位移；用户确认女仆不再被随时拽回主人身边。
+- 回滚备份：`idle-roam-fix-backup-20261216_130407`
+- 遗留：工作类任务目标仍优先于空闲游荡，符合预期。
+
+### 2026-12-16 19:30 - 上岸水边抽搐修复
+
+- 类型：修复 / 实机启动验证（功能待用户确认）
+- 现象：游泳跟随上岸时，女仆在水边来回抽搐。
+- 根因：水中直接以主人为目标，TLM water/ground 导航在水边反复切换；跳上岸瞬间重新设主人目标；`wantToSwim` 残留让 `MaidMoveControl` 继续施加游泳速度；旧岸点可能远离水边或过高。
+- 改动文件：`MaidSwimFollowHandler.java`、`MaidFollowOwnerTaskMixin.java`（仓库同步）
+- 修复：
+  - 主人在岸时，水中女仆先以相邻水岸方块为目标（空气/实体地面/上方无方块，水平相邻有水，按距离+高度差选最近）。
+  - 离水立即 `setWantToSwim(false)`，保留岸点直到 `onGround && !wet`。
+  - 到岸后若仍是 water navigation 则 `resetNavigation` 切回 basic，清 `WALK_TARGET`/`PATH`，再恢复地面跟随/家园限制。
+  - 主人也在水中时仍直接跟随主人。
+- 构建验证：本地 `compileJava` 与仓库 `./gradlew build` 成功。
+- 实机验证：保存世界后重启进入世界正常；资源包锁 12 packs；游泳上岸行为待用户实机确认。
+- 回滚备份：`swim-edge-fix-backup-20261216_192918`
+- 遗留：无。
+
+### 2026-12-16 19:45 - 文档、仓库同步与固定流程建立
+
+- 类型：发布前整理
+- 内容：新增 `docs/DEV_HANDOVER.md`、`docs/VALIDATION_LOG.md`；同步 12/16 通用女仆修复、摇铃、载具 GUI、资源包锁、航标灯等源码到仓库；`./gradlew build` 成功；更新 README/KNOWN_ISSUES/CHANGELOG/RELEASE_NOTES。
+- 构建验证：仓库 `./gradlew build` 成功。
+- 实机验证：文档不含本机绝对路径、UUID、令牌、第三方资源。
+- 回滚备份：本地最终交接备份目录。
+- 遗留/下一步：提交推送 GitHub 并检查 Actions；后续每次改动继续追加本日志。

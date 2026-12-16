@@ -1,0 +1,253 @@
+# 女仆微调 (Maid Tweaks) 开发交接手册
+
+> **Beta 提示**：本分支为测试版，不保证稳定运行。任何实机部署前必须备份存档；不要直接用于长期存档。
+
+本文档是后续会话/维护者的固定入口。所有验证和试错都必须留下可交接记录，不能只写在聊天里。
+
+## 0. 文档与记录规则（强制）
+
+1. 每次改动、试错、实机验证后，必须在 `docs/VALIDATION_LOG.md` 追加一条记录，使用该文件顶部的模板。
+2. 每次发布/同步前必须更新本手册中的「当前状态」「已知限制」和 `CHANGELOG.md` / `KNOWN_ISSUES.md`。
+3. 仓库只允许包含代码、构建脚本、配置模板、说明文档；禁止提交：
+   - 存档、世界数据、玩家 UUID/名称、密钥、token、私人路径
+   - 第三方模组 jar、第三方贴图/模型/音频、客户端资源包
+   - 本机绝对路径（文档中统一使用仓库相对路径或 `config/`、`saves/` 占位）
+4. 本机部署与回滚备份放在本地 notes/backup 目录，不进入 Git；在交接记录的本地副本中登记路径即可。
+5. 任何结论必须标注是「编译通过」「实机启动验证」还是「用户实机确认」，不要混写。
+
+## 1. 当前状态（2026-12-16）
+
+- 分支：`maidtweaks-aircraft`（含载具联动与通用女仆修复）；`maidtweaks` 为另一条发布线。
+- 版本：`1.0.3-beta`，不保证稳定。
+- 构建环境：Minecraft 1.21.1 + NeoForge 21.1.235 + Java 21；TLM 1.5.4。
+- 最近一次仓库构建：`./gradlew build` 成功。
+- 最近一次实机验证：世界正常进入；资源包锁 `12 packs`；键位保护 `258 golden bindings`；空闲女仆已观察到实际游荡位移；用户确认女仆不再随时被拽回主人身边。
+- 待用户实机确认项：摇铃跨维度/未加载区块、跟随远距传送、游泳跟随、载具右键背包 GUI、航标灯实际点亮闪烁。
+## 2. 固定成功流程（必须按顺序执行）
+
+### 2.1 源码改动
+
+1. 先读本手册和 `docs/VALIDATION_LOG.md` 最后 3 条记录。
+2. 在完整源码仓库修改（Git 仓库的 `src/main/...`），不要在只有部分源码、依赖旧 `.class` 的工作副本上做正式构建。
+3. 修改前记录备份名；只改必要文件，避免一次混入多个主题。
+4. 修改后立即运行完整构建：
+
+```bash
+./gradlew build --no-daemon --console=plain
+```
+
+5. 构建失败必须当场修复；不允许把失败构建推到 GitHub。
+6. 构建通过后在 `docs/VALIDATION_LOG.md` 先写「待实机验证」条目。
+
+### 2.2 本机实机部署（需要同步 live jar 时）
+
+> 部分重建工作副本可能缺少历史 `.class` 源码。该类工作副本**绝对不要执行 `gradle clean`**，只做 `compileJava`，再用 `jar uf` 把新编译类覆盖到 live jar。
+
+固定步骤：
+
+1. **先保存世界**：通过 termbridge 发送 `cmd save-all flush`，等待至少 5 秒。
+2. 发送 `quit`，等待 Minecraft Java 进程完全退出。
+3. 备份：live jar、当前源码、`config/maidtweaks-common.toml`、`config/maidtweaks/`、世界数据包目录。
+4. 把 live jar 复制到 staging；用 `jar uf` 覆盖 `build/classes/java/main` 与 `maidtweaks.mixins.json`。
+5. 复制 staging 到 `mods/` 下正式 live jar 文件名。
+6. 启动游戏；等待 termbridge 输出 `termbridge loaded`。
+7. 写入 `open <存档目录名>`，等待 `opening world`。
+8. 进入世界后至少等待 60–90 秒，确保资源包/键位/客户端 Mixin 完成加载。
+
+### 2.3 实机验证清单（每次至少检查）
+
+- 日志中无 `Mixin apply ... failed`、`InvalidInjection`、`Mod loading has failed`、`ExceptionInInitializerError`。
+- 日志出现 `resource pack lock active (12 packs)`，且 `options.txt` 中 `resourcePacks:` 仍包含原有包。
+- 日志出现 `keybind guard active (258 golden bindings)`。
+- termbridge `status` 显示 `screen=none level=minecraft:overworld world=<存档>`。
+- 按改动主题做最小功能验证并记录实际结果（位置采样、日志、用户确认）。
+- 若加载失败：优先查 Mixin 校验错误；恢复备份后再改，不要在崩溃状态上继续叠改动。
+
+### 2.4 发布与同步 GitHub
+
+1. 更新 `docs/VALIDATION_LOG.md`、`CHANGELOG.md`、`KNOWN_ISSUES.md`、本手册的当前状态。
+2. 检查 `git diff`：不得含存档、UUID、私钥、token、绝对本机路径、第三方 jar/资源。
+3. 提交并推送当前分支；本机推送需要按环境设置代理，并使用 GitHub 凭据助手。
+4. 等待 GitHub Actions `Build` 通过；失败则修复后再推。
+
+### 2.5 本地备份（不进入 Git）
+
+每次验证/部署结束创建时间戳备份目录，至少包含：
+
+- live jar
+- 完整源码仓库的 `src/` 与 `docs/`
+- `config/maidtweaks-common.toml` 与 `config/maidtweaks/`
+- 世界数据包 `saves/<world>/datapacks/maidtweaks-aircraft-tuning/`（若改动）
+- 本次 `DEV_HANDOVER` / `VALIDATION_LOG` 本地副本
+
+本地备份路径只写进本地交接副本，不写进 GitHub 文档。
+
+## 3. 当前固定行为与参数
+
+### 3.1 跟随 / 游荡
+- `followWalkDistance` 默认 **32 格（2 区块）**；超过即传送（即使主人静止、传送或骑乘载具）。
+- 远距/出视野传送独立于主人是否移动；出视野阈值 = `renderDistanceChunks * 16`。
+- 主人移动判定：服务端每 tick 记录玩家位置差（阈值 0.0004，约 0.02 格/tick）+ 10 tick 宽限；同时兼容载具位移、水中状态、旧的速度/行走动画判定。
+- 主人静止且距离 ≤32（非游泳回岸）：清除残留的主人 `WALK_TARGET`/`PATH`/`LOOK_TARGET`，不强行拉回。
+- 跟随启动距离 4 格；停止距离 2 格；8 格切小跑（0.5）；14 格切跑步动画；步速 0.4。
+- 空闲游荡：参考原版猫 `WaterAvoidingRandomStrollGoal`（基础 interval 120，`Goal.reducedTickDelay` 折半随机检查 → 期望约 60 tick / 3 秒，搜索 10×7）。女仆保持 0.4 步速，由 `MaidIdleRoamHandler` 每 50–70 tick 调度一次，跟随/家园两种模式都启用；家园目标限制在家园范围与 `radius-2` 内，带兜底取点与 20 tick 卡死目标清理。
+- 主人/女仆都在水中：保持主人目标，不强制找岸；仅主人在岸上时触发游泳回岸。
+
+### 3.2 家园模式睡眠优先
+- 家园模式 + 日程 REST + 睡眠启用：`MaidSleepHandler.isHomeRestSleepBypass` 生效。
+- 期间 `SchedulePos` 不回中心、`MaidAwaitTask` 不擦除目标、随机游荡暂停；限制临时扩到 `max(64, 与床距离+8)`，直接步行到床，不传送。
+- 到床 3 格内入睡；中断/起床恢复家园限制。
+
+### 3.3 摇铃召唤
+- 已加载女仆：搜索全部 `ServerLevel`；跨维度用 NBT 转移（`MaidSummonUtil.transfer`），绝不调用 TLM 的 `changeDimension`。
+- 未加载区块：从 `MaidWorldData` 取同一 UUID **时间戳最新**的 `MaidInfo`；强制加载区块，最多等待 1200 tick（60 秒）。
+- 传送前停止睡眠、下车；传送后清空 `WALK_TARGET`/`PATH`/`LOOK_TARGET`/`ATTACK_TARGET`/回床/游泳/疾跑标记，重置家园与日程到玩家位置。
+- 摇铃后转为跟随状态；主人静止时自由游荡，主人移动时跟随，远距按 32 格传送。
+
+### 3.4 载具右键女仆背包
+- 主手空手右键女仆乘客：打开该女仆背包 GUI。
+- 主手空手右键载具（含女仆乘客）：玩家已骑在该载具上、或潜行、或载具已满时，打开最近自有女仆背包 GUI；否则保留正常上车。
+- 非空手不拦截，保留染色/喷漆/修理/喂食等原交互。
+
+### 3.5 飞机座位与航标灯
+- 座位/视角优先用世界数据包覆盖（`datapacks/maidtweaks-aircraft-tuning`），不改第三方模组 jar。
+- Trimotor 驾驶舱顶部空间不足：**不再抬高驾驶位或视线**；双翼机净视线 +0.25 格（座位 +0.25，无负镜头偏移）。
+- Civilian Aviation 的 `RenderType.eyes` 光锥/光斑继续停用；`AircraftLightBlockHandler` 用临时 `minecraft:light` 方块在原版光照引擎中发光。
+- 航标灯照度：红/绿常亮 8、尾白常亮 6、白色频闪 15（48 tick 周期内双闪）、红色信标 12（32 tick 周期亮 8）、着陆灯 14 / 滑行灯 10（发动机开启且近地）。
+- 仅灯光开关开启、发动机运转、玩家 128 格内时放置；关灯/飞机消失/服务器停止时清理。原版 light 方块只能发白光，颜色由灯罩模型体现。
+
+### 3.6 客户端保护
+- `ResourcePackLock`：每 40 tick 及 `Options.save` 前补齐材质包；材质包界面期间尊重用户编辑；基准 `config/maidtweaks/resourcepacks-golden.txt`。
+- `MaidKeybindGuard`：基准 258 条；编辑界面可改；外部 options 键位图数量明显少于基准时拒绝覆盖基准。
+## 4. 关键代码地图
+
+### 4.1 女仆跟随 / 游荡 / 睡眠
+- `MaidFollowHandler.java`：服务端跟随监督；位置差移动检测（`PlayerTickEvent.Post`）、远距/出视野传送、`isOwnerMoving`、`clearOwnerTarget`、`maintainFollowTarget`。
+- `mixin/MaidFollowOwnerTaskMixin.java`：替换 TLM 跟随任务起点；步态、游泳分支、主人静止时清除旧目标。
+- `mixin/MaidAwaitTaskMixin.java`：保留主人目标/回床目标/范围内游荡目标，避免 TLM 边界擦除。
+- `mixin/MaidBrainStrollMixin.java`：替换 TLM RandomStroll 为 0.4/10×7 边界感知游荡；家园模式目标必须落在限制内。
+- `MaidIdleRoamHandler.java`：独立空闲游荡调度器；参考猫的约 60 tick 节奏，跟随/家园模式都工作；清理 20 tick 卡死目标；家园兜底取点。
+- `MaidSwimFollowHandler.java`：水中目标选择；主人在岸上时先上岸、不直接追主人；主人也在水中时追主人；到岸清状态、恢复 ground navigation。
+- `MaidSwimManagerMixin.java`：泳姿稳定；只在 `wantToSwim && wet && !onGround` 时显示游泳姿态。
+- `MaidSleepHandler.java`：自动找床/回床/睡眠；`isHomeRestSleepBypass`、`resetForSummon`、临时扩大家园限制到床。
+- `mixin/SchedulePosMixin.java`：回床/睡眠/游泳期间跳过 TLM SchedulePos 回中心。
+- `mixin/EntityMaidRestrictionMixin.java` + `MaidHomeArea.java` + `CivilHomeCompat.java`：混合家园判定（32 格 + Civillis）。
+- `MaidVehicleInteractHandler.java`：载具右键女仆背包 GUI。
+
+### 4.2 摇铃
+- `mixin/ServantBellMixin.java`：即时摇铃入口、全维度已加载女仆搜索、跨维度 gate。
+- `ServantBellSummonQueue.java`：未加载区块队列；`MaidWorldData` 选最新时间戳；force chunk + 60 秒超时。
+- `MaidSummonUtil.java`：NBT 跨维度 transfer、`summonMaid`、`arrive` 清空旧大脑/导航/回床状态。
+
+### 4.3 飞机 / 渲染 / 客户端
+- `AircraftLightBlockHandler.java`：原版 `minecraft:light` 航标灯；读取 Civilian Aviation 灯定义与 bbmodel 灯位；照度/闪烁/清理。
+- `mixin/CivilianAviationLightMixin.java`：停用 TLM 异常光锥/光斑渲染。
+- `mixin/EntitySeatAttachmentMixin.java`、`VehicleSeatRotationMixin.java`、`WarshipSeatRotationMixin.java`、`VehiclePassengerDismountMixin.java`、`AircraftWaterDismountMixin.java`、`BuzzardBoardFixMixin.java`、`CivilianAnyPlayerControlMixin.java`：载具座位/下机/视角/交互兼容。
+- `MaidVehicleSyncHandler.java`：女仆载具状态与主人同步。
+- `client/ResourcePackLock.java` + `mixin/OptionsResourcePackMixin.java`：材质包锁与保存前补齐。
+- `client/MaidKeybindGuard.java` + `mixin/OptionsKeybindMixin.java`：键位保护与可编辑基准。
+- `AltitudeOptimizerConfig.java`、`AltitudeServerOptimizer.java`、`client/AltitudeVoxyOptimizer.java`、`client/BackgroundWorkPauser.java`、`client/ShaderCompat.java`：高海拔 Voxy/服务端 LOD 优化。
+- `CreativeTabFilterHandler.java`：隐藏指定创造栏条目。
+
+### 4.4 配置与外部数据
+- `config/maidtweaks-common.toml`：主配置；`followWalkDistance` 默认 32。
+- `config/maidtweaks/resourcepacks-golden.txt`：材质包基准。
+- `config/maidtweaks/keybinds-golden.txt`：键位基准。
+- `config/maidtweaks/altitude-optimization.json`：高海拔优化参数。
+- `saves/<world>/datapacks/maidtweaks-aircraft-tuning/`：飞机座位/视角数据包覆盖（不修改第三方 jar）。
+
+## 5. 错误与经验目录（必须保留）
+
+### 5.1 飞机座位与视角
+- 现象：Trimotor 驾驶位抬高后脑袋穿模、顶到舱顶。
+- 根因：Trimotor 驾驶舱顶部可用空间不足；抬高坐姿会直接穿模。
+- 结论：**Trimotor 坐姿与视线保持原版**；双翼机净视线 +0.25 格（座位 +0.25、镜头偏移 0）。飞机参数优先走世界数据包，不改第三方 jar。
+- 经验：任何抬高都要按 0.05 格验证；用户确认顶头后不要继续尝试视线偏移。
+
+### 5.2 女仆边界 / 跟随 / 游泳
+- 现象 1：空闲女仆走到人工边界就掉头。
+  - 根因：跟随任务在主人静止时按固定距离拉回；随机游荡目标越界后被 `MaidAwaitTask` 擦除。
+  - 修复：删除人工 idle 边界；`MaidAwaitTaskMixin` 保留目标；家园目标边界内选点；主人静止时清除旧主人目标。
+- 现象 2：远距传送、游泳跟随全部失效，女仆站桩。
+  - 根因：修边界时加了 `if (!ownerMoving) return;` 且主人静止直接取消 TLM 跟随任务。服务端玩家速度/行走动画在载具、传送、静止时不可靠，导致跟随完全停摆。
+  - 修复：远距/出视野传送移到移动判定之前；新增 `PlayerTickEvent.Post` 位置差跟踪（0.0004 阈值 + 10 tick 宽限），兼容载具与水中；水中视为有效跟随；主人静止仅清除旧主人目标。
+- 现象 3：主人静止时女仆仍然以主人为目标、被往回拉。
+  - 根因：旧的 `WALK_TARGET`（EntityTracker owner）留在脑中，TLM 任务取消后没人覆盖。
+  - 修复：`MaidFollowHandler.clearOwnerTarget` 清 `WALK_TARGET`/`PATH`/`LOOK_TARGET` 并停止导航。
+- 现象 4：主人也在水里时女仆反而去岸上。
+  - 根因：`MaidSwimFollowHandler` 无条件优先找岸。
+  - 修复：主人水中时保持主人目标；主人在岸时才游泳回岸；家园模式仍只回岸。
+- 现象 5：上岸时水边抽搐。
+  - 根因：水中直接以主人为目标，TLM water/ground 导航在水边反复切换；跳上岸瞬间又被重新设主人目标；`wantToSwim` 残留使 `MaidMoveControl` 持续施加游泳速度；岸边点可能不在水边/过高。
+  - 修复：水中且主人在岸时**先以相邻水岸方块为目标**（要求空气、实体地面、上方无方块、水平相邻有水，按距离+高度差选最近）；离水即 `setWantToSwim(false)`，只有 `onGround && !wet` 才清 `SWIM_TO_LAND`；到岸后若仍在 water navigation 则 `resetNavigation` 切回 basic，清 WALK_TARGET/PATH，再恢复地面跟随；主人也在水中则仍跟主人。
+
+### 5.3 摇铃 / 传送
+- 现象：摇铃传送后女仆头也不回走回原位。
+  - 根因：`MaidSummonUtil.arrive` 没清 `WALK_TARGET`/`PATH`/回床状态/骑乘；旧家目标残留。
+  - 修复：`MaidSleepHandler.resetForSummon` 清空大脑、回床、疾跑、游泳、fallback、床目标等；`arrive` 停止睡眠/下车/清零速度并重置家园到玩家。
+- 现象：全图/跨维度摇铃不是 100% 生效。
+  - 根因：TLM 1.5.4 重写了 `EntityMaid.changeDimension`，只做当前维度随机传送并返回 null；`MaidWorldData` 对同一 UUID 追加重复记录，队列取第一条可能得到过期坐标；坐载具/睡觉时直接 `teleportTo` 可能失败；600 tick 队列超时偏短。
+  - 修复：跨维度用 `MaidSummonUtil.transfer` NBT 迁移；队列按时间戳取最新记录；超时 1200 tick；传送前 stopSleeping/stopRiding；旧实体移除后清理 `MaidWorldData` 残留。
+
+### 5.4 空闲游荡
+- 现象：空闲女仆站桩，不游荡。
+  - 根因：TLM `MaidRunOne` 权重含 `DoNothing(30-60)` 与多种观察目标，RandomStroll 不保证触发；家园边界过滤可能 16 次全失败；陈旧 `WALK_TARGET` 让 `absent(WALK_TARGET)` 条件永远不满足。
+  - 修复：新增 `MaidIdleRoamHandler`，参考原版猫 `WaterAvoidingRandomStrollGoal`（interval 120，`Goal.reducedTickDelay` 折半到约 60 tick / 3 秒，10×7），女仆用 0.4 步速、50-70 tick 调度；跟随/家园模式都运行；家园目标边界内 + 高度图兜底；idle 任务 20 tick 导航不动则清陈旧目标。
+
+### 5.5 Mixin / 构建 / 资源包
+- 现象：模组加载崩溃，材质包看起来又掉了。
+  - 根因：`ServantBellMixin` 里放了 `public static` 辅助方法；Mixin 拒绝非 private 静态方法，加载阶段崩溃，`ResourcePackLock` 还没运行。
+  - 修复：辅助方法移入普通类 `MaidSummonUtil`；Mixin 中只保留 private 注入方法与 private `@Shadow`。
+  - 经验：先看日志 `Mixin apply ... failed`；任何加载崩溃导致的材质包丢失，先修崩溃再重启，资源包锁会恢复 12 个包。
+- 构建风险：部分源码重建工作副本缺少历史类，依赖 `build/classes/java/main` 旧 `.class`。该工作副本**禁止 `gradle clean`**，只 `compileJava` 后 overlay 到 live jar；正式仓库用完整源码 `./gradlew build`。
+- 键位保护：外部 options 键位数量明显少于 258 基准时拒绝覆盖基准，避免残缺 options 污染 golden。
+
+### 5.6 航标灯
+- 原版 `RenderType.eyes` 光锥在 Iris/Photon 下出现暗罩/白球，已停用。
+- 新做法：读取 Civilian Aviation 灯定义 JSON 与 bbmodel 灯位，使用临时 `minecraft:light` 方块在原版光照引擎中发光；仅灯光开关开、发动机开、玩家 128 格内放置；关灯/实体消失/服务器停止清理。
+- 注意：原版 light 方块不能染色；硬崩溃可能残留不可见光源，正常退服会清理；这是已知限制。
+## 6. 验证记录模板与交接检查表
+
+每次验证/试错在 `docs/VALIDATION_LOG.md` 追加一条，至少包含：
+
+```markdown
+### YYYY-MM-DD HH:mm - 标题
+- 类型：试错 / 修复 / 实机验证 / 发布
+- 现象：
+- 根因：
+- 改动文件：
+- 构建验证：`./gradlew build` 成功/失败（附摘要）
+- 实机验证：世界是否进入、日志关键行、功能观察、是否用户确认
+- 回滚备份：本地备份目录名（不写绝对路径）
+- 遗留问题 / 下一步：
+```
+
+下一次会话开始时（交接检查表）：
+
+1. 读 `docs/DEV_HANDOVER.md` 与 `docs/VALIDATION_LOG.md` 最后 3 条。
+2. 检查当前分支、`git status`、live jar 与配置状态；确认没有未保存的世界操作。
+3. 确认资源包锁 12 packs、键位保护 258 golden bindings 是否正常。
+4. 改动前先备份；退出/重启前必须 `cmd save-all flush` 并等待至少 5 秒。
+5. 改动后先仓库完整构建，再实机部署，再记录验证，再提交 GitHub，再做本地备份。
+
+## 7. 当前已知限制（2026-12-16）
+
+- 测试版不保证稳定；TLM 升级到 1.6+ 后需重新验证所有 mixin 目标。
+- 摇铃未加载区块依赖 TLM `MaidWorldData` 记录；若记录丢失无法定位未加载女仆；队列最多等 60 秒。
+- 航标灯使用临时原版 light 方块；异常硬崩溃可能留下不可见光源；不修改第三方模组 jar。
+- 原版 light 方块无颜色；红绿航标色只体现在飞机灯罩模型上。
+- 空闲游荡调度针对 idle 任务和允许 look-and-random-walk 的任务；工作类任务自身目标优先。
+- 跟随距离 32 格（2 区块）；主人静止且距离 ≤32 时女仆自由游荡，超过 32 或出视野才传送。
+- 资源包锁/键位保护只在客户端生效；基准文件位于 `config/maidtweaks/`。
+- 载具右键女仆背包只在主手空手时接管；手持物品保留原交互。
+
+## 8. 关键参考
+
+- 原版猫游荡参考：`WaterAvoidingRandomStrollGoal(cat, 0.8, 1.0000001E-5f)`；`RandomStrollGoal.DEFAULT_INTERVAL = 120`；`Goal.reducedTickDelay(120) = 60` → 期望约 60 tick（3 秒）一次尝试；搜索 10×7。
+- TLM 1.5.4 关键行为：
+  - `EntityMaid.hasRestriction()` 仅家园模式返回 true。
+  - `EntityMaid.changeDimension` 被重写为当前维度随机传送并返回 null。
+  - `MaidWorldData.addInfo` 追加不清旧记录。
+  - `MaidNavigationManager` 在 water/ground navigation 间切换，`wantToSwim` 驱动 `MaidMoveControl` 游泳物理。
+  - `MaidSwimManager.updatePose` 原始逻辑仅看 `wantToSwim && !onGround`。
+- 后续如果更换 TLM/IA/Civilian Aviation 版本：先核对 mixin 目标和上述类行为，再改代码。
