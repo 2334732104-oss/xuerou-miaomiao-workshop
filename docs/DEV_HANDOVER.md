@@ -443,3 +443,5 @@
 - 修改：voxyseedgen.json -> continuous=true、fillRadius=256、threads=6、trees=false、foliage=false、waterFeatures=true、structures=false、realChunks=false、renderDistance=0；Voxy sectionRenderDistance 与 altitude flightVoxySectionRenderDistance 统一为 8 sections=256 区块（4096 格），与 fillRadius 对齐；subdivision 仍可粗化到 256。
 - 实测：VoxySeedGen 日志出现 Voxy SeedGen is keeping up with you / fill started radius 256 kept up around you … 6 threads / done 212,928 chunks in 36.4s（首次铺满）；之后模拟 20 格/秒位移 300 格，Voxy telemetry renderListSections 稳定 200-226、draws 428-475、chunkBounds 保持 168-643，不再掉到个位数/0，topNodes 394。
 - 注意：首次进入世界会一次性铺 256 区块粗 LOD，实测 14fps 平均/1 最低约 36s；进度保存，后续续接。已提供回滚备份。
+
+- 用户实机确认（2026-12-17）：VoxySeedGen continuous 持续跟随与已加载区块/远景补齐生效，飞行和传送后地平线地形持续覆盖，验收通过。

@@ -341,3 +341,9 @@
 - 代码：AltitudeOptimizerConfig flightVoxySectionRenderDistance 默认 10 -> 8。
 - 验证日志：Voxy SeedGen is keeping up with you ... Filling 256 chunks around you with 6 threads；fill started radius 256 kept up around you, 3327 tiles, 6 threads；done 212,928 chunks in 36.4s；模拟 300 格位移后 renderListSections 200-226 / draws 428-475 / chunkBounds 168-643 / topNodes 394（此前远距离会掉到 8-20 sections / chunkBounds 0）。
 - 备份：pre-voxyseedgen-continuous-backup-20261217_175332、pre-voxyseedgen-keepup-backup-20261217_180306、voxyseedgen-keepup-deploy-backup-20261217_180346。
+
+
+### 2026-12-17 用户确认：VoxySeedGen continuous 持续跟飞生效
+
+- 用户实机确认：开启 VoxySeedGen continuous=true / fillRadius=256 / 6 线程后，已加载区块与粗 LOD 能跟随飞行/传送持续补齐，高空与云层以上也能持续看到脚下地形，不再掉成虚空。
+- 本次仅补记验收，不改代码、不重启；live 保持 maidtweaks-1.0.3-beta.jar（205886 字节，SHA256 E649A05464F0BE120D28CF479BB49ABA79AD5E20F3A1F1C17A40F03463F8DB7F）。
