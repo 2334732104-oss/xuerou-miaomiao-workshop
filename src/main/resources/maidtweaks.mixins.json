@@ -17,7 +17,14 @@
     "EntityMaidTeleportMixin",
     "MaidConfigManagerMixin",
     "EntityMaidRestrictionMixin",
-    "MaidBrainStrollMixin"
+    "MaidBrainStrollMixin",
+    "VehicleSeatRotationMixin",
+    "WarshipSeatRotationMixin",
+    "EntitySeatAttachmentMixin",
+    "VehiclePassengerDismountMixin",
+    "AircraftWaterDismountMixin",
+    "BuzzardBoardFixMixin",
+    "CivilianAnyPlayerControlMixin"
   ],
   "client": [
     "PauseScreenSaveMixin",
@@ -25,7 +32,10 @@
     "MaidMealRateMixin",
     "MaidSwimManagerMixin",
     "ScreenWidgetAccessor",
-    "OptionsKeybindMixin"
+    "OptionsKeybindMixin",
+    "CivilianAviationLightMixin",
+    "IrisProgramMixin",
+    "OptionsResourcePackMixin"
   ],
   "injectors": {
     "defaultRequire": 1

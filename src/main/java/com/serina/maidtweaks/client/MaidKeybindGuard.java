@@ -167,6 +167,10 @@ public final class MaidKeybindGuard {
             // Respect any keybind changes written to options.txt (in-game or manual edits).
             Map<String, String> existing = MaidKeybindGuard.loadGolden();
             if (map.equals(existing)) return;
+            if (!existing.isEmpty() && map.size() < existing.size() - 5) {
+                MaidTweaksMod.LOGGER.warn("[maidtweaks] options.txt keybind map looks incomplete ({} vs {} golden); keeping golden snapshot", map.size(), existing.size());
+                return;
+            }
             if (MaidKeybindGuard.writeGolden(map)) {
                 MaidTweaksMod.LOGGER.info("[maidtweaks] adopted options.txt keybindings as golden ({} entries)", map.size());
             }

@@ -4,7 +4,9 @@ import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.serina.maidtweaks.MaidConfig;
 import com.serina.maidtweaks.MaidFollowHandler;
 import com.serina.maidtweaks.MaidSleepHandler;
+import com.serina.maidtweaks.MaidSwimFollowHandler;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.behavior.EntityTracker;
@@ -17,9 +19,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
- * Safe-follow behavior with walk / jog / run gaits, bed-time pausing and the
- * long-distance teleport gate. TLM still owns the task itself; this mixin only
- * adjusts movement whenever the owner moves or is far away.
+ * Safe-follow behavior with walk / jog / run gaits, bed-time pausing, swim
+ * follow and cat-like persistence. While the owner is stationary the maid does
+ * not get pulled back; stale owner targets are cleared so idle roaming works.
  */
 @Mixin(targets = "com.github.tartaricacid.touhoulittlemaid.entity.ai.brain.task.MaidFollowOwnerTask")
 public abstract class MaidFollowOwnerTaskMixin {
@@ -27,7 +29,7 @@ public abstract class MaidFollowOwnerTaskMixin {
     private void maidtweaks$pauseFollowForBedCheck(ServerLevel level, EntityMaid maid, CallbackInfoReturnable<Boolean> cir) {
         if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
                 || maid.isSleeping()
-                || MaidSleepHandler.isSleepTimeAtHome(maid)) {
+                || MaidSleepHandler.isSleepingOrGoingToBed(maid)) {
             cir.setReturnValue(false);
         }
     }
@@ -36,13 +38,10 @@ public abstract class MaidFollowOwnerTaskMixin {
     private void maidtweaks$jogFollow(ServerLevel level, EntityMaid maid, long gameTime, CallbackInfo ci) {
         if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
                 || maid.isSleeping()
-                || MaidSleepHandler.isSleepTimeAtHome(maid)) {
+                || MaidSleepHandler.isSleepingOrGoingToBed(maid)) {
             maid.setSprinting(false);
             maid.getPersistentData().remove("maidtweaks_follow_sprint");
             ci.cancel();
-            return;
-        }
-        if (!MaidConfig.FOLLOW_WALK_ENABLED.get()) {
             return;
         }
         LivingEntity owner = maid.getOwner();
@@ -50,32 +49,40 @@ public abstract class MaidFollowOwnerTaskMixin {
                 || owner.isSpectator() || owner.isDeadOrDying()) {
             return;
         }
-        if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) {
-            return;
-        }
-        double distSqr = maid.distanceToSqr(owner);
-        double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
-        if (distSqr > max * max) {
+        if (!MaidConfig.FOLLOW_WALK_ENABLED.get()) return;
+        if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) return;
+        double distSqr = maid.distanceToSqr((Entity) owner);
+        double recall = MaidFollowHandler.recallRadiusBlocks(owner);
+        boolean ownerMoving = MaidFollowHandler.isOwnerLeaving(owner);
+        boolean maidWet = maid.isInWater() || maid.isUnderWater();
+        if (distSqr > recall * recall && (ownerMoving || maidWet)) {
             MaidFollowHandler.tryTeleport(maid, owner);
             ci.cancel();
             return;
         }
-        if (MaidConfig.SWIM_FOLLOW_TO_LAND.get() && maid.isInWater() && !owner.isInWater()
-                && distSqr <= 32.0 * 32.0) {
+        if (maid.isInWater() && !owner.isInWater() && MaidConfig.SWIM_FOLLOW_TO_LAND.get()) {
+            boolean shoreActive = maid.getPersistentData().getBoolean("maidtweaks_swim_to_land");
+            if (!shoreActive && MaidSwimFollowHandler.shouldWaterIdle(maid, owner)) {
+                ci.cancel();
+                return;
+            }
             maid.setSprinting(false);
             maid.getPersistentData().remove("maidtweaks_follow_sprint");
-            BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
-                    MaidConfig.FOLLOW_WALK_SPEED.get().floatValue(),
-                    MaidConfig.FOLLOW_STOP_DISTANCE.get());
+            MaidSwimFollowHandler.ensureSwimTarget(level, maid, owner);
             ci.cancel();
             return;
         }
-        boolean ownerMoving = owner.getDeltaMovement().horizontalDistanceSqr() > 0.0025
-                || owner.walkAnimation.speed() > 0.04;
-        double startDistance = MaidConfig.FOLLOW_START_DISTANCE.get();
-        if (!ownerMoving && distSqr <= startDistance * startDistance) {
+        boolean ownerFollowActive = MaidFollowHandler.isOwnerLeaving(owner);
+        if (!ownerFollowActive) {
+            MaidFollowHandler.handleOwnerIdle(maid, owner, distSqr);
+            ci.cancel();
+            return;
+        }        double startDistance = MaidConfig.FOLLOW_START_DISTANCE.get();
+        if (distSqr <= startDistance * startDistance) {
+            ci.cancel();
             return;
         }
+        MaidFollowHandler.markFollowTriggered(maid);
         double jogDistance = MaidConfig.FOLLOW_JOG_DISTANCE.get();
         double runDistance = MaidConfig.FOLLOW_RUN_ANIMATION_DISTANCE.get();
         boolean jogging = distSqr > jogDistance * jogDistance;
@@ -95,7 +102,7 @@ public abstract class MaidFollowOwnerTaskMixin {
                 })
                 .orElse(false);
         if (!alreadyTrackingOwner) {
-            BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
+            BehaviorUtils.setWalkAndLookTargetMemories((LivingEntity) maid, (Entity) owner,
                     (float) speed, MaidConfig.FOLLOW_STOP_DISTANCE.get());
         }
         ci.cancel();

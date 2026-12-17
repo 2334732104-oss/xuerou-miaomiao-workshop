@@ -23,15 +23,20 @@ public final class MaidHomeArea {
 
     public static boolean isWithinHomeArea(EntityMaid maid, BlockPos pos) {
         if (!maid.isHomeModeEnable()) return false;
+        return isNearHomeArea(maid, pos);
+    }
+
+    public static boolean isNearHomeArea(EntityMaid maid) {
+        return isNearHomeArea(maid, maid.blockPosition());
+    }
+
+    public static boolean isNearHomeArea(EntityMaid maid, BlockPos pos) {
         if (!(maid.level() instanceof ServerLevel level)) return false;
         BlockPos home = MaidSleepHandler.getHomePos(maid);
         if (home == null) return false;
         ResourceLocation homeDim = maid.getSchedulePos() != null ? maid.getSchedulePos().getDimension() : null;
         if (homeDim != null && !homeDim.equals(level.dimension().location())) return false;
-
-        double radius = BED_HOME_RADIUS;
-        if (home.distSqr(pos) <= radius * radius) return true;
-
+        if (home.distSqr(pos) <= BED_HOME_RADIUS * BED_HOME_RADIUS) return true;
         if (ModList.get().isLoaded("civil")) {
             if (LOGGED_CIVIL.compareAndSet(false, true)) {
                 MaidTweaksMod.LOGGER.info("[maidtweaks] Civilis mixed home area active (bed radius {} + town center/civilized zone)", BED_HOME_RADIUS);

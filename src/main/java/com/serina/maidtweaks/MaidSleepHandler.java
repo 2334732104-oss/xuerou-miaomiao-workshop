@@ -16,6 +16,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -23,6 +24,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -41,6 +43,7 @@ import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
@@ -60,6 +63,12 @@ public final class MaidSleepHandler {
     private static final String FALLBACK_ORIGINAL = "maidtweaks_bed_original_schedule";
     private static final String GOING_TO_BED = "maidtweaks_going_to_bed";
     private static final Map<UUID, BlockPos> BED_TARGETS = new HashMap<UUID, BlockPos>();
+    private static final Map<UUID, Long> NEXT_SLEEPY_PROMPT = new ConcurrentHashMap<UUID, Long>();
+    private static final int SLEEPY_PROMPT_FIRST_MIN = 60;
+    private static final int SLEEPY_PROMPT_FIRST_MAX = 140;
+    private static final int SLEEPY_PROMPT_MIN = 240;
+    private static final int SLEEPY_PROMPT_MAX = 480;
+    private static final int SLEEPY_LINE_COUNT = 8;
 
     private MaidSleepHandler() {
     }
@@ -142,7 +151,21 @@ public final class MaidSleepHandler {
                 MaidSleepHandler.stopBedWalk(maid2);
                 continue;
             }
-            if (MaidSleepHandler.recentlyAttempted(maid2)) continue;
+            if (maid2.isHomeModeEnable()) {
+                if (maid2.getPersistentData().getBoolean(GOING_TO_BED)) continue;
+                if (MaidSleepHandler.recentlyAttempted(maid2)) continue;
+                BlockPos bed = MaidSleepHandler.findNearbyBed(level, maid2);
+                if (bed != null) {
+                    if (MaidSleepHandler.putToSleep(maid2, bed)) continue;
+                    MaidSleepHandler.enqueueRetry(maid2);
+                    continue;
+                }
+                MaidSleepHandler.stopBedWalk(maid2);
+                MaidSleepHandler.scheduleFallback(maid2, level);
+                continue;
+            }
+            // Follow mode: sleep when a bed is available (or home is reached),
+            // otherwise keep following; sleepy lines are flavor only.
             if (maid2.getPersistentData().getBoolean(GOING_TO_BED)) continue;
             BlockPos bed = MaidSleepHandler.findNearbyBed(level, maid2);
             if (bed != null) {
@@ -151,7 +174,7 @@ public final class MaidSleepHandler {
                 continue;
             }
             MaidSleepHandler.stopBedWalk(maid2);
-            MaidSleepHandler.scheduleFallback(maid2, level);
+            MaidSleepHandler.maybeSendSleepyPrompt(level, maid2);
         }
     }
 
@@ -160,29 +183,58 @@ public final class MaidSleepHandler {
     }
 
     private static boolean isSleepEligible(EntityMaid maid) {
-        if (!maid.isAlive() || !maid.canBrainMoving() || isGuarding(maid)) return false;
+        if (!maid.isAlive() || !maid.canBrainMoving() || MaidSleepHandler.isGuarding(maid)) return false;
         if (maid.getScheduleDetail() != Activity.REST) return false;
-        if (!maid.isHomeModeEnable()) {
-            BlockPos home = MaidSleepHandler.getHomePos(maid);
-            if (home != null
-                    && !maid.getPersistentData().getBoolean(GOING_TO_BED)
-                    && !MaidSleepHandler.isMaidNearHome(maid, home)) {
-                return false;
-            }
-        }
         return true;
     }
 
-    public static boolean isSleepTimeAtHome(EntityMaid maid) {
-        if (!((Boolean)MaidConfig.ENABLED.get()).booleanValue()
-                || !((Boolean)MaidConfig.SLEEP_ENABLED.get()).booleanValue()) return false;
+    public static boolean isHomeRestSleepBypass(EntityMaid maid) {
+        return ((Boolean) MaidConfig.ENABLED.get()).booleanValue()
+                && ((Boolean) MaidConfig.SLEEP_ENABLED.get()).booleanValue()
+                && maid.isAlive()
+                && maid.isHomeModeEnable()
+                && maid.getScheduleDetail() == Activity.REST
+                && (maid.isSleeping() || maid.getPersistentData().getBoolean(GOING_TO_BED));
+    }
+
+    public static void resetForSummon(EntityMaid maid) {
+        maid.getPersistentData().remove(GOING_TO_BED);
+        maid.getPersistentData().remove("maidtweaks_swim_to_land");
+        maid.getPersistentData().remove("maidtweaks_follow_sprint");
+        maid.getPersistentData().remove(FALLBACK_ORIGINAL);
+        BED_TARGETS.remove(maid.getUUID());
+        NEXT_SLEEPY_PROMPT.remove(maid.getUUID());
+        RETRIES.remove(maid.getUUID());
+        FALLBACKS.remove(maid.getUUID());
+        SLEEP_ATTEMPT.remove(maid.getUUID());
+        try {
+            Brain brain = maid.getBrain();
+            brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+            brain.eraseMemory(MemoryModuleType.LOOK_TARGET);
+            brain.eraseMemory(MemoryModuleType.PATH);
+            brain.eraseMemory(MemoryModuleType.ATTACK_TARGET);
+        } catch (Throwable ignored) {
+        }
+        try {
+            maid.getNavigation().stop();
+        } catch (Throwable ignored) {
+        }
+        maid.setSprinting(false);
+        maid.setDeltaMovement(Vec3.ZERO);
+        maid.fallDistance = 0.0f;
+    }
+
+    public static boolean isSleepingOrGoingToBed(EntityMaid maid) {
+        if (!((Boolean) MaidConfig.ENABLED.get()).booleanValue()
+                || !((Boolean) MaidConfig.SLEEP_ENABLED.get()).booleanValue()) return false;
         if (!maid.isAlive()) return false;
-        if (maid.getScheduleDetail() != Activity.REST) return false;
-        if (maid.getPersistentData().getBoolean(GOING_TO_BED) || maid.isSleeping()) return true;
-        if (maid.isHomeModeEnable()) return true;
-        if (!maid.canBrainMoving() || isGuarding(maid)) return false;
-        BlockPos home = MaidSleepHandler.getHomePos(maid);
-        return home != null && MaidSleepHandler.isMaidNearHome(maid, home);
+        return maid.isSleeping() || maid.getPersistentData().getBoolean(GOING_TO_BED);
+    }
+
+    /** Kept for binary compatibility with older compiled helpers. */
+    @Deprecated
+    public static boolean isSleepTimeAtHome(EntityMaid maid) {
+        return MaidSleepHandler.isSleepingOrGoingToBed(maid);
     }
 
     public static BlockPos getHomePos(EntityMaid maid) {
@@ -211,6 +263,7 @@ public final class MaidSleepHandler {
      */
     private static boolean putToSleep(EntityMaid maid, BlockPos pos) {
         if (!MaidSleepHandler.isSleepEligible(maid)) return false;
+        NEXT_SLEEPY_PROMPT.remove(maid.getUUID());
         MaidSleepHandler.assignOwnBed(maid, pos);
         double distSqr = maid.distanceToSqr((double)pos.getX() + 0.5, (double)pos.getY() + 0.8, (double)pos.getZ() + 0.5);
         if (distSqr > 9.0) {
@@ -308,7 +361,7 @@ public final class MaidSleepHandler {
     private static BlockPos findNearbyBed(ServerLevel level, EntityMaid maid, boolean requireReachable) {
         PoiManager poi = level.getPoiManager();
         BlockPos center0 = maid.blockPosition();
-        if (maid.isHomeModeEnable()) {
+        if (maid.isHomeModeEnable() || MaidHomeArea.isNearHomeArea(maid)) {
             BlockPos home = MaidSleepHandler.getHomePos(maid);
             if (home != null && level.dimension().location().equals(maid.getSchedulePos().getDimension())) {
                 center0 = home;
@@ -366,7 +419,8 @@ public final class MaidSleepHandler {
                 if (owner == null || owner.blockPosition().distSqr(bed) > (double)ownerHomeRadius * (double)ownerHomeRadius) continue;
             }
             if (hadRestriction) {
-                maid.restrictTo(bed, 64);
+                int pathRadius = Math.max(64, (int) Math.ceil(Math.sqrt(bed.distSqr(maid.blockPosition()))) + 8);
+                maid.restrictTo(bed, pathRadius);
             }
             var path = maid.getNavigation().createPath(bed, 1);
             if (path != null && path.canReach()) {
@@ -655,6 +709,32 @@ public final class MaidSleepHandler {
             MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} bound home point to bed at {}", (Object)maid.getUUID(), (Object)bed);
         } catch (Throwable ignored) {
         }
+    }
+
+    private static void maybeSendSleepyPrompt(ServerLevel level, EntityMaid maid) {
+        if (maid.isHomeModeEnable() || maid.isSleeping()
+                || maid.getPersistentData().getBoolean(GOING_TO_BED)) return;
+        UUID id = maid.getUUID();
+        long now = level.getGameTime();
+        Long next = NEXT_SLEEPY_PROMPT.get(id);
+        if (next == null) {
+            NEXT_SLEEPY_PROMPT.put(id, now + SLEEPY_PROMPT_FIRST_MIN
+                    + maid.getRandom().nextInt(SLEEPY_PROMPT_FIRST_MAX - SLEEPY_PROMPT_FIRST_MIN + 1));
+            return;
+        }
+        if (now < next) return;
+        NEXT_SLEEPY_PROMPT.put(id, now + SLEEPY_PROMPT_MIN
+                + maid.getRandom().nextInt(SLEEPY_PROMPT_MAX - SLEEPY_PROMPT_MIN + 1));
+        LivingEntity owner = maid.getOwner();
+        if (!(owner instanceof ServerPlayer player) || player.level() != level || player.isSpectator()) return;
+        if (maid.distanceToSqr(player) > 64.0 * 64.0) return;
+        int line = maid.getRandom().nextInt(SLEEPY_LINE_COUNT);
+        Component message = Component.empty()
+                .append(maid.getDisplayName())
+                .append(Component.literal("："))
+                .append(Component.translatable("maidtweaks.sleepy." + line))
+                .withStyle(ChatFormatting.YELLOW);
+        player.displayClientMessage(message, true);
     }
 
     private static Set<BlockPos> collectOwnedBeds(ServerLevel level, EntityMaid self) {
