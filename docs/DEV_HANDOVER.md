@@ -346,3 +346,15 @@
   - **强加载范围** `strongLoadRadiusBlocks(owner) = 服务端 simulationDistance × 16`（主人为中心的模拟距离；此范围内实体在 tick，女仆可正常走/游）。路径 `unreachable` 检查只有在女仆超出强加载范围时才允许传送；范围内即使短暂寻路失败也不拉回，让正常重寻路追上。
   - **弱加载范围** `weakLoadRadiusBlocks(owner) = 视距 renderDistanceChunks × 16`（主人为中心的已加载外圈）。超出弱加载范围才做 out-of-sight 硬传送。
   - 两者与跟随滞回配合：主人小幅移动留在强加载范围内 → 不触发跟随/不传送；主人真正离开 4 格锚点 → 正常跟随；超出强加载范围且路径不可达 → 单次传送回主人（回到强区后不会反复触发）；超出弱加载范围 → 硬传送。避免「稍微一动就反复拉回」。
+
+### 5.16 空手右键女仆打不开物品栏修复（2026-12-17 10:32）
+
+- 现象：空手对准女仆右键仍打不开女仆物品栏；之前 `MaidVehicleInteractHandler` 只监听 `EntityInteract` 且要求 `maid.isPassenger()`，覆盖不足。
+- 修复（服务端 `MaidVehicleInteractHandler`）：
+  - 同时监听 `PlayerInteractEvent.EntityInteract` 与 `EntityInteractSpecific`（客户端右键实体先发带位置包，再发普通交互包）。
+  - 不再要求女仆是乘客：任何存活、未睡眠、属于该玩家的女仆，主手空时右键均可打开。
+  - `@SubscribeEvent(priority = EventPriority.HIGHEST)` 先于其他监听器打开并取消事件；1 tick 去重避免两个包重复打开。
+- 修复（客户端新增 `client/MaidInteractClientHandler`）：
+  - 监听 `InputEvent.MouseButton.Pre` 原始右键按下；当屏幕为空、主手空、准星指向自有清醒女仆时，主动发送 `ServerboundInteractPacket` 并消费鼠标事件。
+  - 原因：玩家驾驶部分载具时 `LocalPlayer.isHandsBusy()` 为 true，`Minecraft.startUseItem()` 直接 return，原版右键交互包根本不会发出；仅靠服务端事件永远收不到。客户端射线先用 `mc.hitResult`，否则用 `ProjectileUtil` 只对女仆做实体射线（忽略载具遮挡，贴墙截断）。
+- 备份：所有改动前已备份 live jar 与源码到 `H:\BA-Local\notes\maid-interact-prechange-backup-20261217_102559`，部署后另有完整备份。

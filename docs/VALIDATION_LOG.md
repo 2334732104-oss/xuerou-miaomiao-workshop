@@ -262,3 +262,13 @@
 - 构建：本地 `compileJava`、仓库 `build` 均成功。
 - 实机：live jar 190980 字节，世界 `12138` 正常加载；资源包锁 12、键位 258、无 Mixin/FML 错误；mixins.json 已确认不含 `MobAccessor`/`MaidNavigationManagerMixin`。
 - 回滚备份：`shore-rollback-newrules-backup-20261217_101518`
+
+### 2026-12-17 10:32 - 空手右键女仆打开物品栏（双事件 + 客户端载具忙手兜底）
+
+- 用户反馈：空手对准女仆右键仍不能打开女仆物品栏；并强调所有改动必须备份在不影响运行的安全位置以便回滚。
+- 备份：改前备份 `H:\BA-Local\notes\maid-interact-prechange-backup-20261217_102559`（live jar 190980 + 双份源码）；部署备份 `H:\BA-Local\notes\maid-interact-deploy-backup-20261217_102649`。
+- 根因：旧 `MaidVehicleInteractHandler` 只监听 `EntityInteract` 且限定 `maid.isPassenger()`；另外驾驶载具时 `LocalPlayer.isHandsBusy()` 为 true，`Minecraft.startUseItem()` 直接返回，客户端不会发送实体交互包。
+- 修复：
+  - `MaidVehicleInteractHandler`：同时处理 `EntityInteract` / `EntityInteractSpecific`，HIGHEST 优先级；空主手、存活未睡眠、自有女仆即可 `openMaidGui`；1 tick 去重；不要求乘客。
+  - 新增客户端 `client/MaidInteractClientHandler`：`InputEvent.MouseButton.Pre` 原始右键按下时，如果主手空且准星/女仆专用实体射线命中自有清醒女仆，主动发送 `ServerboundInteractPacket` 并取消鼠标事件。
+- 构建：本地 `compileJava` 成功；live jar 194916 字节，包含 `client/MaidInteractClientHandler.class`；世界 `12138` 正常加载、资源包锁 12、键位 258、无 Mixin/FML 错误；待用户实机右键确认。
