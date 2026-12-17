@@ -374,3 +374,13 @@
 - 输入法：实际使用微信输入法 WeType 1.4.3.9；已关闭 设置-输入 中的 [符号自动转换]（数字间部分符号处理为英文标点，例如 12：00 替换为 12:00）。误改的 Microsoft Pinyin 值已移除。截图存归档 `wetype-before.png` / `wetype-after.png`。
 - 飞机门调研：详见 `docs/AIRCRAFT_DOORS_RESEARCH.md`。官方 Immersive Aircraft 1.7.0 无门，右键直接 startRiding；Man of Many Planes/Immersive Machinery 无飞机门；ia_steampunked Buzzard 与 Civilian Aviation 各自实现门盒/开关；未改任何飞机代码。
 - 女仆范围：用户明确全部为格数、无区块；当前模组代码未因加载范围改动，待确认 8/16/32 或 12/24/32 格的三档含义后实施。
+
+### 5.19 女仆范围定为 12/24/32 格；撤销自研飞机门交互（2026-12-17 11:22）
+
+- 女仆加载/活动范围全部改为格数，固定三档，与游戏环境 simulationDistance/renderDistance/altitude optimizer 完全解耦：
+  - 强加载/强活动半径 = 12 格：完整女仆逻辑；路径临时不可达不传送，主人小幅移动不拉回。
+  - 弱加载/弱活动半径 = 24 格：跟随或游泳中，超过 24 格且主人正在离开或女仆在水中 -> 硬传送回主人（reason=weak-load）；12-24 格之间仍正常跟随/自然返回。
+  - 外圈锚点 = 32 格（followWalkDistance=32）：主人陆地静止时的猫式游荡/水漂锚点上限；此状态不因 24-32 格粗暴传送，自然返回；超过 32 的移动/水中仍触发 weak-load 回传。
+- 修改 MaidFollowHandler：新增 STRONG_LOAD_RADIUS_BLOCKS=12、WEAK_LOAD_RADIUS_BLOCKS=24、OUTER_ROAM_RADIUS_BLOCKS=32；strongLoadRadiusBlocks/weakLoadRadiusBlocks 返回固定格数不再读环境；新增 recallRadiusBlocks=min(followWalkDistance,24)；tickFollow 与 tryTeleport、MaidFollowOwnerTaskMixin 使用 weak-load 回传半径。
+- 飞机门：按用户要求不再使用 maidtweaks 自研门交互。已删除 AircraftDoorBoardHandler.java 与所有编译残留，恢复 Civilian Aviation 原版右键行为：准星命中当前活动门 AABB（3格）即发送 DoorMessage 开关门；未命中门盒则走 super.interact 上机。带门/无门飞机均保持原版；不修改任何飞机 jar。
+- 部署：live jar 195003 字节，已确认 jar 内无 AircraftDoorBoardHandler；MaidFollowHandler 与构建一致；世界 12138 已加载，无 Mixin/FML 错误。

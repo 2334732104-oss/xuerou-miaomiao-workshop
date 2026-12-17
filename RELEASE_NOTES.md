@@ -168,3 +168,4 @@ sleep.walkSpeed = 0.45
 - 10:00 上岸算法修正：dog landing 改用原版 `GroundPathNavigation`（canFloat=false）与原版 `MoveControl`（自动换装并在结束时恢复 TLM 导航），复刻原版猫狗 `FollowOwnerGoal` 水路 + `Mob.jumpInLiquidInternal` +0.3 Y 跳上岸；80% 泳速不再覆盖狗式上岸。
 - 10:20 回滚旧手工岸点游泳方案并叠加新规则（主人在岸时优先朝主人方向岸点游、泳装一格水漂浮、岸游启动后不切回漂浮、80% 泳速、32 格统一）；移除原版狗导航换装；主人跟随新增 4 格移动滞回 + 以主人为中心的强加载（模拟距离）禁止临时 unreachable 传送 / 弱加载（视距）外硬传送，修复稍微一动就被反复拉回。
 - 10:32 修复空手右键女仆物品栏：服务端同时处理 EntityInteract 与 EntityInteractSpecific、HIGHEST 优先级、不再限定乘客；新增客户端原始右键兜底（驾驶载具 handsBusy 导致原版不发交互包时主动发送 ServerboundInteractPacket 并取消鼠标事件）；所有改动前后均备份到 H:\BA-Local\notes 非运行目录。
+- 11:22 女仆相对主人范围固定为 12/24/32 格（强活动 12、弱活动 24、游荡锚点 32；不读游戏环境）；撤销 maidtweaks 自研飞机门交互，恢复 Civilian Aviation 原版右键门盒开门；无门飞机原样；live jar 195003。

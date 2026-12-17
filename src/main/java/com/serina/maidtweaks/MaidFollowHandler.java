@@ -37,6 +37,10 @@ public final class MaidFollowHandler {
     private static final Map<UUID, Vec3> LAST_OWNER_POS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> OWNER_MOVING_UNTIL = new ConcurrentHashMap<>();
     private static final Map<UUID, Vec3> OWNER_IDLE_ANCHOR = new ConcurrentHashMap<>();
+    /** Owner-relative maid loading bands, in blocks (never chunks / never environment-derived). */
+    public static final double STRONG_LOAD_RADIUS_BLOCKS = 12.0;
+    public static final double WEAK_LOAD_RADIUS_BLOCKS = 24.0;
+    public static final double OUTER_ROAM_RADIUS_BLOCKS = 32.0;
     private static final int CHECK_INTERVAL_TICKS = 5;
     private static final int ATTEMPT_COOLDOWN_TICKS = 10;
     private static final int PATH_RECHECK_TICKS = 20;
@@ -106,22 +110,28 @@ public final class MaidFollowHandler {
         double distSqr = maid.distanceToSqr(owner);
         int renderChunks = MaidFollowHandler.renderDistanceChunks(owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
-        // Weak loading boundary = owner-centered view distance; hard out-of-sight bound.
-        double sight = weakLoadRadiusBlocks(owner);
-        // Strong loading boundary = owner-centered simulation distance; inside it
-        // the maid is actively ticking, so temporary path failure must never yank her.
+        // Owner-relative maid bands in blocks (12 / 24 / 32):
+        // strong = 12: full active, never teleport for temporary path failure.
+        // weak   = 24: active follow/swim recall boundary when owner is leaving or in water.
+        // outer  = 32 (followWalkDistance): land idle cat-roam anchor / natural return range.
         double strong = strongLoadRadiusBlocks(owner);
+        double recall = recallRadiusBlocks(owner);
+        double outer = Math.max(OUTER_ROAM_RADIUS_BLOCKS, max);
         boolean maidWet = maid.isInWater() || maid.isUnderWater();
         boolean ownerWet = owner.isInWater() || owner.isUnderWater();
         boolean waterToLand = MaidConfig.SWIM_FOLLOW_TO_LAND.get() && maidWet && !ownerWet;
         // Follow trigger uses the owner-movement deadband (isOwnerLeaving), not raw
         // micro-motion. A tiny owner twitch keeps cat-like roaming active.
         boolean ownerMoving = isOwnerLeaving(owner);
-        if (distSqr > sight * sight) {
-            MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "out-of-sight");
+        // Outside the weak maid band (24 blocks) while following or swimming:
+        // hard recall back to the owner. While the owner is idle on land we do
+        // NOT yank a roaming maid at 24 blocks; she naturally returns inside the
+        // 32-block outer anchor. Only beyond the outer anchor fallback teleports.
+        if (distSqr > recall * recall && (ownerMoving || maidWet)) {
+            MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "weak-load");
             return;
         }
-        if (distSqr > max * max && (ownerMoving || maidWet)) {
+        if (distSqr > outer * outer && (ownerMoving || maidWet)) {
             MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "distance");
             return;
         }
@@ -197,18 +207,20 @@ public final class MaidFollowHandler {
         return true;
     }
 
-    /** Strong loaded range: owner-centered simulation distance (entities actively tick). */
+    /** Owner-relative maid strong band, in blocks. Never derived from game environment loading. */
     public static double strongLoadRadiusBlocks(LivingEntity owner) {
-        if (owner.getServer() != null) {
-            int simChunks = owner.getServer().getPlayerList().getSimulationDistance();
-            if (simChunks > 0) return simChunks * 16.0;
-        }
-        return Math.min(weakLoadRadiusBlocks(owner), 64.0);
+        return STRONG_LOAD_RADIUS_BLOCKS;
     }
 
-    /** Weak loaded range: owner-centered view distance (chunks loaded, not necessarily ticking). */
+    /** Owner-relative maid weak band, in blocks. Never derived from game environment loading. */
     public static double weakLoadRadiusBlocks(LivingEntity owner) {
-        return (double) renderDistanceChunks(owner) * 16.0;
+        return WEAK_LOAD_RADIUS_BLOCKS;
+    }
+
+    /** Effective recall boundary for a following/swimming maid: only the owner-relative weak band. */
+    public static double recallRadiusBlocks(LivingEntity owner) {
+        double configured = MaidConfig.FOLLOW_WALK_DISTANCE.get();
+        return Math.min(configured, WEAK_LOAD_RADIUS_BLOCKS);
     }
 
     public static boolean isOwnerMoving(LivingEntity owner) {
@@ -326,13 +338,13 @@ public final class MaidFollowHandler {
         if (maid.isHomeModeEnable()) return false;
         if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) return false;
         double distSqr = maid.distanceToSqr(owner);
-        double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
-        if (distSqr <= max * max) return false;
+        double recall = MaidFollowHandler.recallRadiusBlocks(owner);
+        if (distSqr <= recall * recall) return false;
         boolean ownerMoving = MaidFollowHandler.isOwnerLeaving(owner);
         boolean maidWet = maid.isInWater() || maid.isUnderWater();
         if (!ownerMoving && !maidWet) return false;
         return MaidFollowHandler.teleport(maid, owner, maid.level().getGameTime(), distSqr,
-                MaidFollowHandler.renderDistanceChunks(owner), "distance");
+                MaidFollowHandler.renderDistanceChunks(owner), "weak-load");
     }
 
     private static boolean followConditionsMet(EntityMaid maid, LivingEntity owner) {

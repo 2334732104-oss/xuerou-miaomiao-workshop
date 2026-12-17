@@ -52,10 +52,10 @@ public abstract class MaidFollowOwnerTaskMixin {
         if (!MaidConfig.FOLLOW_WALK_ENABLED.get()) return;
         if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) return;
         double distSqr = maid.distanceToSqr((Entity) owner);
-        double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
+        double recall = MaidFollowHandler.recallRadiusBlocks(owner);
         boolean ownerMoving = MaidFollowHandler.isOwnerLeaving(owner);
         boolean maidWet = maid.isInWater() || maid.isUnderWater();
-        if (distSqr > max * max && (ownerMoving || maidWet)) {
+        if (distSqr > recall * recall && (ownerMoving || maidWet)) {
             MaidFollowHandler.tryTeleport(maid, owner);
             ci.cancel();
             return;

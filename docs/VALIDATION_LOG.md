@@ -284,3 +284,10 @@
 - 微信输入法：在 输入 页关闭 符号自动转换（当前 toggle 已灰/关，打印窗口截图确认）；Microsoft Pinyin 注册表改动已还原。未改模组代码。
 - 飞机门调研写入 `docs/AIRCRAFT_DOORS_RESEARCH.md`：官方 IA 无门；Man of Many Planes/Immersive Machinery 无门；IA Steampunked Buzzard 固定门盒、reach6.0、12tick自动关门；Civilian Aviation per-model 门盒、reach3.0、DoorMessage 8格校验、上机/引擎启动自动关门；未改飞机部分。
 - 女仆范围单位纠正为格数；未做区块 ticket 或环境加载改动，等待三档行为确认。
+
+### 2026-12-17 11:22 - 女仆范围 12/24/32 格落地；移除自研飞机门交互
+
+- 女仆：MaidFollowHandler 固定 12/24/32 格，不再从服务端 simulation/view 距离推导；weak-load 回传仅用于主人离开/水中，陆地静止 24-32 仍自然游荡返回；tryTeleport 与 MaidFollowOwnerTaskMixin 同步用 recallRadiusBlocks。
+- 飞机门：删除 AircraftDoorBoardHandler.java 及本地 build 残留；staging 从 live jar 重写时显式剔除旧 AircraftDoorBoardHandler.class；恢复 Civilian Aviation 原版右键开门（DoorMessage / 3格门盒射线），不自研统一状态机。
+- 构建：本地 compileJava 成功；staging 195003 字节，jar 内无 AircraftDoorBoardHandler；MaidFollowHandler/MaidFollowOwnerTaskMixin 与构建匹配；世界 12138 加载正常、无 Mixin/FML 错误。
+- 备份：改前 pre-remove-aircraftdoor-backup-20261217_111527；部署 remove-aircraftdoor-deploy-backup-20261217_111606。
