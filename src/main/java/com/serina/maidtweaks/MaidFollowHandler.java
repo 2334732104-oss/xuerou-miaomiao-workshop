@@ -144,6 +144,11 @@ public final class MaidFollowHandler {
             return;
         }
         MaidFollowHandler.maintainFollowTarget(maid, owner, distSqr);
+        if (maidWet || ownerWet) {
+            // Either side is in water: ground-path "unreachable" is meaningless.
+            // Let TLM water navigation / dog-style landing handle the crossing.
+            return;
+        }
         UUID id = maid.getUUID();
         if (distSqr <= MIN_PATH_CHECK_DISTANCE_SQR) {
             NEXT_PATH_CHECK.remove(id);
@@ -316,8 +321,10 @@ public final class MaidFollowHandler {
         maid.getPersistentData().remove("maidtweaks_follow_sprint");
         MaidSwimFollowHandler.cancelDogLanding(maid);
         maid.getNavigationManager().resetNavigation();
-        MaidTweaksMod.LOGGER.info("[maidtweaks] follow teleport {} to owner (dist={}, render={}, reason={})",
-                id, String.format("%.1f", Math.sqrt(distSqr)), renderChunks, reason);
+        MaidTweaksMod.LOGGER.info("[maidtweaks] follow teleport {} to owner (dist={}, render={}, reason={}, maidWet={}, ownerWet={}, dog={})",
+                id, String.format("%.1f", Math.sqrt(distSqr)), renderChunks, reason,
+                maid.isInWater() || maid.isUnderWater(), owner.isInWater() || owner.isUnderWater(),
+                MaidSwimFollowHandler.isDogLanding(maid));
         return teleported;
     }
 

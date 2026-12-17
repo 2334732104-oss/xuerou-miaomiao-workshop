@@ -229,3 +229,14 @@
 - 构建验证：本地 `compileJava` 成功；仓库 build 见下。
 - 实机验证：部署后世界 `12138` 正常加载；资源包锁 12、键位保护 258、无 Mixin/FML 错误；水中行为待用户确认。
 - 回滚备份：`water-idle-swimsuit-backup-20261217_092745`、`shallow-water-backup-20261217_093221`
+
+### 2026-12-17 09:50 - 复查「仍不会游上岸」并修复 ownerWet 遗漏
+
+- 用户反馈：仍然不会游上岸，要求检查日志并确认是否改过。
+- 确认部署：live jar 的 `MaidSwimFollowHandler`、`MaidFollowHandler`、`MaidIdleRoamHandler` 类与最终构建逐字节一致，包含 `isInOneBlockDeepWater`、`shouldWaterIdle`、`SWIMSUIT_MODEL_IDS` 等；确实是改过的版本。
+- 日志证据：09:42:06 3 次、09:42:31、09:42:57 出现 `reason=unreachable`（6-28 格）；该 reason 只来自 `MaidFollowHandler.tickFollow` 的末尾 `createPath(owner)` 地面检查。源码只跳过了 `maidWet`，遗漏 `ownerWet`（女仆在岸上、主人在水中时仍然执行地面不可达检查并传送）。
+- 修复：`MaidFollowHandler` 在 `maintainFollowTarget` 后若 `maidWet || ownerWet` 直接返回，不执行 unreachable 地面判定；`MaidSwimFollowHandler.applyMaidSwimSpeed` 现在也作用于狗式上岸状态（速度 80%，避免狗式上岸仅约 0.028 格/tick 慢到像站着）；`enableDogMode`/`finishDogLanding` 与 teleport 日志加入湿身/狗模式诊断字段。
+- 改动文件：`MaidFollowHandler.java`、`MaidSwimFollowHandler.java`
+- 构建验证：本地 `compileJava` 成功；仓库 build 见下。
+- 实机验证：部署后世界 `12138` 加载正常；资源包锁 12、键位 258、无 Mixin/FML 错误；待用户再次测试。
+- 回滚备份：`dog-swim-ownerwet-backup-20261217_094547`

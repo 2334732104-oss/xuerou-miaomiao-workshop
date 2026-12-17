@@ -313,3 +313,10 @@
 
 - 需求：女仆水中也遵循猫式游荡；锚点始终是主人但游荡不粗暴拉回；统一 32 格；超过 32 两种皮肤都传送；现有泳装模型全部适配；泳装可在一格深水里漂浮，一格水算陆地游荡范围，两格以上不行；每次调整都要留下交接文档。
 - 实现：新增 `SWIMSUIT_MODEL_IDS` 与宽泛词库、`isSwimsuitMaid`、`shouldWaterIdle`、`isInOneBlockDeepWater`、`pickWaterIdleTarget`；游荡锚定主人 32 格并自然返回；`MaidFollowHandler`、`MaidFollowOwnerTaskMixin`、`MaidIdleRoamHandler`、`MaidNodeEvaluatorMixin` 对应调整；一格的浅水才允许泳装水面待机。
+
+### 5.13 「还是不会游上岸」复查：只检查了女仆湿、漏了主人湿（2026-12-17 09:50）
+
+- 复查确认：09:32 启动的 live jar 确实包含 73af093 的 class（`MaidSwimFollowHandler` 等与构建一致），不是没部署。
+- 日志证据：09:42:06、09:42:31、09:42:57 出现 6-28 格 `follow teleport ... reason=unreachable`；`reason=unreachable` 只来自 `MaidFollowHandler.tickFollow` 末尾的地面 `createPath(owner)` 检查。该检查此前只跳过 `maidWet`，未跳过 `ownerWet`：当女仆在岸上、主人在水里时仍把主人水中位置当不可达目标，触发传送，抢走游泳过河/上岸。
+- 修复：在 `maintainFollowTarget` 后若 `maidWet || ownerWet` 直接返回，完全跳过地面 unreachable 判定；水中跟随由 TLM 水路或狗式上岸处理；>32 的 distance 传送保持统一规则。
+- 同时：`applyMaidSwimSpeed` 现在也覆盖狗式上岸状态（此前只在 TLM `wantToSwim` 时生效，狗式上岸速度只有约 0.028 格/tick，慢得像不动）；狗式上岸启动/完成与传送日志补充 `maidWet`、`ownerWet`、`dog` 状态，便于后续核对。

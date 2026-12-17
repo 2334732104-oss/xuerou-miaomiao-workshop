@@ -96,7 +96,7 @@ public final class MaidSwimFollowHandler {
             }
             for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, m -> true)) {
                 if (!maid.isAlive() || !(maid.isInWater() || maid.isUnderWater())) continue;
-                if (!maid.getSwimManager().wantToSwim()) continue;
+                if (!maid.getSwimManager().wantToSwim() && !isDogLanding(maid)) continue;
                 LivingEntity owner = maid.getOwner();
                 double targetSpeed = DEFAULT_PLAYER_SWIM_SPEED;
                 double dirX = 0.0;
@@ -355,6 +355,8 @@ public final class MaidSwimFollowHandler {
     private static void enableDogMode(EntityMaid maid) {
         if (isDogLanding(maid)) return;
         maid.getPersistentData().putBoolean(SWIM_TO_LAND, true);
+        MaidTweaksMod.LOGGER.info("[maidtweaks] dog landing start {} (pos={}, onGround={})",
+                maid.getUUID(), maid.blockPosition(), maid.onGround());
         try {
             SAVED_WATER_MALUS.putIfAbsent(maid.getUUID(), maid.getPathfindingMalus(PathType.WATER));
             maid.setPathfindingMalus(PathType.WATER, 0.0f);
@@ -386,6 +388,7 @@ public final class MaidSwimFollowHandler {
 
     private static void finishDogLanding(EntityMaid maid) {
         boolean home = maid.isHomeModeEnable();
+        MaidTweaksMod.LOGGER.info("[maidtweaks] dog landing finished {} at {}", maid.getUUID(), maid.blockPosition());
         disableDogMode(maid);
         try {
             maid.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
