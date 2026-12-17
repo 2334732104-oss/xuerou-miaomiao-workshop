@@ -272,3 +272,8 @@
   - `MaidVehicleInteractHandler`：同时处理 `EntityInteract` / `EntityInteractSpecific`，HIGHEST 优先级；空主手、存活未睡眠、自有女仆即可 `openMaidGui`；1 tick 去重；不要求乘客。
   - 新增客户端 `client/MaidInteractClientHandler`：`InputEvent.MouseButton.Pre` 原始右键按下时，如果主手空且准星/女仆专用实体射线命中自有清醒女仆，主动发送 `ServerboundInteractPacket` 并取消鼠标事件。
 - 构建：本地 `compileJava` 成功；live jar 194916 字节，包含 `client/MaidInteractClientHandler.class`；世界 `12138` 正常加载、资源包锁 12、键位 258、无 Mixin/FML 错误；待用户实机右键确认。
+
+### 2026-12-17 10:37 - 用户确认跟随/游泳正常；稳定归档与加载范围核对
+
+- 用户确认跟随和游泳暂时正常；创建稳定归档 `H:\BA-Local\notes\maidtweaks-stable-follow-swim-archive-20261217_103530`（live jar 194916，SHA256 `8F8CBA2FAADAE7FC2EF2208A5FA45BEAED906EE5F0A8FE705119F640A1303E41`）及回滚索引 `ROLLBACK-INDEX.md`；未改动代码。
+- 当前 options：`renderDistance:12`、`simulationDistance:5`、`entityDistanceScaling:0.5`。强加载=5×16=80 格（高空可降到 4/1 chunks 即 64/16 格）；弱加载=12×16=192 格（取 requestedViewDistance）；实际跟随/游荡/水漂边界=`followWalkDistance=32` 格。

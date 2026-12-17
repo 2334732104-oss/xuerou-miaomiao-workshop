@@ -358,3 +358,12 @@
   - 监听 `InputEvent.MouseButton.Pre` 原始右键按下；当屏幕为空、主手空、准星指向自有清醒女仆时，主动发送 `ServerboundInteractPacket` 并消费鼠标事件。
   - 原因：玩家驾驶部分载具时 `LocalPlayer.isHandsBusy()` 为 true，`Minecraft.startUseItem()` 直接 return，原版右键交互包根本不会发出；仅靠服务端事件永远收不到。客户端射线先用 `mc.hitResult`，否则用 `ProjectileUtil` 只对女仆做实体射线（忽略载具遮挡，贴墙截断）。
 - 备份：所有改动前已备份 live jar 与源码到 `H:\BA-Local\notes\maid-interact-prechange-backup-20261217_102559`，部署后另有完整备份。
+
+### 5.17 稳定确认与加载范围数值（2026-12-17 10:37）
+
+- 用户确认跟随与游泳暂时正常，已做稳定归档：`H:\BA-Local\notes\maidtweaks-stable-follow-swim-archive-20261217_103530`（live jar 194916，SHA256 8F8CBA2F...303E41；含源码/配置/文档/MANIFEST），另维护 `H:\BA-Local\notes\ROLLBACK-INDEX.md`。
+- 当前范围（格）：
+  - `strongLoadRadiusBlocks = 服务端 simulationDistance × 16`：当前 `simulationDistance:5` → **80 格**；高空 altitude optimizer 120~183 渐降到 4 chunks（64 格）、183~663 继续降到 1 chunk（16 格）。
+  - `weakLoadRadiusBlocks = renderDistanceChunks(owner) × 16`：优先 `ServerPlayer.requestedViewDistance()`，当前 `renderDistance:12` → **192 格**；不会随 altitude optimizer 的服务端 viewDistance 同步降低。
+  - `followWalkDistance` 配置 = **32 格**：陆上游荡锚点/水中漂浮判定/跟随和水中超距传送边界；这是实际最近的活动范围。
+  - 强/弱加载范围当前仅用于传送判定，不是本模组强制加载区块；原版 `entityDistanceScaling:0.5` 影响实体追踪/渲染，不等于 tick 模拟距离。
