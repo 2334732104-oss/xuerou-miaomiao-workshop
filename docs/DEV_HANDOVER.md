@@ -290,3 +290,8 @@
 - 现象：女仆在水里、主人在岸上时直接传送上岸，而不是游泳靠岸。
 - 根因：`MaidFollowOwnerTaskMixin.start` 先判定超过跟随距离就 `tryTeleport`，后判水中分支；`MaidFollowHandler.tickFollow` 在主人移动时把地面路径不可达一律 `teleport(reason=unreachable)`，抢走了狗式上岸导航。
 - 修复：Mixin 中把水中分支移到距离传送之前；`MaidFollowHandler` 在 `waterToLand` 时先 `ensureDogLanding` 并检查 `canReachOwnerOnLand`，可达则继续游泳，不做 unreachable 传送；只有不可达、出视野或超过范围且不能游到主人才传送；`teleport` 前 `cancelDogLanding` 清理标志。
+
+### 5.11 双方都在水中仍被判 unreachable 的补充（2026-12-17 09:17）
+
+- 首版「水中不传送」只覆盖了女仆在水、主人在岸；如果主人也在水里，`waterToLand=false`，`MaidFollowHandler` 仍会走地面路径检查，`createPath(owner)` 对水中目标返回不可达，于是 6-14 格就触发 `reason=unreachable` 传送。
+- 补充修复：引入 `maidWet`/`ownerWet`；只要 `maidWet`，跟随任务不做远距传送，跟随管理器不做 unreachable 地面路径传送，改为 TLM 水路导航或狗式上岸；`isSwimFollowActive` 也覆盖双方在水中；`tryTeleport` 对双方在水且 `canReachOwnerWhileSwimming` 为真时返回 false。`MaidFollowOwnerTaskMixin` 的远距传送只在 `!maidWet` 时执行。

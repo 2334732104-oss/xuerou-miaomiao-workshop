@@ -138,6 +138,19 @@ public final class MaidSwimFollowHandler {
         if (isDogLanding(maid)) disableDogMode(maid);
     }
 
+    public static boolean canReachOwnerWhileSwimming(EntityMaid maid, LivingEntity owner) {
+        if (!MaidConfig.ENABLED.get() || !MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return false;
+        if (!(maid.isInWater() || maid.isUnderWater())) return false;
+        if (owner == null || owner.level() != maid.level()) return false;
+        if (!(owner.isInWater() || owner.isUnderWater())) return false;
+        try {
+            var path = maid.getNavigation().createPath(owner.blockPosition(), 1);
+            return path != null && path.canReach();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     /**
      * True when the maid is in water, the owner is on land, and the dog-style
      * ground navigation can actually reach the owner. In that case we keep

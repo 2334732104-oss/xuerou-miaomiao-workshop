@@ -96,36 +96,58 @@ public final class MaidFollowHandler {
         int renderChunks = MaidFollowHandler.renderDistanceChunks(owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
         double sight = (double) renderChunks * 16.0;
-        boolean waterToLand = MaidConfig.SWIM_FOLLOW_TO_LAND.get()
-                && (maid.isInWater() || maid.isUnderWater())
-                && !owner.isInWater() && !owner.isUnderWater();
+        boolean maidWet = maid.isInWater() || maid.isUnderWater();
+        boolean ownerWet = owner.isInWater() || owner.isUnderWater();
+        boolean waterToLand = MaidConfig.SWIM_FOLLOW_TO_LAND.get() && maidWet && !ownerWet;
         if (distSqr > sight * sight) {
             MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "out-of-sight");
             return;
         }
         if (distSqr > max * max) {
-            // If she can actually swim to the shore/owner, do not teleport ashore.
-            if (waterToLand && maid.level() instanceof ServerLevel serverLevel) {
-                MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
-                if (MaidSwimFollowHandler.canReachOwnerOnLand(maid, owner)) return;
-                MaidSwimFollowHandler.cancelDogLanding(maid);
+            // If she can actually swim to the owner, do not teleport.
+            if (maidWet) {
+                boolean canSwim = false;
+                if (maid.level() instanceof ServerLevel serverLevel) {
+                    if (waterToLand) {
+                        MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+                        canSwim = MaidSwimFollowHandler.canReachOwnerOnLand(maid, owner);
+                        if (!canSwim) MaidSwimFollowHandler.cancelDogLanding(maid);
+                    } else if (ownerWet) {
+                        canSwim = MaidSwimFollowHandler.canReachOwnerWhileSwimming(maid, owner);
+                    }
+                }
+                if (canSwim) return;
             }
             MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "distance");
             return;
         }
         boolean ownerMoving = MaidFollowHandler.isOwnerMoving(owner);
         if (!ownerMoving) {
+            if (maidWet) {
+                if (waterToLand && maid.level() instanceof ServerLevel serverLevel) {
+                    MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+                } else if (ownerWet && !MaidFollowHandler.tracksOwner(maid, owner)) {
+                    BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
+                            MaidConfig.FOLLOW_WALK_SPEED.get().floatValue(), 1);
+                }
+                return;
+            }
             if (!MaidFollowHandler.isSwimFollowActive(maid, owner, distSqr)) {
                 MaidFollowHandler.handleOwnerIdle(maid, owner, distSqr);
             }
             return;
         }
         RECALL_UNTIL.remove(maid.getUUID());
-        if (waterToLand) {
-            // Dog-style shore landing handles the whole swim; never teleport for
-            // an "unreachable" ground path while she is still in water.
-            if (maid.level() instanceof ServerLevel serverLevel) {
-                MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+        if (maidWet) {
+            // Swimming follow: let TLM water navigation or dog-style landing drive;
+            // never use the ground-path unreachable teleport while in water.
+            if (waterToLand) {
+                if (maid.level() instanceof ServerLevel serverLevel) {
+                    MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+                }
+            } else if (ownerWet && !MaidFollowHandler.tracksOwner(maid, owner)) {
+                BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
+                        MaidConfig.FOLLOW_WALK_SPEED.get().floatValue(), 1);
             }
             return;
         }
@@ -241,7 +263,7 @@ public final class MaidFollowHandler {
 
     public static boolean isSwimFollowActive(EntityMaid maid, LivingEntity owner, double distSqr) {
         return MaidConfig.SWIM_FOLLOW_TO_LAND.get()
-                && maid.isInWater() && !owner.isInWater() && distSqr <= 32.0 * 32.0;
+                && (maid.isInWater() || maid.isUnderWater()) && distSqr <= 32.0 * 32.0;
     }
 
     public static void clearOwnerTarget(EntityMaid maid, LivingEntity owner) {
@@ -267,13 +289,17 @@ public final class MaidFollowHandler {
         double distSqr = maid.distanceToSqr(owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
         if (distSqr <= max * max) return false;
-        if (MaidConfig.SWIM_FOLLOW_TO_LAND.get()
-                && (maid.isInWater() || maid.isUnderWater())
-                && !owner.isInWater() && !owner.isUnderWater()
-                && maid.level() instanceof ServerLevel serverLevel) {
-            MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
-            if (MaidSwimFollowHandler.canReachOwnerOnLand(maid, owner)) return false;
-            MaidSwimFollowHandler.cancelDogLanding(maid);
+        boolean maidWet = maid.isInWater() || maid.isUnderWater();
+        if (maidWet) {
+            if (!owner.isInWater() && !owner.isUnderWater() && MaidConfig.SWIM_FOLLOW_TO_LAND.get()
+                    && maid.level() instanceof ServerLevel serverLevel) {
+                MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+                if (MaidSwimFollowHandler.canReachOwnerOnLand(maid, owner)) return false;
+                MaidSwimFollowHandler.cancelDogLanding(maid);
+            } else if ((owner.isInWater() || owner.isUnderWater())
+                    && MaidSwimFollowHandler.canReachOwnerWhileSwimming(maid, owner)) {
+                return false;
+            }
         }
         return MaidFollowHandler.teleport(maid, owner, maid.level().getGameTime(), distSqr,
                 MaidFollowHandler.renderDistanceChunks(owner), "distance");

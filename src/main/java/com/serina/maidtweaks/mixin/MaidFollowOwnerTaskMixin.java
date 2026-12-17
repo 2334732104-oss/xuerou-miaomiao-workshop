@@ -60,7 +60,8 @@ public abstract class MaidFollowOwnerTaskMixin {
         }
         double distSqr = maid.distanceToSqr((Entity) owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
-        if (distSqr > max * max) {
+        boolean maidWet = maid.isInWater() || maid.isUnderWater();
+        if (!maidWet && distSqr > max * max) {
             MaidFollowHandler.tryTeleport(maid, owner);
             ci.cancel();
             return;

@@ -212,3 +212,4 @@
 - 实机验证：部署后世界 `12138` 正常加载；资源包锁 `12 packs`、键位保护 `258`；无 Mixin/FML 错误；玩法待用户确认。
 - 回滚备份：`sleep-time-fix-backup-20261217_085317`、`sleep-swim-fix-backup-20261217_085654`、`swim-speed80-backup-20261217_090618`
 - 备注：曾发现 `jar uf` 对多资源路径覆盖失败导致 language key 未更新；改用 Python zipfile 重写 staging 并校验 `zh_cn.json`/`en_us.json` 含 8 条 sleepy key 后部署。
+- 补充（09:17）：用户实测发现双方都在水中时仍会 `follow teleport reason=unreachable`（6-14 格）；根因是 `waterToLand` 只覆盖主人在岸。已加 `maidWet` 总分支：水中不做 unreachable 地面路径传送，Mixin 仅对非水中状态执行远距传送，`tryTeleport` 对可游泳到达主人时返回 false；备份 `swim-bothwet-backup-20261217_091647`；重新部署后世界 `12138` 加载正常、资源包锁 12、键位 258、无 Mixin/FML 错误。
