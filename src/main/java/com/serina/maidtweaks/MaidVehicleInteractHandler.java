@@ -4,6 +4,7 @@ import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -16,11 +17,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 /**
  * Empty-main-hand right-click on an owned, awake maid opens her backpack GUI.
  *
- * Handles both interaction packets: EntityInteractSpecific (positioned click,
- * first packet from the client) and EntityInteract (plain entity interact).
- * This works for standing maids and maid passengers alike, and runs at HIGHEST
- * priority so item/other listeners cannot swallow the click. A one-tick guard
- * prevents the two interaction packets from opening the menu twice.
+ * Handles both vanilla interaction events plus a direct client payload for
+ * maids seated in aircraft (where vehicle input/camera normally suppresses the
+ * vanilla entity click). Server-side validation checks ownership, awake state,
+ * empty main hand, and normal hand reach.
  */
 @EventBusSubscriber(modid = "maidtweaks")
 public final class MaidVehicleInteractHandler {
@@ -49,18 +49,38 @@ public final class MaidVehicleInteractHandler {
         if (event.getLevel().isClientSide()) return false;
         if (event.getHand() != InteractionHand.MAIN_HAND) return false;
         if (!(target instanceof EntityMaid maid)) return false;
-        Player player = event.getEntity();
+        return openMaid(event.getEntity(), maid, "entity-event");
+    }
+
+    /** Shared validation + open path, also called from the client request payload. */
+    public static boolean openMaid(Player player, EntityMaid maid, String source) {
+        if (!canOpen(player, maid)) {
+            if ("network".equals(source)) {
+                MaidTweaksMod.LOGGER.info("[maidtweaks] maid gui request rejected source={} maidId={} emptyHand={} alive={} sleeping={} owned={} inReach={}",
+                        source, maid.getId(), player.getMainHandItem().isEmpty(), maid.isAlive(), maid.isSleeping(),
+                        maid.getOwnerUUID() != null && maid.getOwnerUUID().equals(player.getUUID()),
+                        player.canInteractWithEntity(maid.getBoundingBox(), 1.0));
+            }
+            return false;
+        }
+        long now = player.level().getGameTime();
+        UUID playerId = player.getUUID();
+        Long last = LAST_OPEN_TICK.get(playerId);
+        if (last != null && now - last <= 1L) return true;
+        LAST_OPEN_TICK.put(playerId, now);
+        boolean opened = maid.openMaidGui(player);
+        MaidTweaksMod.LOGGER.info("[maidtweaks] maid gui open source={} maidId={} playerRiding={} opened={}",
+                source, maid.getId(), player.isPassenger(), opened);
+        return true;
+    }
+
+    private static boolean canOpen(Player player, EntityMaid maid) {
+        if (player == null || maid == null) return false;
+        if (player.isSpectator()) return false;
         if (!player.getMainHandItem().isEmpty()) return false;
         if (!maid.isAlive() || maid.isSleeping()) return false;
         if (maid.getOwnerUUID() == null || !maid.getOwnerUUID().equals(player.getUUID())) return false;
-        long now = player.level().getGameTime();
-        Long last = LAST_OPEN_TICK.get(player.getUUID());
-        boolean duplicate = last != null && now - last <= 1L;
-        if (!duplicate) {
-            LAST_OPEN_TICK.put(player.getUUID(), now);
-            maid.openMaidGui(player);
-        }
-        // Both packets of the same click are consumed; only the first opens the GUI.
-        return true;
+        // Same reach check vanilla uses for entity interaction (interaction range + 1 block margin).
+        return player.canInteractWithEntity(maid.getBoundingBox(), 1.0);
     }
 }

@@ -2,6 +2,17 @@
 
 > 测试版不保证稳定运行，请先备份存档并在测试存档验证。
 
+## 1.0.3-beta 测试版收尾（2026-12-17）
+
+- 夜间睡眠按 TLM 日程 REST 找床；跟随无床显示犯困台词（仅 actionbar，不影响移动与任务）
+- 游泳回滚到手工岸点方案并叠加新规则：朝主人侧岸点、岸点缓存 60 tick、泳装 4 套识别、仅 1 格深水漂浮、岸游启动后不切回漂浮、80% 玩家实测泳速；主人或女仆湿身时不再走 unreachable 地面传送
+- 跟随防拉回：OWNER_IDLE_ANCHOR + isOwnerLeaving（主人离开空闲锚点至少 4 格才触发）；主人相对 12/24/32 格三档固定格数（强活动、弱活动、游荡锚点），不读取游戏环境
+- 空手右键自有清醒女仆打开背包：服务端 EntityInteract 与 EntityInteractSpecific、HIGHEST 优先级、1 tick 去重；客户端原始右键兜底覆盖载具 handsBusy 与站立女仆
+- 飞机门不做自研：移除 AircraftDoorBoardHandler；Civilian Aviation / IA Steampunked 带门飞机使用原版右键门盒；无门飞机保持原版；调研见 docs/AIRCRAFT_DOORS_RESEARCH.md
+- 飞机上右键女仆开背包修复：客户端改用驾驶舱相机射线 + 同载具座位兜底，并通过本模组 MaidOpenRequestPayload 直接请求服务端打开；不再依赖原版实体交互包/事件是否被载具吞掉
+- 分支规则：女仆与飞机有关的改动统一进入女仆分支 maidtweaks，不再写入 maidtweaks-aircraft
+- 测试版后缀保持 1.0.3-beta；所有改动前后本地备份与交接文档已留档
+
 ## 1.0.3-beta 后续修复 (2026-12-16)
 
 - 跟随：远距/出视野传送不再依赖主人瞬时速度；新增服务端位置差跟踪（兼容载具、传送、水中）；固定 `followWalkDistance` 默认 32 格（2 区块）；主人静止时清除旧主人目标，不再拉回

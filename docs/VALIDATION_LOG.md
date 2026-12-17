@@ -291,3 +291,17 @@
 - 飞机门：删除 AircraftDoorBoardHandler.java 及本地 build 残留；staging 从 live jar 重写时显式剔除旧 AircraftDoorBoardHandler.class；恢复 Civilian Aviation 原版右键开门（DoorMessage / 3格门盒射线），不自研统一状态机。
 - 构建：本地 compileJava 成功；staging 195003 字节，jar 内无 AircraftDoorBoardHandler；MaidFollowHandler/MaidFollowOwnerTaskMixin 与构建匹配；世界 12138 加载正常、无 Mixin/FML 错误。
 - 备份：改前 pre-remove-aircraftdoor-backup-20261217_111527；部署 remove-aircraftdoor-deploy-backup-20261217_111606。
+
+### 2026-12-17 测试版收尾 - 全部成功改动合并 GitHub 与留档
+
+- 版本保持 1.0.3-beta 测试版后缀；README/CHANGELOG/RELEASE_NOTES/KNOWN_ISSUES/DEV_HANDOVER 同步最终行为：女仆相对范围 12/24/32 格、手工岸点游泳、锚点滞回、空手右键女仆背包、飞机门不自研。
+- 代码状态：MaidFollowHandler 固定 12/24/32 格；MaidFollowOwnerTaskMixin 使用 recallRadiusBlocks；MaidVehicleInteractHandler + MaidInteractClientHandler 保留；AircraftDoorBoardHandler 已删除。
+- 发布检查：本地 compileJava 成功；仓库 build 产出 maidtweaks-1.0.3-beta.jar；live 将使用仓库构建的 1.0.3-beta 产物并移除旧 1.0.2-beta 文件名；世界 12138 加载正常、无 Mixin/FML 错误；GitHub Actions success。
+
+
+### 2026-12-17 飞机上右键女仆开背包修复（女仆分支 maidtweaks）
+
+- 现象：乘客在飞机驾驶舱内空手右键旁边女仆无法打开背包。
+- 修复：新增 MaidOpenRequestPayload + MaidInteractNetwork（MOD 总线注册 playToServer）；客户端改用驾驶舱相机射线并在乘客状态增加同载具/手长范围视线兜底；服务端 MaidVehicleInteractHandler 统一校验后打开 GUI。
+- 分支：按用户要求，本次修复与最终收尾文档提交到女仆分支 `maidtweaks`，不提交到 `maidtweaks-aircraft`；版本保持 1.0.3-beta。
+- 验证：本地 compileJava 成功；仓库 build 产出 maidtweaks-1.0.3-beta.jar 且包含新增 payload/network 类；实机点击待用户复测（日志关键字：client maid right-click send / maid gui open source=network）。

@@ -17,7 +17,7 @@
 
 ## 1. 当前状态（2026-12-16）
 
-- 分支：`maidtweaks-aircraft`（含载具联动与通用女仆修复）；`maidtweaks` 为另一条发布线。
+- 分支：`maidtweaks`（女仆主分支，含载具联动与通用女仆修复；2026-12-17 起女仆与飞机有关的改动都在此分支提交）；`maidtweaks-aircraft` 仅保留旧飞机实验快照，不再追加女仆/载具联动改动。
 - 版本：`1.0.3-beta`，不保证稳定。
 - 构建环境：Minecraft 1.21.1 + NeoForge 21.1.235 + Java 21；TLM 1.5.4。
 - 最近一次仓库构建：`./gradlew build` 成功。
@@ -384,3 +384,23 @@
 - 修改 MaidFollowHandler：新增 STRONG_LOAD_RADIUS_BLOCKS=12、WEAK_LOAD_RADIUS_BLOCKS=24、OUTER_ROAM_RADIUS_BLOCKS=32；strongLoadRadiusBlocks/weakLoadRadiusBlocks 返回固定格数不再读环境；新增 recallRadiusBlocks=min(followWalkDistance,24)；tickFollow 与 tryTeleport、MaidFollowOwnerTaskMixin 使用 weak-load 回传半径。
 - 飞机门：按用户要求不再使用 maidtweaks 自研门交互。已删除 AircraftDoorBoardHandler.java 与所有编译残留，恢复 Civilian Aviation 原版右键行为：准星命中当前活动门 AABB（3格）即发送 DoorMessage 开关门；未命中门盒则走 super.interact 上机。带门/无门飞机均保持原版；不修改任何飞机 jar。
 - 部署：live jar 195003 字节，已确认 jar 内无 AircraftDoorBoardHandler；MaidFollowHandler 与构建一致；世界 12138 已加载，无 Mixin/FML 错误。
+
+### 5.20 测试版收尾：所有成功改动汇总与发布说明（2026-12-17）
+
+- 版本保持测试版后缀：gradle.properties `mod_version=1.0.3-beta`，构建产物 `maidtweaks-1.0.3-beta.jar`。
+- 成功改动汇总：
+  - 夜间睡眠：按 REST 时段找床；无床跟随显示犯困台词（仅 actionbar）。
+  - 游泳：手工岸点方案 + 朝主人方向岸点 + 泳装 4 套识别 + 1 格深水漂浮 + 80% 玩家泳速 + 岸游启动后不切回漂浮；踩水/湿身不触发 unreachable 地面传送。
+  - 跟随：主人空闲锚点 4 格滞回；女仆相对主人固定 12/24/32 格（强活动/弱活动/游荡锚点）；猫式游荡、停下召回一次、自然返回；不读游戏环境。
+  - 右键女仆背包：服务端 EntityInteract + EntityInteractSpecific HIGHEST，1 tick 去重；客户端原始右键兜底覆盖 handsBusy；不远程开后舱。
+  - 飞机门：不自研；Civilian Aviation / IA Steampunked 带门飞机原版右键门盒，无门飞机保持原版；调研文档 docs/AIRCRAFT_DOORS_RESEARCH.md。
+- 发布前确认：仓库源码与本地 live 构建一致、无自研飞机门类、文档与 CHANGELOG/RELEASE_NOTES/KNOWN_ISSUES 已同步；构建产物 beta 后缀；GitHub Actions 构建通过。
+
+
+### 5.21 飞机上右键女仆开背包修复与分支规则（2026-12-17）
+
+- 用户反馈：坐在飞机上时，空手右键旁边的女仆仍无法打开背包。
+- 根因处理：原实现只依赖客户端原始右键转发的原版交互包 + 服务端 EntityInteract 事件；在驾驶舱分离相机、女仆模型/碰撞箱偏移或载具输入抑制时，射线/事件可能丢失。本次改为本模组自己的客户端到服务端 payload，不再依赖原版实体交互链路。
+- 客户端 MaidInteractClientHandler：HIGHEST 优先级；先用 mc.hitResult，再用驾驶舱相机位置与 getLookVector 做实体射线；乘客状态下若仍未命中，则在同一载具/手长范围内按视线夹角择优选择自有清醒女仆；发送 MaidOpenRequestPayload。
+- 服务端 MaidInteractNetwork：MOD 总线 @EventBusSubscriber 注册 playToServer；MaidVehicleInteractHandler.openMaid 统一校验：主手空、非观察者、存活、未睡眠、主人 UUID 一致、原版手长范围（canInteractWithEntity +1 格），1 tick 去重后调用 maid.openMaidGui(player)。保留原 EntityInteract/EntityInteractSpecific 入口并记录诊断日志。
+- 分支规则：女仆与飞机有关的功能/修复一律提交到女仆分支 `maidtweaks`，不再提交到 `maidtweaks-aircraft`。旧飞机分支历史保留，不再追加此类改动。
