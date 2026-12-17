@@ -1,0 +1,20 @@
+{
+  "structurecompass.configuration.compassRange": "罗盘范围",
+  "structurecompass.configuration.compassRange.tooltip": "设置结构罗盘可以定位结构的块范围",
+  "structurecompass.configuration.general": "一般的",
+  "structurecompass.configuration.general.tooltip": "常规设置",
+  "structurecompass.configuration.locateAsync": "异步定位",
+  "structurecompass.configuration.locateAsync.tooltip": "定义结构罗盘是否应异步定位结构",
+  "structurecompass.configuration.locateUnexplored": "找到未探索的地方",
+  "structurecompass.configuration.locateUnexplored.tooltip": "定义结构罗盘是否应仅定位未探索的结构。当使用指南针找到某个结构时，该结构就会被标记为已探索。",
+  "structurecompass.configuration.structureBlacklist": "结构黑名单",
+  "structurecompass.configuration.structureBlacklist.tooltip": "定义哪些结构不能使用结构指南针搜索\n（支持通配符 *，示例：'minecraft:*' 将把 minecraft 域中的任何内容列入黑名单）",
+  "structurecompass.configuration.title": "结构指南针配置",
+  "structurecompass.locate.structure_prohibited": "您无权找到该结构",
+  "structurecompass.networking.open_compass.failed": "无法打开 Structure Compass GUI：%s",
+  "structurecompass.networking.set_structure.failed": "设置结构失败：%s",
+  "structurecompass.screen.search.hide_tags": "隐藏标签",
+  "structurecompass.screen.search.show_tags": "显示标签",
+  "structurecompass.screen.selection.selected": "选定结构，右键单击指南针进行定位",
+  "structurecompass.structure.locating": "正在尝试查找 %s，请稍候..."
+}

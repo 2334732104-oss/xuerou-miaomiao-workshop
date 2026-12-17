@@ -1,0 +1,20 @@
+{
+  "amendments.configuration.misc.disable_experimental_warning": "禁用实验警告",
+  "amendments.configuration.misc.disable_experimental_warning.description": "创建或加载世界时跳过实验设置警告屏幕",
+  "amendments.configuration.projectiles.extra_particles": "额外的颗粒",
+  "amendments.configuration.projectiles.extra_particles.description": "使雪球留下雪花痕迹并在击中时产生更多雪花",
+  "amendments.configuration.smart_pickup_persistence": "智能拾取持久化",
+  "amendments.configuration.smart_pickup_persistence.enabled.description": "拾取物品的生物会停留一段时间而不是永远，然后可以消失并掉落他们拾取的东西。附魔、损坏或重命名的物品让它们永远存在",
+  "amendments.configuration.smart_pickup_persistence.timer": "定时器",
+  "amendments.configuration.smart_pickup_persistence.timer.description": "生物在捡起东西后不能消失的秒数。仅在生物加载时倒计时",
+  "amendments.configuration.treading_water_swim": "踩水游泳",
+  "amendments.configuration.treading_water_swim.surface_swimming": "水面游泳",
+  "amendments.configuration.treading_water_swim.surface_swimming.description": "在水中按住跳跃键可以让玩家将头伸出水面，而不是上下摆动",
+  "amendments.configuration.treading_water_swim.surface_auto_float": "表面自动浮动",
+  "amendments.configuration.treading_water_swim.surface_auto_float.description": "自动浮在水面，无需按住跳跃。潜行潜水",
+  "amendments.configuration.treading_water_swim.water_jump_needs_depth": "水跳跃需要深度",
+  "amendments.configuration.treading_water_swim.water_jump_needs_depth.description": "使玩家只能在水深到胸部或靠近壁架时才能将自己推入水中",
+  "amendments.configuration.treading_water_swim.enabled.description": "玩家和人形生物在水中直立时会像游泳一样移动手臂和腿",
+  "amendments.configuration.treading_water_swim.leg_splay": "腿张开",
+  "amendments.configuration.treading_water_swim.leg_splay.description": "直立游泳时将双腿稍微向两侧分开"
+}

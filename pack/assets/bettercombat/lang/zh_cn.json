@@ -1,0 +1,6 @@
+{
+  "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails": "显示武器挥动轨迹",
+  "text.autoconfig.bettercombat.option.client.isShowingWeaponTrails.@Tooltip": "从各个角度渲染武器轨迹粒子以进行攻击",
+  "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist": "我的有武器白名单",
+  "text.autoconfig.bettercombat.option.client.mineWithWeaponWhitelist.@Tooltip": "具有与此正则表达式匹配的 ID 的武器始终可以挖掘方块，即使“用武器挖掘”被禁用"
+}

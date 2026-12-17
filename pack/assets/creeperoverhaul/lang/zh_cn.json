@@ -1,0 +1,7 @@
+{
+  "entity.creeperoverhaul.birch_creeper": "白桦爬行者",
+  "item.creeperoverhaul.birch_creeper_spawn_egg": "白桦爬行者刷怪蛋",
+  "gui.creeperoverhaul.cosmetics": "化妆品",
+  "gui.creeperoverhaul.cosmetics.login": "登录爬行者大修",
+  "gui.creeperoverhaul.cosmetics.preview_in_game": "您必须在游戏中才能预览化妆品。"
+}

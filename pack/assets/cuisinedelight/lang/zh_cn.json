@@ -1,0 +1,10 @@
+{
+  "cuisinedelight.configuration.uiXAnchor": "烹饪 UI 秤",
+  "cuisinedelight.configuration.uiXAnchor.tooltip": "默认：-1 \n  范围：-1 ~ 1",
+  "cuisinedelight.configuration.uiXOffset": "烹饪 UI 秤",
+  "cuisinedelight.configuration.uiXOffset.tooltip": "默认值：8 \n  范围：-1000 ~ 1000",
+  "cuisinedelight.configuration.uiYAnchor": "烹饪 UI 秤",
+  "cuisinedelight.configuration.uiYAnchor.tooltip": "默认值：0 \n  范围：-1 ~ 1",
+  "cuisinedelight.configuration.uiYOffset": "烹饪 UI 秤",
+  "cuisinedelight.configuration.uiYOffset.tooltip": "默认：0 \n  范围：-1000 ~ 1000"
+}

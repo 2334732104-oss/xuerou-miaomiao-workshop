@@ -1,0 +1,19 @@
+{
+  "youkaisfeasts.configuration.breathingHealingFactor": "呼吸治愈因子",
+  "youkaisfeasts.configuration.breathingHealingFactor.tooltip": "默认值：1.5 \n  范围：1.0 ~ 100.0",
+  "youkaisfeasts.configuration.food_effect": "食物的影响",
+  "youkaisfeasts.configuration.section.youkaisfeasts.client.toml": "妖怪的盛宴客户端配置",
+  "youkaisfeasts.configuration.section.youkaisfeasts.client.toml.title": "妖怪的盛宴客户端配置",
+  "youkaisfeasts.configuration.section.youkaisfeasts.server.toml": "妖怪的盛宴服务器配置",
+  "youkaisfeasts.configuration.section.youkaisfeasts.server.toml.title": "妖怪的盛宴服务器配置",
+  "youkaisfeasts.configuration.teaHealingPeriod": "茶疗愈间隔",
+  "youkaisfeasts.configuration.teaHealingPeriod.tooltip": "默认值：60 \n  范围：0 ~ 10000",
+  "youkaisfeasts.configuration.title": "妖怪的盛宴配置",
+  "youkaisfeasts.configuration.udumbaraDuration": "优昙婆罗花期",
+  "youkaisfeasts.configuration.udumbaraDuration.tooltip": "默认值：200 \n  范围：0 ~ 100000",
+  "youkaisfeasts.configuration.udumbaraFullMoonReduction": "优昙婆罗满月伤害减免",
+  "youkaisfeasts.configuration.udumbaraFullMoonReduction.tooltip": "默认值：4 \n  范围：0 ~ 100",
+  "youkaisfeasts.configuration.udumbaraHealingPeriod": "优昙婆罗效应治疗间隔",
+  "youkaisfeasts.configuration.udumbaraHealingPeriod.tooltip": "默认值：60 \n  范围：0 ~ 10000",
+  "youkaisfeasts.title": "妖怪的盛宴"
+}

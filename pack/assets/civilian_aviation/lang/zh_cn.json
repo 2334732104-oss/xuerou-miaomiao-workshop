@@ -1,0 +1,12 @@
+{
+  "entity.civilian_aviation.bullet": "子弹",
+  "key.civilian_aviation.switch_weapon": "切换武器",
+  "key.civilian_aviation.toggle_lights": "切换灯",
+  "hud.civilian_aviation.weapon_selected": "武器：%s (%s/%s)",
+  "hud.civilian_aviation.weapon_all": "武器：所有武器（一起射击）",
+  "hud.civilian_aviation.lights_on": "灯：开",
+  "hud.civilian_aviation.lights_off": "灯：关",
+  "hud.civilian_aviation.weapon_only": "武器：%s（仅装备一把）",
+  "hud.civilian_aviation.weapon_none": "没有装备武器",
+  "hud.civilian_aviation.weapon_switch_hint": "%s  |  按[%s]切换武器组"
+}

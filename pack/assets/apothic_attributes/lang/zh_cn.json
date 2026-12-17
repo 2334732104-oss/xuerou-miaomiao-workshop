@@ -1,0 +1,4 @@
+{
+  "apothic_attributes:cooldown_reduction": "冷却时间减少",
+  "apothic_attributes:cooldown_reduction.desc": "减少触发能力和效果的冷却时间。冷却时间使用 ⌛ 符号。"
+}

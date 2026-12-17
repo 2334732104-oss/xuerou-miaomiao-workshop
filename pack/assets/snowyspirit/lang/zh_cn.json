@@ -1,0 +1,21 @@
+{
+  "block.snowyspirit.glow_lights_prismatic": "棱形灯",
+  "gui.snowyspirit.snow_season_off": "雪季休息",
+  "gui.snowyspirit.snow_season_unknown": "雪季由安装的季节模组决定",
+  "tag.item.snowyspirit.gumdrops": "软糖",
+  "tag.item.snowyspirit.sleds": "雪橇",
+  "tag.block.snowyspirit.gingerbreads": "姜饼",
+  "tag.block.snowyspirit.glow_lights": "发光灯",
+  "tag.block.snowyspirit.glow_lights_placeable": "可放置的发光灯",
+  "tag.block.snowyspirit.gumdrops": "软糖",
+  "tag.block.snowyspirit.sled_sand": "雪橇沙",
+  "tag.block.snowyspirit.sled_snow": "雪橇雪",
+  "tag.entity_type.snowyspirit.gingy_targets": "金吉目标",
+  "tag.entity_type.snowyspirit.sled_pullers": "雪橇拉手",
+  "tag.item.snowyspirit.gingerbreads": "姜饼",
+  "tag.item.snowyspirit.glow_lights": "发光灯",
+  "tag.item.snowyspirit.sled_container": "雪橇集装箱",
+  "tag.worldgen.snowyspirit.biome.has_gingerbread_house": "有姜饼屋",
+  "tag.worldgen.snowyspirit.biome.has_wild_ginger": "有野姜",
+  "tag.worldgen.snowyspirit.biome.has_wild_ginger_dense": "有浓密的野姜"
+}

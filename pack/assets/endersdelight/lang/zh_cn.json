@@ -1,0 +1,12 @@
+{
+  "death.attack.endersdelight.watered.player": "%1$s被%2$s浇死了",
+  "effect.endersdelight.phasing.description": "模仿末影人。水会造成伤害，并在受到任何伤害后传送到附近的某个地方。",
+  "item.endersdelight.sight_fragments": "视线碎片",
+  "itemGroup.endersdelight": "安德的喜悦",
+  "block.endersdelight.stuffed_shulker": "填充潜影贝",
+  "block.endersdelight.chorusflame_bush": "合唱火焰",
+  "block.endersdelight.voidpepper_bush": "虚空辣椒",
+  "tooltip.endersdelight.shulker_mollusk": "用刀杀死潜影贝获得",
+  "tooltip.endersdelight.mite_crust": "用刀杀死末影螨获得",
+  "tooltip.endersdelight.enderman_sight": "用刀杀死末影人获得"
+}

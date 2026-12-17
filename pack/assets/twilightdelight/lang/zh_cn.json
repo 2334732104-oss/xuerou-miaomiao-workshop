@@ -1,0 +1,19 @@
+{
+  "effect.twilightdelight.aurora_glowing.desc": "让自己焕发彩虹般的色彩。所有实体都在你面前呈现出彩虹般的光芒",
+  "effect.twilightdelight.fire_range.desc": "点燃你周围的敌人，并使你无法被点燃。",
+  "effect.twilightdelight.frozen_range.desc": "冻结你周围的敌人，并使你免疫冰霜。还可以冷冻物品。",
+  "effect.twilightdelight.poison_range.desc": "使你周围的敌人中毒，并使你免疫毒药。",
+  "effect.twilightdelight.temporal_sadness.desc": "降低移动速度和攻击力。",
+  "twilightdelight.configuration.auroraPeriod": "极光颜色变化时期",
+  "twilightdelight.configuration.auroraPeriod.tooltip": "默认值：30 \n  范围：0 ~ 10000",
+  "twilightdelight.configuration.auroraRange": "极光范围的范围",
+  "twilightdelight.configuration.auroraRange.tooltip": "默认值：24 \n  范围：0 ~ 128",
+  "twilightdelight.configuration.effectRange": "敌对效果范围，例如火/霜/毒",
+  "twilightdelight.configuration.effectRange.tooltip": "默认值：6 \n  范围：0 ~ 128",
+  "twilightdelight.configuration.section.twilightdelight.client.toml": "Twilight Flavors & Delight 客户端配置",
+  "twilightdelight.configuration.section.twilightdelight.client.toml.title": "Twilight Flavors & Delight 客户端配置",
+  "twilightdelight.configuration.section.twilightdelight.server.toml": "暮光之城风味与喜悦服务器配置",
+  "twilightdelight.configuration.section.twilightdelight.server.toml.title": "暮光之城风味与喜悦服务器配置",
+  "twilightdelight.configuration.title": "暮光之城风味和愉悦配置",
+  "twilightdelight.title": "暮光之城的味道与喜悦"
+}

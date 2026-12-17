@@ -1,0 +1,22 @@
+{
+  "block.horizontalpanes.horizontal_pane": "水平窗格",
+  "block.horizontalpanes.horizontal_glass_pane": "卧式玻璃板",
+  "block.horizontalpanes.horizontal_stained_white_pane": "白色水平窗格",
+  "block.horizontalpanes.horizontal_stained_red_pane": "红色水平窗格",
+  "block.horizontalpanes.horizontal_stained_orange_pane": "橙色水平窗格",
+  "block.horizontalpanes.horizontal_stained_pink_pane": "粉红色水平窗格",
+  "block.horizontalpanes.horizontal_stained_yellow_pane": "黄色水平窗格",
+  "block.horizontalpanes.horizontal_stained_lime_pane": "石灰染色水平窗格",
+  "block.horizontalpanes.horizontal_stained_green_pane": "绿色水平窗格",
+  "block.horizontalpanes.horizontal_stained_light_blue_pane": "浅蓝色水平窗格",
+  "block.horizontalpanes.horizontal_stained_cyan_pane": "青色水平窗格",
+  "block.horizontalpanes.horizontal_stained_blue_pane": "蓝色水平窗格",
+  "block.horizontalpanes.horizontal_stained_magenta_pane": "洋红色染色水平窗格",
+  "block.horizontalpanes.horizontal_stained_purple_pane": "紫色水平窗格",
+  "block.horizontalpanes.horizontal_stained_brown_pane": "棕色水平窗格",
+  "block.horizontalpanes.horizontal_stained_gray_pane": "灰色水平窗格",
+  "block.horizontalpanes.horizontal_stained_light_gray_pane": "浅灰色染色水平窗格",
+  "block.horizontalpanes.horizontal_stained_black_pane": "黑色水平窗格",
+  "block.horizontalpanes.horizontal_tinted_glass_pane": "有色水平玻璃板",
+  "itemGroup.horizontalpanes.horizontalpanes": "水平窗格"
+}

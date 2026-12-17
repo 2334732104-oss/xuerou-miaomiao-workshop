@@ -1,0 +1,12 @@
+{
+  "apothic_enchanting:max_eterna": "马克斯·埃特纳",
+  "apothic_enchanting:max_eterna.desc": "您可以在附魔台中使用的 Eterna 的最大数量。",
+  "block.apothic_enchanting.apothic_enchanting_table": "药剂附魔台",
+  "block.apothic_enchanting.apothic_enchanting_table.desc": "附魔台的外观变体。",
+  "block.apothic_enchanting.raven_enchanting_table": "乌鸦的迷人桌子",
+  "block.apothic_enchanting.raven_enchanting_table.desc": "允许手动自定义核心附魔属性。",
+  "block.apothic_enchanting.basic_bookshelf": "基本书架",
+  "gui.apothic_enchanting.enchant.eterna.limited": "被你的 Max Eterna 属性限制为 %s",
+  "gui.apothic_enchanting.enchant.eterna.limited.world_tier": "受您的世界等级限制为 %s (CTRL+T)",
+  "text.apothic_enchanting.star_prefix": "🌟 "
+}
