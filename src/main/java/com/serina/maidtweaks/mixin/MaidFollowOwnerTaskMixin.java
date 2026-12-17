@@ -53,7 +53,7 @@ public abstract class MaidFollowOwnerTaskMixin {
         if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) return;
         double distSqr = maid.distanceToSqr((Entity) owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
-        boolean ownerMoving = MaidFollowHandler.isOwnerMoving(owner);
+        boolean ownerMoving = MaidFollowHandler.isOwnerLeaving(owner);
         boolean maidWet = maid.isInWater() || maid.isUnderWater();
         if (distSqr > max * max && (ownerMoving || maidWet)) {
             MaidFollowHandler.tryTeleport(maid, owner);
@@ -61,16 +61,18 @@ public abstract class MaidFollowOwnerTaskMixin {
             return;
         }
         if (maid.isInWater() && !owner.isInWater() && MaidConfig.SWIM_FOLLOW_TO_LAND.get()) {
-            if (!MaidSwimFollowHandler.shouldWaterIdle(maid, owner)) {
-                maid.setSprinting(false);
-                maid.getPersistentData().remove("maidtweaks_follow_sprint");
-                MaidSwimFollowHandler.ensureDogLanding(level, maid, owner);
+            boolean shoreActive = maid.getPersistentData().getBoolean("maidtweaks_swim_to_land");
+            if (!shoreActive && MaidSwimFollowHandler.shouldWaterIdle(maid, owner)) {
+                ci.cancel();
+                return;
             }
+            maid.setSprinting(false);
+            maid.getPersistentData().remove("maidtweaks_follow_sprint");
+            MaidSwimFollowHandler.ensureSwimTarget(level, maid, owner);
             ci.cancel();
             return;
         }
-        boolean ownerFollowActive = MaidFollowHandler.isOwnerMoving(owner)
-                || owner.isInWater() || owner.isUnderWater();
+        boolean ownerFollowActive = MaidFollowHandler.isOwnerLeaving(owner);
         if (!ownerFollowActive) {
             MaidFollowHandler.handleOwnerIdle(maid, owner, distSqr);
             ci.cancel();

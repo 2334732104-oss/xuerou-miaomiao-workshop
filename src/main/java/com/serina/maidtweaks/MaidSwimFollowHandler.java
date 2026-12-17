@@ -1,7 +1,6 @@
 package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import com.serina.maidtweaks.mixin.MobAccessor;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -9,6 +8,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,66 +16,243 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.behavior.EntityTracker;
 import net.minecraft.world.entity.ai.behavior.PositionTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.ai.memory.WalkTarget;
-import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.util.LandRandomPos;
-import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /**
- * Water-to-land logic based on vanilla Wolf (dog).
+ * Swim-to-shore + in-water cat-like idle + swimsuit rules.
  *
- * Vanilla dog does not scan for a shoreline block. FollowOwnerGoal temporarily
- * sets PathType.WATER malus to 0 and uses ordinary GroundPathNavigation
- * (canFloat = false) to path directly to the owner; the ground MoveControl
- * triggers a jump at the bank and Mob.jumpInLiquidInternal adds +0.3 Y because
- * the ground navigation cannot float. For random wandering in water the dog
- * uses LandRandomPos(15, 7).
+ * Shore swimming uses the proven shore-block approach: when the owner is on
+ * land, the maid targets a reachable shoreline block on the owner's side
+ * (within the unified 32-block range) instead of the owner entity in water.
+ * TLM water navigation carries her to that shore node, then ground movement
+ * climbs out. Once dry and grounded, normal follow resumes.
  *
- * Maid dog-landing mode mirrors this:
- * - keep the basic ground navigation (MaidPathNavigation, canFloat=false);
- * - suppress TLM MaidNavigationManager's amphibious water mode and wantToSwim;
- * - PathType.WATER malus = 0;
- * - non-home: target the owner directly; home: LandRandomPos(15, 7);
- * - leave dog mode when dry and grounded.
+ * Swimsuit maids may instead idle/float in exactly one-block-deep water when
+ * the owner is resting on dry shore within 32 blocks; two-or-deeper water is
+ * not an idle float area and they swim ashore. This handler never swaps
+ * MoveControl/navigation; it only adjusts swim speed (80% of the player's
+ * observed swimming speed) while TLM's wantToSwim is active.
  */
 @EventBusSubscriber(modid = "maidtweaks")
 public final class MaidSwimFollowHandler {
+    private static final int SHORE_SEARCH_RADIUS = 32;
+    private static final int SHORE_CACHE_TICKS = 60;
     private static final String SWIM_TO_LAND = "maidtweaks_swim_to_land";
-    private static final Map<UUID, Float> SAVED_WATER_MALUS = new ConcurrentHashMap<>();
-    // Maid swim speed target: 80% of the player's observed vanilla swim speed
-    // (baseline player swimming is about 0.10 blocks/tick; sprint/dolphin grace
-    // are measured from the owner's actual per-tick displacement).
+    private static final Map<UUID, CachedShore> SHORE_CACHE = new ConcurrentHashMap<>();
+
     private static final double SWIM_SPEED_RATIO = 0.8;
     private static final double DEFAULT_PLAYER_SWIM_SPEED = 0.1;
     private static final double MIN_SWIM_SPEED = 0.04;
     private static final double MAX_SWIM_SPEED = 0.5;
     private static final Map<UUID, Vec3> LAST_PLAYER_SWIM_POS = new ConcurrentHashMap<>();
     private static final Map<UUID, Double> OWNER_SWIM_SPEED = new ConcurrentHashMap<>();
-    private static final Map<UUID, MoveControl> SAVED_MOVE_CONTROL = new ConcurrentHashMap<>();
-    private static final Map<UUID, PathNavigation> DOG_NAVIGATIONS = new ConcurrentHashMap<>();
-    // Broad swimsuit lexicon: model id / YSM id / texture / name / tags are checked.
-    private static final List<String> SWIMSUIT_KEYWORDS = List.of("swim", "swimsuit", "swimwear", "swim_suit", "swim-suit", "bikini", "maillot", "beachwear", "poolside", "swimwearhina", "泳装", "泳裝", "泳衣", "泳服", "水着", "水泳", "競泳水着", "スクール水着", "ビキニ", "比基尼", "死库水", "连体泳衣", "分体泳衣", "海滩", "沙滩", "海边", "泳池", "夏日", "夏装", "度假", "beach", "summer", "vacation", "resort", "tropical", "hawaii", "aloha");
-    // Explicitly verified swimsuit models currently installed in this modpack.
-    // When new models are downloaded, inspect their filename/info and add the exact
-    // YSM model id here as well; keyword matching below is the broad fallback.
-    private static final Set<String> SWIMSUIT_MODEL_IDS = Set.of("ba_圣园未花：泳装.ysm", "ba_桐藤渚：泳装.ysm", "ba_百合园圣娅：泳装.ysm", "ba_空崎日奈：泳装.ysm");
 
+    private static final List<String> SWIMSUIT_KEYWORDS = List.of("swim", "swimsuit", "swimwear", "swim_suit", "swim-suit", "bikini", "maillot", "beachwear", "poolside", "swimwearhina", "泳装", "泳裝", "泳衣", "泳服", "水着", "水泳", "競泳水着", "スクール水着", "ビキニ", "比基尼", "死库水", "连体泳衣", "分体泳衣", "海滩", "沙滩", "海边", "泳池", "夏日", "夏装", "度假", "beach", "summer", "vacation", "resort", "tropical", "hawaii", "aloha");
+    private static final Set<String> SWIMSUIT_MODEL_IDS = Set.of("ba_圣园未花：泳装.ysm", "ba_桐藤渚：泳装.ysm", "ba_百合园圣娅：泳装.ysm", "ba_空崎日奈：泳装.ysm");
 
     private MaidSwimFollowHandler() {
     }
 
-    public static boolean isDogLanding(EntityMaid maid) {
-        return maid.getPersistentData().getBoolean(SWIM_TO_LAND);
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (!MaidConfig.ENABLED.get()) return;
+        MaidSwimFollowHandler.applyMaidSwimSpeed(event.getServer());
+        if (!MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return;
+        int interval = Math.max(1, MaidConfig.SWIM_FOLLOW_INTERVAL.get());
+        if (event.getServer().getTickCount() % interval != 0) return;
+        for (ServerLevel level : event.getServer().getAllLevels()) {
+            for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, m -> true)) {
+                if (!maid.isAlive() || !maid.canBrainMoving()) continue;
+                if (maid.getTarget() != null
+                        || maid.getPersistentData().getBoolean("maidguard_active")
+                        || maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
+                        || MaidSleepHandler.isSleepingOrGoingToBed(maid)) continue;
+                boolean wet = maid.isInWater() || maid.isUnderWater();
+                LivingEntity owner = maid.getOwner();
+                boolean shoreActive = maid.getPersistentData().getBoolean(SWIM_TO_LAND);
+                if (wet) {
+                    if (!maid.isHomeModeEnable() && !shoreActive && shouldWaterIdle(maid, owner)) {
+                        refreshWaterBreathing(maid);
+                        continue;
+                    }
+                    handleSwimming(level, maid);
+                } else if (shoreActive) {
+                    maid.getSwimManager().setWantToSwim(false);
+                    maid.getSwimManager().setReadyToLand(false);
+                    if (maid.onGround()) {
+                        handleReachedLand(maid);
+                    }
+                }
+            }
+        }
+    }
+    private static void handleSwimming(ServerLevel level, EntityMaid maid) {
+        if (!maid.getPersistentData().getBoolean(SWIM_TO_LAND)) {
+            maid.getPersistentData().putBoolean(SWIM_TO_LAND, true);
+            SHORE_CACHE.remove(maid.getUUID());
+            if (maid.isHomeModeEnable()) {
+                maid.restrictTo(maid.blockPosition(), 64);
+            }
+        }
+        maid.getSwimManager().setGoingToBreath(false);
+        refreshWaterBreathing(maid);
+        ensureSwimTarget(level, maid, maid.getOwner());
+    }
+
+    public static void ensureSwimTarget(ServerLevel level, EntityMaid maid, LivingEntity owner) {
+        double speed = MaidConfig.FOLLOW_WALK_SPEED.get();
+        int stop = 1;
+        if (!maid.isHomeModeEnable() && owner != null && owner.level() == level) {
+            if (owner.isInWater() || owner.isUnderWater()) {
+                if (maid.distanceToSqr(owner) > 1.0 && !isTracking(maid, owner)) {
+                    BehaviorUtils.setWalkAndLookTargetMemories(maid, owner, (float) speed, stop);
+                }
+                return;
+            }
+            // Owner on land: target the shoreline block on the owner's side.
+            if (setShoreTarget(level, maid, speed, stop, owner)) return;
+            if (maid.distanceToSqr(owner) <= 32.0 * 32.0 && !isTracking(maid, owner)) {
+                BehaviorUtils.setWalkAndLookTargetMemories(maid, owner, (float) speed, stop);
+                return;
+            }
+        }
+        setShoreTarget(level, maid, speed, stop, owner);
+    }
+
+    private static boolean setShoreTarget(ServerLevel level, EntityMaid maid, double speed, int stop, LivingEntity owner) {
+        BlockPos shore = getShore(level, maid, owner);
+        if (shore == null) return false;
+        if (!isTracking(maid, shore)) {
+            BehaviorUtils.setWalkAndLookTargetMemories(maid, shore, (float) speed, stop);
+        }
+        return true;
+    }
+
+    private static BlockPos getShore(ServerLevel level, EntityMaid maid, LivingEntity owner) {
+        UUID id = maid.getUUID();
+        long now = level.getGameTime();
+        BlockPos ownerPos = owner != null && owner.level() == level ? owner.blockPosition() : null;
+        CachedShore cached = SHORE_CACHE.get(id);
+        if (cached != null && now < cached.expiresAt()) {
+            boolean ownerStillNear = ownerPos != null && cached.ownerPos() != null
+                    && cached.ownerPos().distSqr(ownerPos) <= 16.0;
+            if (ownerPos == null || ownerStillNear) {
+                if (cached.pos() == null || (isShore(level, cached.pos()) && hasAdjacentWater(level, cached.pos()))) {
+                    return cached.pos();
+                }
+            }
+        }
+        BlockPos shore = findShore(level, maid.blockPosition(), owner);
+        SHORE_CACHE.put(id, new CachedShore(shore, now + SHORE_CACHE_TICKS, ownerPos));
+        return shore;
+    }
+
+    private static BlockPos findShore(ServerLevel level, BlockPos center, LivingEntity owner) {
+        BlockPos ownerPos = owner != null ? owner.blockPosition() : center;
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+        BlockPos best = null;
+        double bestScore = Double.MAX_VALUE;
+        for (int r = 1; r <= SHORE_SEARCH_RADIUS; ++r) {
+            for (int dx = -r; dx <= r; ++dx) {
+                for (int dz = -r; dz <= r; ++dz) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    for (int dy = -2; dy <= 3; ++dy) {
+                        pos.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
+                        if (!isShore(level, pos) || !hasAdjacentWater(level, pos)) continue;
+                        double ownerDist = pos.distSqr(ownerPos);
+                        double maidDist = pos.distSqr(center);
+                        double score = ownerDist + maidDist * 0.15 + Math.abs(pos.getY() - center.getY()) * 6.0;
+                        if (score < bestScore) {
+                            bestScore = score;
+                            best = pos.immutable();
+                        }
+                    }
+                }
+            }
+        }
+        return best;
+    }
+
+    private static boolean isShore(ServerLevel level, BlockPos pos) {
+        BlockState at = level.getBlockState(pos);
+        if (!at.getFluidState().isEmpty() || at.blocksMotion() || !at.getCollisionShape(level, pos).isEmpty()) return false;
+        BlockState below = level.getBlockState(pos.below());
+        if (!below.blocksMotion() || !below.getFluidState().isEmpty()) return false;
+        BlockState above = level.getBlockState(pos.above());
+        return above.getFluidState().isEmpty() && !above.blocksMotion();
+    }
+
+    private static boolean hasAdjacentWater(ServerLevel level, BlockPos pos) {
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            if (level.getFluidState(pos.relative(dir)).is(FluidTags.WATER)) return true;
+        }
+        return false;
+    }
+
+    private static void handleReachedLand(EntityMaid maid) {
+        clearShoreState(maid);
+        try {
+            if (maid.getNavigation() != maid.getNavigationManager().getBasicNavigation()) {
+                maid.getNavigationManager().resetNavigation();
+            }
+        } catch (Throwable ignored) {
+        }
+        try {
+            maid.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+            maid.getBrain().eraseMemory(MemoryModuleType.PATH);
+        } catch (Throwable ignored) {
+        }
+        if (maid.isHomeModeEnable()) {
+            try {
+                maid.getSchedulePos().restrictTo(maid);
+            } catch (Throwable ignored) {
+            }
+        }
+        LivingEntity owner = maid.getOwner();
+        if (!maid.isHomeModeEnable() && owner != null && owner.level() == maid.level()
+                && !owner.isInWater() && !owner.isUnderWater()) {
+            int stopDistance = MaidConfig.FOLLOW_STOP_DISTANCE.get();
+            if (maid.distanceToSqr(owner) > (double) (stopDistance * stopDistance) && !isTracking(maid, owner)) {
+                BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
+                        MaidConfig.FOLLOW_WALK_SPEED.get().floatValue(), stopDistance);
+            }
+        }
+    }
+
+    public static void clearShoreState(EntityMaid maid) {
+        maid.getPersistentData().remove(SWIM_TO_LAND);
+        SHORE_CACHE.remove(maid.getUUID());
+        maid.getSwimManager().setWantToSwim(false);
+        maid.getSwimManager().setReadyToLand(false);
+    }
+
+    private static boolean isTracking(EntityMaid maid, LivingEntity owner) {
+        return maid.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(walkTarget -> {
+            PositionTracker tracker = walkTarget.getTarget();
+            return tracker instanceof EntityTracker entityTracker && entityTracker.getEntity() == owner;
+        }).orElse(false);
+    }
+
+    private static boolean isTracking(EntityMaid maid, BlockPos pos) {
+        return maid.getBrain().getMemory(MemoryModuleType.WALK_TARGET)
+                .map(walkTarget -> pos.equals(walkTarget.getTarget().currentBlockPosition()))
+                .orElse(false);
+    }
+
+    private static void refreshWaterBreathing(EntityMaid maid) {
+        if (!MaidConfig.SWIM_WATER_BREATHING.get()) return;
+        MobEffectInstance current = maid.getEffect(MobEffects.WATER_BREATHING);
+        if (current != null && current.getDuration() > 60) return;
+        maid.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,
+                MaidConfig.SWIM_BUFF_DURATION.get(), 0, false, true, true));
     }
 
     private static void applyMaidSwimSpeed(MinecraftServer server) {
@@ -102,7 +279,7 @@ public final class MaidSwimFollowHandler {
             }
             for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, m -> true)) {
                 if (!maid.isAlive() || !(maid.isInWater() || maid.isUnderWater())) continue;
-                if (!maid.getSwimManager().wantToSwim() || isDogLanding(maid)) continue;
+                if (!maid.getSwimManager().wantToSwim()) continue;
                 LivingEntity owner = maid.getOwner();
                 double targetSpeed = DEFAULT_PLAYER_SWIM_SPEED;
                 double dirX = 0.0;
@@ -196,7 +373,7 @@ public final class MaidSwimFollowHandler {
         return !level.getFluidState(below).is(FluidTags.WATER) && level.getBlockState(below).blocksMotion();
     }
 
-    /** Owner is resting on dry shore within 32 blocks and this is a swimsuit maid. */
+    /** Owner is resting on dry shore within 32 blocks and this is a swimsuit maid in exactly one-block-deep water. */
     public static boolean shouldWaterIdle(EntityMaid maid, LivingEntity owner) {
         if (!MaidConfig.ENABLED.get() || !MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return false;
         if (maid.isHomeModeEnable()) return false;
@@ -205,12 +382,12 @@ public final class MaidSwimFollowHandler {
         if (owner == null || owner.level() != maid.level()) return false;
         if (owner.isInWater() || owner.isUnderWater()) return false;
         if (!isSwimsuitMaid(maid)) return false;
-        if (MaidFollowHandler.isOwnerMoving(owner)) return false;
+        if (MaidFollowHandler.isOwnerLeaving(owner)) return false;
         double max = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
         return maid.distanceToSqr(owner) <= max * max;
     }
 
-    /** Random water-surface target around the maid, bounded by owner's 32-block anchor. */
+    /** Random one-block-deep water surface target around the maid, bounded by owner's 32-block anchor. */
     public static Vec3 pickWaterIdleTarget(EntityMaid maid, LivingEntity owner) {
         if (!(maid.level() instanceof ServerLevel level) || owner == null) return null;
         double max = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
@@ -236,225 +413,6 @@ public final class MaidSwimFollowHandler {
         return null;
     }
 
-    public static void cancelDogLanding(EntityMaid maid) {
-        if (isDogLanding(maid)) disableDogMode(maid);
-    }
-
-    public static boolean canReachOwnerWhileSwimming(EntityMaid maid, LivingEntity owner) {
-        if (!MaidConfig.ENABLED.get() || !MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return false;
-        if (!(maid.isInWater() || maid.isUnderWater())) return false;
-        if (owner == null || owner.level() != maid.level()) return false;
-        if (!(owner.isInWater() || owner.isUnderWater())) return false;
-        try {
-            var path = maid.getNavigation().createPath(owner.blockPosition(), 1);
-            return path != null && path.canReach();
-        } catch (Throwable ignored) {
-            return false;
-        }
-    }
-
-    /**
-     * True when the maid is in water, the owner is on land, and the dog-style
-     * ground navigation can actually reach the owner. In that case we keep
-     * swimming to shore instead of teleporting.
-     */
-    public static boolean canReachOwnerOnLand(EntityMaid maid, LivingEntity owner) {
-        if (!MaidConfig.ENABLED.get() || !MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return false;
-        if (!(maid.isInWater() || maid.isUnderWater())) return false;
-        if (owner == null || owner.isInWater() || owner.isUnderWater()) return false;
-        if (owner.level() != maid.level()) return false;
-        try {
-            var path = maid.getNavigation().createPath(owner.blockPosition(), 1);
-            return path != null && path.canReach();
-        } catch (Throwable ignored) {
-            return false;
-        }
-    }
-
-    @SubscribeEvent
-    public static void onServerTick(ServerTickEvent.Post event) {
-        if (!MaidConfig.ENABLED.get()) return;
-        MaidSwimFollowHandler.applyMaidSwimSpeed(event.getServer());
-        if (!MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return;
-        int interval = Math.max(1, MaidConfig.SWIM_FOLLOW_INTERVAL.get());
-        if (event.getServer().getTickCount() % interval != 0) return;
-        for (ServerLevel level : event.getServer().getAllLevels()) {
-            for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, m -> true)) {
-                if (!maid.isAlive() || !maid.canBrainMoving()) continue;
-                if (maid.getTarget() != null
-                        || maid.getPersistentData().getBoolean("maidguard_active")
-                        || maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
-                        || MaidSleepHandler.isSleepingOrGoingToBed(maid)) continue;
-                boolean wet = maid.isInWater() || maid.isUnderWater();
-                LivingEntity owner = maid.getOwner();
-                boolean ownerInWater = owner != null && owner.level() == level
-                        && (owner.isInWater() || owner.isUnderWater());
-                if (wet) {
-                    if (!maid.isHomeModeEnable() && ownerInWater) {
-                        // Dog follows the owner directly in water; TLM water navigation is fine here.
-                        if (isDogLanding(maid)) disableDogMode(maid);
-                        maid.getSwimManager().setGoingToBreath(false);
-                        refreshWaterBreathing(maid);
-                        double speed = MaidConfig.FOLLOW_WALK_SPEED.get();
-                        if (owner != null && owner.level() == level
-                                && maid.distanceToSqr(owner) > 1.0 && !isTracking(maid, owner)) {
-                            BehaviorUtils.setWalkAndLookTargetMemories(maid, owner, (float) speed, 1);
-                        }
-                    } else if (shouldWaterIdle(maid, owner)) {
-                        // Swimsuit maid: owner is resting on shore within the
-                        // 32-block anchor range; float/swim in water instead of
-                        // forcing her ashore. Idle roam picks water targets.
-                        if (isDogLanding(maid)) disableDogMode(maid);
-                        refreshWaterBreathing(maid);
-                    } else {
-                        ensureDogLanding(level, maid, owner);
-                        refreshWaterBreathing(maid);
-                    }
-                } else if (isDogLanding(maid)) {
-                    maid.getSwimManager().setWantToSwim(false);
-                    maid.getSwimManager().setReadyToLand(false);
-                    if (maid.onGround()) {
-                        finishDogLanding(maid);
-                    }
-                }
-            }
-        }
-    }
-
-    public static void ensureDogLanding(ServerLevel level, EntityMaid maid, LivingEntity owner) {
-        enableDogMode(maid);
-        maid.getSwimManager().setGoingToBreath(false);
-        maid.getSwimManager().setWantToSwim(false);
-        maid.getSwimManager().setReadyToLand(false);
-        try {
-            MobAccessor accessor = (MobAccessor) (Object) maid;
-            PathNavigation dogNav = DOG_NAVIGATIONS.get(maid.getUUID());
-            if (dogNav != null && accessor.maidtweaks$getNavigation() != dogNav) {
-                accessor.maidtweaks$setNavigation(dogNav);
-            }
-        } catch (Throwable ignored) {
-        }
-        double speed = MaidConfig.FOLLOW_WALK_SPEED.get();
-        if (!maid.isHomeModeEnable() && owner != null && owner.level() == level) {
-            int stop = MaidConfig.FOLLOW_STOP_DISTANCE.get();
-            if (!isTracking(maid, owner)) {
-                BehaviorUtils.setWalkAndLookTargetMemories(maid, owner, (float) speed, stop);
-            }
-            // Dog FollowOwnerGoal recalculates the path to the owner every 10 ticks.
-            try {
-                maid.getNavigation().moveTo(owner, speed);
-            } catch (Throwable ignored) {
-            }
-            return;
-        }
-        // Home mode: same choice as vanilla WaterAvoidingRandomStrollGoal in water.
-        try {
-            if (maid.getNavigation().isDone() || maid.getNavigation().getPath() == null) {
-                Vec3 land = LandRandomPos.getPos(maid, 15, 7);
-                if (land == null) land = LandRandomPos.getPos(maid, 10, 7);
-                if (land != null) {
-                    maid.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(land, (float) speed, 0));
-                    maid.getNavigation().moveTo(land.x, land.y, land.z, speed);
-                }
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-    private static void enableDogMode(EntityMaid maid) {
-        if (isDogLanding(maid)) return;
-        maid.getPersistentData().putBoolean(SWIM_TO_LAND, true);
-        MaidTweaksMod.LOGGER.info("[maidtweaks] dog landing start {} (pos={}, onGround={}) -> vanilla GroundPathNavigation + MoveControl",
-                maid.getUUID(), maid.blockPosition(), maid.onGround());
-        try {
-            SAVED_WATER_MALUS.putIfAbsent(maid.getUUID(), maid.getPathfindingMalus(PathType.WATER));
-            maid.setPathfindingMalus(PathType.WATER, 0.0f);
-        } catch (Throwable ignored) {
-        }
-        try {
-            MobAccessor accessor = (MobAccessor) (Object) maid;
-            MoveControl savedControl = accessor.maidtweaks$getMoveControl();
-            if (savedControl != null) SAVED_MOVE_CONTROL.putIfAbsent(maid.getUUID(), savedControl);
-            accessor.maidtweaks$setMoveControl(new MoveControl(maid));
-            PathNavigation dogNav = new GroundPathNavigation(maid, maid.level());
-            DOG_NAVIGATIONS.put(maid.getUUID(), dogNav);
-            accessor.maidtweaks$setNavigation(dogNav);
-        } catch (Throwable t) {
-            MaidTweaksMod.LOGGER.warn("[maidtweaks] dog landing swap failed for {}: {}", maid.getUUID(), String.valueOf(t));
-        }
-        maid.getSwimManager().setGoingToBreath(false);
-        maid.getSwimManager().setWantToSwim(false);
-        maid.getSwimManager().setReadyToLand(false);
-    }
-
-    private static void disableDogMode(EntityMaid maid) {
-        maid.getPersistentData().remove(SWIM_TO_LAND);
-        Float old = SAVED_WATER_MALUS.remove(maid.getUUID());
-        if (old != null) {
-            try {
-                maid.setPathfindingMalus(PathType.WATER, old);
-            } catch (Throwable ignored) {
-            }
-        }
-        maid.getSwimManager().setWantToSwim(false);
-        maid.getSwimManager().setReadyToLand(false);
-        try {
-            MobAccessor accessor = (MobAccessor) (Object) maid;
-            PathNavigation current = accessor.maidtweaks$getNavigation();
-            if (current != null) {
-                try { current.stop(); } catch (Throwable ignored) {}
-            }
-            MoveControl savedControl = SAVED_MOVE_CONTROL.remove(maid.getUUID());
-            if (savedControl != null) accessor.maidtweaks$setMoveControl(savedControl);
-            DOG_NAVIGATIONS.remove(maid.getUUID());
-            maid.getNavigationManager().resetNavigation();
-        } catch (Throwable ignored) {
-        }
-    }
-
-    private static void finishDogLanding(EntityMaid maid) {
-        boolean home = maid.isHomeModeEnable();
-        MaidTweaksMod.LOGGER.info("[maidtweaks] dog landing finished {} at {}", maid.getUUID(), maid.blockPosition());
-        disableDogMode(maid);
-        try {
-            maid.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
-            maid.getBrain().eraseMemory(MemoryModuleType.PATH);
-            maid.getBrain().eraseMemory(MemoryModuleType.LOOK_TARGET);
-        } catch (Throwable ignored) {
-        }
-        try {
-            maid.getNavigation().stop();
-        } catch (Throwable ignored) {
-        }
-        if (home) {
-            try {
-                maid.getSchedulePos().restrictTo(maid);
-            } catch (Throwable ignored) {
-            }
-            return;
-        }
-        LivingEntity owner = maid.getOwner();
-        if (owner != null && owner.level() == maid.level()
-                && !owner.isInWater() && !owner.isUnderWater()) {
-            int stop = MaidConfig.FOLLOW_STOP_DISTANCE.get();
-            if (maid.distanceToSqr(owner) > (double) (stop * stop) && !isTracking(maid, owner)) {
-                BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
-                        MaidConfig.FOLLOW_WALK_SPEED.get().floatValue(), stop);
-            }
-        }
-    }
-
-    private static void refreshWaterBreathing(EntityMaid maid) {
-        if (!MaidConfig.SWIM_WATER_BREATHING.get()) return;
-        MobEffectInstance current = maid.getEffect(MobEffects.WATER_BREATHING);
-        if (current != null && current.getDuration() > 60) return;
-        maid.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING,
-                MaidConfig.SWIM_BUFF_DURATION.get(), 0, false, true, true));
-    }
-
-    private static boolean isTracking(EntityMaid maid, LivingEntity owner) {
-        return maid.getBrain().getMemory(MemoryModuleType.WALK_TARGET).map(walkTarget -> {
-            PositionTracker tracker = walkTarget.getTarget();
-            return tracker instanceof EntityTracker entityTracker && entityTracker.getEntity() == owner;
-        }).orElse(false);
+    private record CachedShore(BlockPos pos, long expiresAt, BlockPos ownerPos) {
     }
 }

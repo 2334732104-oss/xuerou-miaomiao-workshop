@@ -250,3 +250,15 @@
 - 构建验证：本地 `compileJava` 成功；仓库 build 见下。
 - 实机验证：部署后世界 `12138` 正常加载；资源包锁 12、键位 258、无 Mixin/FML 错误；等待用户再次测试水中上岸，日志新增 dog landing start/finished 与 wet 状态诊断。
 - 回滚备份：`vanilla-dog-nav-backup-20261217_095441`
+
+### 2026-12-17 10:20 - 回滚手工岸点游泳 + 新规则 + 跟随锚点滞回/强弱加载范围
+
+- 用户反馈：当前女仆水里转圈抽搐；要求回滚旧游泳上岸方案并加新规则；主人稍微一动女仆就被立刻拉回，询问强弱加载范围如何配合。
+- 实现：
+  - 删除 `MobAccessor.java`、`MaidNavigationManagerMixin.java` 与 mixins.json 中对应项；彻底退出原版狗导航/`MoveControl` 换装。
+  - 重写 `MaidSwimFollowHandler.java`：恢复旧岸点方案（SHORE_SEARCH_RADIUS=32、缓存 60tick、`SWIM_TO_LAND`、`ensureSwimTarget`、`handleReachedLand`），岸点评分优先靠近主人方向；保留泳装识别、一格水漂浮（仅未开始岸游时）、两格以上不上浮、主人水中跟随、80% 泳速、统一 32 格/出视野传送等新规则。
+  - `MaidFollowHandler` 新增 `OWNER_IDLE_ANCHOR`、`isOwnerLeaving`（移动至少 `followStartDistance=4` 才触发跟随/召回）、`strongLoadRadiusBlocks`（simulationDistance×16，强加载内禁止 unreachable 传送）、`weakLoadRadiusBlocks`（视距×16，弱加载外硬传送）；`tryTeleport`/mixin/`MaidIdleRoamHandler`/`shouldWaterIdle` 改用 `isOwnerLeaving`。
+  - `MaidFollowOwnerTaskMixin` 水中分支改回 `ensureSwimTarget`，狗模式引用清除。
+- 构建：本地 `compileJava`、仓库 `build` 均成功。
+- 实机：live jar 190980 字节，世界 `12138` 正常加载；资源包锁 12、键位 258、无 Mixin/FML 错误；mixins.json 已确认不含 `MobAccessor`/`MaidNavigationManagerMixin`。
+- 回滚备份：`shore-rollback-newrules-backup-20261217_101518`

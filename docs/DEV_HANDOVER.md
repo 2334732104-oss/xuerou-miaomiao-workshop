@@ -326,3 +326,23 @@
 - 原版猫/狗：`FollowOwnerGoal` 使用普通 `GroundPathNavigation`（`WalkNodeEvaluator.canFloat=false`），临时把 `PathType.WATER` 惩罚设为 0，每 10 tick `navigation.moveTo(owner, speed)`；`GroundPathNavigation.canUpdatePath()` 在 `isInLiquid()` 时为 true；`MoveControl` 触发 jump，`LivingEntity` 水中跳跃调用 `Mob.jumpInLiquidInternal`，因 `navigation.canFloat()==false` 直接加 +0.3 Y，从而跳上岸。
 - 之前失败根因：TLM 的 `MaidPathNavigation.createPathFinder` 明确调用 `nodeEvaluator.setCanFloat(true)`；我们虽设置 dog 模式与 water malus 0，但仍在用 `MaidPathNavigation` 和 TLM `MaidMoveControl`，`canFloat()` 为 true，`jumpInLiquidInternal` 不会给 +0.3，`WalkNodeEvaluator` 也按浮水节点而非狗的地面水路处理；同时 80% 速度控制器覆盖了狗模式水平 delta，导致水里乱飘不上岸。
 - 本次实现：新增 `MobAccessor` mixin（访问 `Mob.navigation`、`Mob.moveControl`）；dog landing 开始时运行期换上原版 `GroundPathNavigation`（canFloat=false）与原版 `MoveControl`，设置 WATER malus 0，按 `FollowOwnerGoal` 方式 `navigation.moveTo(owner, speed)` 并每 10 tick 重算；结束或取消时恢复 TLM `MaidPathNavigation` 与 `MaidMoveControl`。80% 泳速控制器只作用于 TLM `wantToSwim`，不再覆盖原版狗式移动。
+
+### 5.15 回滚手工岸点方案 + 新规则 + 跟随防拉回（2026-12-17 10:20）
+
+- 用户决定：放弃原版狗导航/`MoveControl` 换装，回滚到旧的手工岸点方案，再叠加后来新规则。
+- 已移除：`MobAccessor.java`、`MaidNavigationManagerMixin.java` 及其 `maidtweaks.mixins.json` 注册；不再在运行期替换 `Mob.navigation` / `Mob.moveControl`；不再有 dog landing 状态。
+- `MaidSwimFollowHandler` 恢复旧岸点逻辑并增强：
+  - 女仆在水中且主人岸上/家园模式：设置 `maidtweaks_swim_to_land`，`ensureSwimTarget()` 找岸上空气方块，`BehaviorUtils.setWalkAndLookTargetMemories(maid, 岸点, speed, 1)`；TLM 水路由岸点作为终点，到岸后地面移动跳出水面。
+  - 岸点搜索半径 32（统一范围），评分改为优先靠近主人（`ownerDist + maidDist*0.15 + |dy|*6`），保证朝主人方向游到对岸而不是随机上近岸。
+  - 岸点缓存 60 tick；主人移动超过 4 格或岸点失效时重找。
+  - 女仆离水后 `wantToSwim=false`，只有 `onGround` 才 `handleReachedLand`（清标记/导航恢复/清目标/家园限制恢复/主人目标）。
+  - 保留新规则：主人也在水中时以主人为水中目标；泳装 4 套识别；仅恰好一格深的水可漂浮（两格以上不上浮一直游上岸）；非泳装必须上岸；游荡锚点主人 32 格；80% 玩家泳速只作用于 TLM `wantToSwim`；统一 32 格传送；>32 或出视野/水中超距传送。
+  - 泳装一格水漂浮：只有未处于岸点游泳状态时才进入；一旦开始游上岸不会中途切回漂浮（防岸边反复切换）。
+- 跟随防反复拉回：
+  - 新增 `MaidFollowHandler.isOwnerLeaving(owner)`：主人必须真正离开空闲锚点至少 `followStartDistance`（默认 4 格）才触发跟随；主人在 10 tick 移动宽限内轻微挪一步不触发跟随/召回；主人在水中仍直接视为跟随。
+  - `onPlayerTick` 记录 `OWNER_IDLE_ANCHOR`；主人停下超过宽限后锚点重置为当前位置。
+  - `MaidFollowOwnerTaskMixin`、`MaidIdleRoamHandler.isFollowActive`、`shouldWaterIdle` 均改用 `isOwnerLeaving`，避免主人一微小移动就立即把女仆从游荡/水漂中拉回。
+- 主人为中心的强弱加载范围配合：
+  - **强加载范围** `strongLoadRadiusBlocks(owner) = 服务端 simulationDistance × 16`（主人为中心的模拟距离；此范围内实体在 tick，女仆可正常走/游）。路径 `unreachable` 检查只有在女仆超出强加载范围时才允许传送；范围内即使短暂寻路失败也不拉回，让正常重寻路追上。
+  - **弱加载范围** `weakLoadRadiusBlocks(owner) = 视距 renderDistanceChunks × 16`（主人为中心的已加载外圈）。超出弱加载范围才做 out-of-sight 硬传送。
+  - 两者与跟随滞回配合：主人小幅移动留在强加载范围内 → 不触发跟随/不传送；主人真正离开 4 格锚点 → 正常跟随；超出强加载范围且路径不可达 → 单次传送回主人（回到强区后不会反复触发）；超出弱加载范围 → 硬传送。避免「稍微一动就反复拉回」。

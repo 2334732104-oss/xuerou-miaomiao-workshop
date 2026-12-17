@@ -24,9 +24,7 @@
     "VehiclePassengerDismountMixin",
     "AircraftWaterDismountMixin",
     "BuzzardBoardFixMixin",
-    "CivilianAnyPlayerControlMixin",
-    "MaidNavigationManagerMixin",
-    "MobAccessor"
+    "CivilianAnyPlayerControlMixin"
   ],
   "client": [
     "PauseScreenSaveMixin",

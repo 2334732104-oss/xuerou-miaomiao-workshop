@@ -126,9 +126,9 @@ public final class MaidIdleRoamHandler {
         double max = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
         if (distSqr > max * max) {
             if (maid.isInWater() || maid.isUnderWater()) return true;
-            return MaidFollowHandler.isOwnerMoving(owner) || owner.isInWater() || owner.isUnderWater();
+            return MaidFollowHandler.isOwnerLeaving(owner);
         }
-        if (MaidFollowHandler.isOwnerMoving(owner) || owner.isInWater() || owner.isUnderWater()) return true;
+        if (MaidFollowHandler.isOwnerLeaving(owner)) return true;
         return MaidFollowHandler.isSwimFollowActive(maid, owner, distSqr);
     }
 

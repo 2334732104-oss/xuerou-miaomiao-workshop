@@ -36,6 +36,7 @@ public final class MaidFollowHandler {
     private static final Map<UUID, Long> NEXT_PATH_CHECK = new ConcurrentHashMap<>();
     private static final Map<UUID, Vec3> LAST_OWNER_POS = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> OWNER_MOVING_UNTIL = new ConcurrentHashMap<>();
+    private static final Map<UUID, Vec3> OWNER_IDLE_ANCHOR = new ConcurrentHashMap<>();
     private static final int CHECK_INTERVAL_TICKS = 5;
     private static final int ATTEMPT_COOLDOWN_TICKS = 10;
     private static final int PATH_RECHECK_TICKS = 20;
@@ -84,8 +85,18 @@ public final class MaidFollowHandler {
         UUID id = player.getUUID();
         Vec3 current = player.position();
         Vec3 previous = LAST_OWNER_POS.put(id, current);
+        long now = player.level().getGameTime();
         if (previous != null && current.distanceToSqr(previous) > OWNER_MOVE_EPSILON_SQR) {
-            OWNER_MOVING_UNTIL.put(id, player.level().getGameTime() + OWNER_MOVING_GRACE_TICKS);
+            OWNER_MOVING_UNTIL.put(id, now + OWNER_MOVING_GRACE_TICKS);
+            // Anchor where this movement episode began. A tiny twitch must not
+            // pull the maid back; follow only arms after the owner actually
+            // leaves the idle anchor by followStartDistance blocks.
+            OWNER_IDLE_ANCHOR.putIfAbsent(id, previous);
+        } else {
+            Long until = OWNER_MOVING_UNTIL.get(id);
+            if (until == null || now > until) {
+                OWNER_IDLE_ANCHOR.put(id, current);
+            }
         }
     }
 
@@ -95,18 +106,21 @@ public final class MaidFollowHandler {
         double distSqr = maid.distanceToSqr(owner);
         int renderChunks = MaidFollowHandler.renderDistanceChunks(owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
-        double sight = (double) renderChunks * 16.0;
+        // Weak loading boundary = owner-centered view distance; hard out-of-sight bound.
+        double sight = weakLoadRadiusBlocks(owner);
+        // Strong loading boundary = owner-centered simulation distance; inside it
+        // the maid is actively ticking, so temporary path failure must never yank her.
+        double strong = strongLoadRadiusBlocks(owner);
         boolean maidWet = maid.isInWater() || maid.isUnderWater();
         boolean ownerWet = owner.isInWater() || owner.isUnderWater();
         boolean waterToLand = MaidConfig.SWIM_FOLLOW_TO_LAND.get() && maidWet && !ownerWet;
-        boolean ownerMoving = MaidFollowHandler.isOwnerMoving(owner);
+        // Follow trigger uses the owner-movement deadband (isOwnerLeaving), not raw
+        // micro-motion. A tiny owner twitch keeps cat-like roaming active.
+        boolean ownerMoving = isOwnerLeaving(owner);
         if (distSqr > sight * sight) {
             MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "out-of-sight");
             return;
         }
-        // Unified 32-block threshold: while following (owner moving) or while in
-        // water (water gap >= 32), teleport for both skin types. Idle land roaming
-        // does NOT teleport; it walks/swims back naturally inside the owner anchor.
         if (distSqr > max * max && (ownerMoving || maidWet)) {
             MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "distance");
             return;
@@ -115,8 +129,9 @@ public final class MaidFollowHandler {
             if (maidWet) {
                 if (waterToLand) {
                     if (!MaidSwimFollowHandler.shouldWaterIdle(maid, owner)
+                            && maid.getPersistentData().getBoolean("maidtweaks_swim_to_land")
                             && maid.level() instanceof ServerLevel serverLevel) {
-                        MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+                        MaidSwimFollowHandler.ensureSwimTarget(serverLevel, maid, owner);
                     }
                 } else if (ownerWet && !MaidFollowHandler.tracksOwner(maid, owner)) {
                     BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
@@ -131,24 +146,16 @@ public final class MaidFollowHandler {
         }
         RECALL_UNTIL.remove(maid.getUUID());
         if (maidWet) {
-            // Swimming follow: let TLM water navigation or dog-style landing drive;
-            // never use the ground-path unreachable teleport while in water.
-            if (waterToLand) {
-                if (maid.level() instanceof ServerLevel serverLevel) {
-                    MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
-                }
-            } else if (ownerWet && !MaidFollowHandler.tracksOwner(maid, owner)) {
+            // Shore swimming is owned by MaidSwimFollowHandler's shore targets.
+            // When both are in water keep the owner as the water-follow target.
+            if (ownerWet && !MaidFollowHandler.tracksOwner(maid, owner)) {
                 BehaviorUtils.setWalkAndLookTargetMemories(maid, owner,
                         MaidConfig.FOLLOW_WALK_SPEED.get().floatValue(), 1);
             }
             return;
         }
         MaidFollowHandler.maintainFollowTarget(maid, owner, distSqr);
-        if (maidWet || ownerWet) {
-            // Either side is in water: ground-path "unreachable" is meaningless.
-            // Let TLM water navigation / dog-style landing handle the crossing.
-            return;
-        }
+        if (maidWet || ownerWet) return;
         UUID id = maid.getUUID();
         if (distSqr <= MIN_PATH_CHECK_DISTANCE_SQR) {
             NEXT_PATH_CHECK.remove(id);
@@ -166,9 +173,44 @@ public final class MaidFollowHandler {
         }
         Path test = maid.getNavigation().createPath(owner.blockPosition(), 1);
         if (test == null || !test.canReach()) {
-            MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "unreachable");
+            // Owner-centered strong loading range: while the maid is inside the
+            // actively ticking area, do not teleport for unreachable; let normal
+            // repathing catch up. Only outside it does a single recall make sense.
+            if (distSqr > strong * strong) {
+                MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "unreachable");
+            }
         }
     }
+
+    /** Effective follow movement: owner has actually left the idle anchor, not just twitched. */
+    public static boolean isOwnerLeaving(LivingEntity owner) {
+        if (!isOwnerMoving(owner)) return false;
+        if (owner.isInWater() || owner.isUnderWater()) return true;
+        if (owner instanceof ServerPlayer sp) {
+            Vec3 anchor = OWNER_IDLE_ANCHOR.get(sp.getUUID());
+            if (anchor == null) return true;
+            double start = MaidConfig.FOLLOW_START_DISTANCE.get();
+            double dx = owner.getX() - anchor.x;
+            double dz = owner.getZ() - anchor.z;
+            return dx * dx + dz * dz >= start * start;
+        }
+        return true;
+    }
+
+    /** Strong loaded range: owner-centered simulation distance (entities actively tick). */
+    public static double strongLoadRadiusBlocks(LivingEntity owner) {
+        if (owner.getServer() != null) {
+            int simChunks = owner.getServer().getPlayerList().getSimulationDistance();
+            if (simChunks > 0) return simChunks * 16.0;
+        }
+        return Math.min(weakLoadRadiusBlocks(owner), 64.0);
+    }
+
+    /** Weak loaded range: owner-centered view distance (chunks loaded, not necessarily ticking). */
+    public static double weakLoadRadiusBlocks(LivingEntity owner) {
+        return (double) renderDistanceChunks(owner) * 16.0;
+    }
+
     public static boolean isOwnerMoving(LivingEntity owner) {
         if (owner instanceof ServerPlayer serverPlayer) {
             Long until = OWNER_MOVING_UNTIL.get(serverPlayer.getUUID());
@@ -286,7 +328,7 @@ public final class MaidFollowHandler {
         double distSqr = maid.distanceToSqr(owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
         if (distSqr <= max * max) return false;
-        boolean ownerMoving = MaidFollowHandler.isOwnerMoving(owner);
+        boolean ownerMoving = MaidFollowHandler.isOwnerLeaving(owner);
         boolean maidWet = maid.isInWater() || maid.isUnderWater();
         if (!ownerMoving && !maidWet) return false;
         return MaidFollowHandler.teleport(maid, owner, maid.level().getGameTime(), distSqr,
@@ -319,12 +361,12 @@ public final class MaidFollowHandler {
         }
         maid.setSprinting(false);
         maid.getPersistentData().remove("maidtweaks_follow_sprint");
-        MaidSwimFollowHandler.cancelDogLanding(maid);
+        MaidSwimFollowHandler.clearShoreState(maid);
         maid.getNavigationManager().resetNavigation();
-        MaidTweaksMod.LOGGER.info("[maidtweaks] follow teleport {} to owner (dist={}, render={}, reason={}, maidWet={}, ownerWet={}, dog={})",
+        MaidTweaksMod.LOGGER.info("[maidtweaks] follow teleport {} to owner (dist={}, render={}, reason={}, maidWet={}, ownerWet={}, shoreFlag={})",
                 id, String.format("%.1f", Math.sqrt(distSqr)), renderChunks, reason,
                 maid.isInWater() || maid.isUnderWater(), owner.isInWater() || owner.isUnderWater(),
-                MaidSwimFollowHandler.isDogLanding(maid));
+                maid.getPersistentData().getBoolean("maidtweaks_swim_to_land"));
         return teleported;
     }
 
