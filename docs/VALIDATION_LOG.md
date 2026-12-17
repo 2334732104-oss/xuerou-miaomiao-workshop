@@ -304,4 +304,10 @@
 - 现象：乘客在飞机驾驶舱内空手右键旁边女仆无法打开背包。
 - 修复：新增 MaidOpenRequestPayload + MaidInteractNetwork（MOD 总线注册 playToServer）；客户端改用驾驶舱相机射线并在乘客状态增加同载具/手长范围视线兜底；服务端 MaidVehicleInteractHandler 统一校验后打开 GUI。
 - 分支：按用户要求，本次修复与最终收尾文档提交到女仆分支 `maidtweaks`，不提交到 `maidtweaks-aircraft`；版本保持 1.0.3-beta。
-- 验证：本地 compileJava 成功；仓库 build 产出 maidtweaks-1.0.3-beta.jar 且包含新增 payload/network 类；实机点击待用户复测（日志关键字：client maid right-click send / maid gui open source=network）。
+- 验证：本地 compileJava 成功；仓库 build 产出 maidtweaks-1.0.3-beta.jar 且包含新增 payload/network 类；用户实机确认成功：飞机上空手右键旁边女仆打开背包 GUI，可在空中管理女仆武器配置（2026-12-17）。
+
+
+### 2026-12-17 实机确认：飞机上右键女仆开背包成功
+
+- 用户在飞行中的飞机上右键旁边女仆，成功打开女仆背包/装备界面；确认可在空中管理女仆武器配置。
+- live jar：maidtweaks-1.0.3-beta.jar（201905 字节，SHA256 34480C7A0B3895610731F586BC3AF15C08EA2AA66ABE9C9C57279766FA92D86A）；本次仅补记验收文档，不改代码、不重启。

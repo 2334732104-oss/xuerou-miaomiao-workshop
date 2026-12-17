@@ -404,3 +404,5 @@
 - 客户端 MaidInteractClientHandler：HIGHEST 优先级；先用 mc.hitResult，再用驾驶舱相机位置与 getLookVector 做实体射线；乘客状态下若仍未命中，则在同一载具/手长范围内按视线夹角择优选择自有清醒女仆；发送 MaidOpenRequestPayload。
 - 服务端 MaidInteractNetwork：MOD 总线 @EventBusSubscriber 注册 playToServer；MaidVehicleInteractHandler.openMaid 统一校验：主手空、非观察者、存活、未睡眠、主人 UUID 一致、原版手长范围（canInteractWithEntity +1 格），1 tick 去重后调用 maid.openMaidGui(player)。保留原 EntityInteract/EntityInteractSpecific 入口并记录诊断日志。
 - 分支规则：女仆与飞机有关的功能/修复一律提交到女仆分支 `maidtweaks`，不再提交到 `maidtweaks-aircraft`。旧飞机分支历史保留，不再追加此类改动。
+
+- 用户实机确认（2026-12-17）：飞机上空手右键旁边女仆成功打开背包 GUI，可在空中管理女仆武器配置；本次修复验收通过，无需再改代码。
