@@ -123,8 +123,11 @@ public final class MaidIdleRoamHandler {
         LivingEntity owner = maid.getOwner();
         if (owner == null || owner.level() != maid.level() || owner.isSpectator() || owner.isDeadOrDying()) return false;
         double distSqr = maid.distanceToSqr(owner);
-        double max = (double) ((Integer) MaidConfig.FOLLOW_WALK_DISTANCE.get()).intValue();
-        if (distSqr > max * max) return true;
+        double max = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
+        if (distSqr > max * max) {
+            if (maid.isInWater() || maid.isUnderWater()) return true;
+            return MaidFollowHandler.isOwnerMoving(owner) || owner.isInWater() || owner.isUnderWater();
+        }
         if (MaidFollowHandler.isOwnerMoving(owner) || owner.isInWater() || owner.isUnderWater()) return true;
         return MaidFollowHandler.isSwimFollowActive(maid, owner, distSqr);
     }
@@ -132,6 +135,33 @@ public final class MaidIdleRoamHandler {
     private static Vec3 pickIdleTarget(EntityMaid maid) {
         ServerLevel level = (ServerLevel) maid.level();
         if (maid.isHomeModeEnable()) return pickHomeTarget(level, maid);
+        LivingEntity owner = maid.getOwner();
+        if (owner != null && owner.level() == level && !owner.isSpectator() && !owner.isDeadOrDying()) {
+            if (MaidSwimFollowHandler.shouldWaterIdle(maid, owner)) {
+                return MaidSwimFollowHandler.pickWaterIdleTarget(maid, owner);
+            }
+            double max = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
+            double maxSqr = max * max;
+            for (int attempt = 0; attempt < 16; attempt++) {
+                Vec3 candidate = LandRandomPos.getPos(maid, 10, 7);
+                if (candidate == null) candidate = LandRandomPos.getPos(maid, 5, 3);
+                if (candidate != null && candidate.distanceToSqr(owner.getX(), owner.getY(), owner.getZ()) <= maxSqr) {
+                    return candidate;
+                }
+            }
+            // Anchor is always the owner: if near/outside the boundary, choose a
+            // natural return point inside the anchor instead of teleporting.
+            double dist = Math.sqrt(maid.distanceToSqr(owner));
+            if (dist > max * 0.55) {
+                double ratio = Math.min(1.0, (max * 0.45) / Math.max(dist, 0.1));
+                double tx = owner.getX() + (maid.getX() - owner.getX()) * ratio;
+                double tz = owner.getZ() + (maid.getZ() - owner.getZ()) * ratio;
+                BlockPos base = BlockPos.containing(tx, maid.getY(), tz);
+                BlockPos ground = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, base);
+                if (ground.distSqr(owner.blockPosition()) <= maxSqr) return Vec3.atBottomCenterOf(ground);
+            }
+            return null;
+        }
         Vec3 pos = LandRandomPos.getPos(maid, 10, 7);
         if (pos == null) pos = LandRandomPos.getPos(maid, 5, 3);
         if (pos != null) return pos;

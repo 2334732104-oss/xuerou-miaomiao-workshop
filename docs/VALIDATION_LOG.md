@@ -213,3 +213,19 @@
 - 回滚备份：`sleep-time-fix-backup-20261217_085317`、`sleep-swim-fix-backup-20261217_085654`、`swim-speed80-backup-20261217_090618`
 - 备注：曾发现 `jar uf` 对多资源路径覆盖失败导致 language key 未更新；改用 Python zipfile 重写 staging 并校验 `zh_cn.json`/`en_us.json` 含 8 条 sleepy key 后部署。
 - 补充（09:17）：用户实测发现双方都在水中时仍会 `follow teleport reason=unreachable`（6-14 格）；根因是 `waterToLand` 只覆盖主人在岸。已加 `maidWet` 总分支：水中不做 unreachable 地面路径传送，Mixin 仅对非水中状态执行远距传送，`tryTeleport` 对可游泳到达主人时返回 false；备份 `swim-bothwet-backup-20261217_091647`；重新部署后世界 `12138` 加载正常、资源包锁 12、键位 258、无 Mixin/FML 错误。
+
+### 2026-12-17 09:36 - 水中猫式游荡、泳装皮肤适配与单格水规则
+
+- 类型：需求实现 / 模型适配 / 实机启动验证（玩法待用户确认）
+- 用户规则：水中也遵循猫式游荡；锚点始终是主人，游荡不能粗暴直接拉回；主人游荡边界、水沟和传送阈值统一 32 格；超过 32 两种皮肤都传送；先适配所有现有模型；泳装可在一格深水里漂浮，一格水算陆地游荡范围，两格以上不行；每次调整留交接文档。
+- 现有模型扫描（`config/yes_steve_model/custom` 共 25 个 `.ysm`）：
+  - 泳装 4 套：`BA_空崎日奈：泳装.ysm`、`BA_圣园未花：泳装.ysm`、`BA_桐藤渚：泳装.ysm`、`BA_百合园圣娅：泳装.ysm`。
+  - 其余常服/睡衣/礼服/魔法/机械/女仆等模型不命中；已在 `SWIMSUIT_MODEL_IDS` 写入 4 个精确 ID，并保留宽泛中英日词库。
+- 改动文件：`MaidSwimFollowHandler.java`、`MaidIdleRoamHandler.java`、`MaidFollowHandler.java`、`Mixin/MaidFollowOwnerTaskMixin.java`、`Mixin/MaidNodeEvaluatorMixin.java`
+- 实现：
+  - 泳装识别：显式 YSM ID 列表 + 宽泛词库扫描 YsmModelId/YsmModelTexture/YsmModelName/model_id/自定义名/Tags。
+  - 锚点与游荡：非家园空闲游荡选点限制在主人 32 格内，靠近/越界时选锚点内自然返回点；陆地主人静止游荡不再远距传送，跟随中或女仆在水且超过 32 才传送。
+  - 水中规则：主人岸上静止、女仆水中且不超过 32；泳装且恰好一格深水则漂浮或小范围游泳（`pickWaterIdleTarget` 只选单格水）；泳装但水深两格及以上不漂浮，狗式游上岸；非泳装立即游上岸；主人移动或离岸则触发跟随游泳上岸；跟随模式 32 格内允许 WATER 寻路跳跃过河，超过 32 或不可达传送。
+- 构建验证：本地 `compileJava` 成功；仓库 build 见下。
+- 实机验证：部署后世界 `12138` 正常加载；资源包锁 12、键位保护 258、无 Mixin/FML 错误；水中行为待用户确认。
+- 回滚备份：`water-idle-swimsuit-backup-20261217_092745`、`shallow-water-backup-20261217_093221`

@@ -1,12 +1,17 @@
 package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -52,6 +57,13 @@ public final class MaidSwimFollowHandler {
     private static final double MAX_SWIM_SPEED = 0.5;
     private static final Map<UUID, Vec3> LAST_PLAYER_SWIM_POS = new ConcurrentHashMap<>();
     private static final Map<UUID, Double> OWNER_SWIM_SPEED = new ConcurrentHashMap<>();
+    // Broad swimsuit lexicon: model id / YSM id / texture / name / tags are checked.
+    private static final List<String> SWIMSUIT_KEYWORDS = List.of("swim", "swimsuit", "swimwear", "swim_suit", "swim-suit", "bikini", "maillot", "beachwear", "poolside", "swimwearhina", "泳装", "泳裝", "泳衣", "泳服", "水着", "水泳", "競泳水着", "スクール水着", "ビキニ", "比基尼", "死库水", "连体泳衣", "分体泳衣", "海滩", "沙滩", "海边", "泳池", "夏日", "夏装", "度假", "beach", "summer", "vacation", "resort", "tropical", "hawaii", "aloha");
+    // Explicitly verified swimsuit models currently installed in this modpack.
+    // When new models are downloaded, inspect their filename/info and add the exact
+    // YSM model id here as well; keyword matching below is the broad fallback.
+    private static final Set<String> SWIMSUIT_MODEL_IDS = Set.of("ba_圣园未花：泳装.ysm", "ba_桐藤渚：泳装.ysm", "ba_百合园圣娅：泳装.ysm", "ba_空崎日奈：泳装.ysm");
+
 
     private MaidSwimFollowHandler() {
     }
@@ -134,6 +146,90 @@ public final class MaidSwimFollowHandler {
         }
     }
 
+    public static boolean isSwimsuitMaid(EntityMaid maid) {
+        try {
+            String ysmId = maid.getYsmModelId();
+            if (ysmId != null) {
+                String normalized = ysmId.toLowerCase(Locale.ROOT).replace('\\', '/');
+                int slash = normalized.lastIndexOf('/');
+                if (slash >= 0) normalized = normalized.substring(slash + 1);
+                if (SWIMSUIT_MODEL_IDS.contains(normalized)) return true;
+            }
+        } catch (Throwable ignored) {}
+        StringBuilder sb = new StringBuilder();
+        appendForSwimsuit(sb, maid.getModelId());
+        appendForSwimsuit(sb, maid.getYsmModelId());
+        try { appendForSwimsuit(sb, maid.getYsmModelTexture()); } catch (Throwable ignored) {}
+        try {
+            var name = maid.getYsmModelName();
+            if (name != null) appendForSwimsuit(sb, name.getString());
+        } catch (Throwable ignored) {}
+        try {
+            var custom = maid.getCustomName();
+            if (custom != null) appendForSwimsuit(sb, custom.getString());
+        } catch (Throwable ignored) {}
+        for (String tag : maid.getTags()) appendForSwimsuit(sb, tag);
+        String text = sb.toString().toLowerCase(Locale.ROOT);
+        for (String keyword : SWIMSUIT_KEYWORDS) {
+            if (text.contains(keyword)) return true;
+        }
+        return false;
+    }
+
+    private static void appendForSwimsuit(StringBuilder sb, String value) {
+        if (value == null || value.isEmpty()) return;
+        sb.append(value.toLowerCase(Locale.ROOT)).append('\n');
+    }
+
+    /** Only water exactly one block deep (solid below, no second water layer) counts as shallow float area. */
+    public static boolean isInOneBlockDeepWater(EntityMaid maid) {
+        if (!(maid.level() instanceof ServerLevel level)) return false;
+        BlockPos pos = maid.blockPosition();
+        if (!level.getFluidState(pos).is(FluidTags.WATER)) return false;
+        BlockPos below = pos.below();
+        return !level.getFluidState(below).is(FluidTags.WATER) && level.getBlockState(below).blocksMotion();
+    }
+
+    /** Owner is resting on dry shore within 32 blocks and this is a swimsuit maid. */
+    public static boolean shouldWaterIdle(EntityMaid maid, LivingEntity owner) {
+        if (!MaidConfig.ENABLED.get() || !MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return false;
+        if (maid.isHomeModeEnable()) return false;
+        if (!(maid.isInWater() || maid.isUnderWater())) return false;
+        if (!isInOneBlockDeepWater(maid)) return false;
+        if (owner == null || owner.level() != maid.level()) return false;
+        if (owner.isInWater() || owner.isUnderWater()) return false;
+        if (!isSwimsuitMaid(maid)) return false;
+        if (MaidFollowHandler.isOwnerMoving(owner)) return false;
+        double max = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
+        return maid.distanceToSqr(owner) <= max * max;
+    }
+
+    /** Random water-surface target around the maid, bounded by owner's 32-block anchor. */
+    public static Vec3 pickWaterIdleTarget(EntityMaid maid, LivingEntity owner) {
+        if (!(maid.level() instanceof ServerLevel level) || owner == null) return null;
+        double max = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
+        double maxSqr = max * max;
+        BlockPos base = maid.blockPosition();
+        for (int attempt = 0; attempt < 20; attempt++) {
+            int dx = maid.getRandom().nextInt(13) - 6;
+            int dz = maid.getRandom().nextInt(13) - 6;
+            if (dx * dx + dz * dz < 4) continue;
+            for (int dy = -2; dy <= 2; dy++) {
+                BlockPos pos = base.offset(dx, dy, dz);
+                if (!level.getFluidState(pos).is(FluidTags.WATER)) continue;
+                if (!level.getBlockState(pos.above()).isAir()) continue;
+                BlockPos below = pos.below();
+                if (level.getFluidState(below).is(FluidTags.WATER)) continue;
+                if (!level.getBlockState(below).blocksMotion()) continue;
+                Vec3 target = new Vec3(pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5);
+                if (target.distanceToSqr(owner.getX(), owner.getY(), owner.getZ()) <= maxSqr) {
+                    return target;
+                }
+            }
+        }
+        return null;
+    }
+
     public static void cancelDogLanding(EntityMaid maid) {
         if (isDogLanding(maid)) disableDogMode(maid);
     }
@@ -198,6 +294,12 @@ public final class MaidSwimFollowHandler {
                                 && maid.distanceToSqr(owner) > 1.0 && !isTracking(maid, owner)) {
                             BehaviorUtils.setWalkAndLookTargetMemories(maid, owner, (float) speed, 1);
                         }
+                    } else if (shouldWaterIdle(maid, owner)) {
+                        // Swimsuit maid: owner is resting on shore within the
+                        // 32-block anchor range; float/swim in water instead of
+                        // forcing her ashore. Idle roam picks water targets.
+                        if (isDogLanding(maid)) disableDogMode(maid);
+                        refreshWaterBreathing(maid);
                     } else {
                         ensureDogLanding(level, maid, owner);
                         refreshWaterBreathing(maid);

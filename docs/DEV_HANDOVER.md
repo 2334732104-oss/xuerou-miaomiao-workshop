@@ -295,3 +295,21 @@
 
 - 首版「水中不传送」只覆盖了女仆在水、主人在岸；如果主人也在水里，`waterToLand=false`，`MaidFollowHandler` 仍会走地面路径检查，`createPath(owner)` 对水中目标返回不可达，于是 6-14 格就触发 `reason=unreachable` 传送。
 - 补充修复：引入 `maidWet`/`ownerWet`；只要 `maidWet`，跟随任务不做远距传送，跟随管理器不做 unreachable 地面路径传送，改为 TLM 水路导航或狗式上岸；`isSwimFollowActive` 也覆盖双方在水中；`tryTeleport` 对双方在水且 `canReachOwnerWhileSwimming` 为真时返回 false。`MaidFollowOwnerTaskMixin` 的远距传送只在 `!maidWet` 时执行。
+
+### 3.2.2 水中猫式游荡、泳装皮肤与单格水规则（2026-12-17）
+
+- 锚点与游荡：跟随模式空闲游荡的锚点始终是主人；陆上游荡目标限制在主人 32 格锚点内；女仆超出或接近边界时生成指向锚点内的自然返回点，不因游荡直接传送拉回。
+- 统一 32 格：主人游荡边界、水沟宽度、远距传送统一为 `followWalkDistance=32`。跟随中或女仆在水中时距离超过 32 一律传送（泳装与非泳装相同）；陆地上主人静止时的游荡不传送，走或游回锚点。
+- 泳装判定：`MaidSwimFollowHandler.isSwimsuitMaid` 综合 `YsmModelId`、`YsmModelTexture`、`YsmModelName`、`model_id`、自定义名与 Tags；先查显式 `SWIMSUIT_MODEL_IDS`，再用宽泛词库（泳装、泳裝、泳衣、水着、水泳、競泳水着、スクール水着、ビキニ、比基尼、死库水、海滩、夏日、swim、swimsuit、swimwear、bikini、beachwear、poolside、beach、summer、vacation、resort、tropical、hawaii、aloha 等）。
+- 现有泳装模型（已显式适配）：`BA_空崎日奈：泳装.ysm`、`BA_圣园未花：泳装.ysm`、`BA_桐藤渚：泳装.ysm`、`BA_百合园圣娅：泳装.ysm`；其余已装模型（常服、睡衣、礼服、魔法、机械教、女仆等）不命中。
+- 未来模型流程：以后下载或安装模型时，先检查 `.ysm` 文件名、内部 `<name>` 信息与详情页；若为泳装，将精确 YSM 模型 ID 加入 `SWIMSUIT_MODEL_IDS`，必要时补充词库，并在 VALIDATION_LOG 记录模型文件名与判定依据。
+- 水中行为：
+  - 主人在岸上且静止、女仆在水中且距离不超过 32：泳装皮肤且所在水域恰好一格深，留在水里漂浮或小范围游泳（一格水算作陆地游荡范围）；泳装但水深两格及以上，不原地漂浮，按狗式上岸游回；非泳装立即跟随主人游上岸。
+  - 主人移动、离开岸边或超出 32 格：触发跟随，狗式上岸游泳；水中不做 unreachable 地面路径传送；只有超过 32 格才传送。
+  - 过河与水沟：跟随模式且距主人不超过 32 时，允许跳入水中游泳穿越（`MaidNodeEvaluatorMixin` 在跟随模式 32 格内不把 WATER 降级为 DAMAGE_OTHER）；水沟 32 格及以上或不可达则传送。
+- 水中待机目标：泳装女仆 `pickWaterIdleTarget` 只在主人 32 格内寻找上方空气、下方非水且有实体支撑的单格水水面，不会选择两格及以上的深水。
+
+### 5.12 水上游荡与泳装判定（2026-12-17 09:36）
+
+- 需求：女仆水中也遵循猫式游荡；锚点始终是主人但游荡不粗暴拉回；统一 32 格；超过 32 两种皮肤都传送；现有泳装模型全部适配；泳装可在一格深水里漂浮，一格水算陆地游荡范围，两格以上不行；每次调整都要留下交接文档。
+- 实现：新增 `SWIMSUIT_MODEL_IDS` 与宽泛词库、`isSwimsuitMaid`、`shouldWaterIdle`、`isInOneBlockDeepWater`、`pickWaterIdleTarget`；游荡锚定主人 32 格并自然返回；`MaidFollowHandler`、`MaidFollowOwnerTaskMixin`、`MaidIdleRoamHandler`、`MaidNodeEvaluatorMixin` 对应调整；一格的浅水才允许泳装水面待机。

@@ -54,7 +54,17 @@ public abstract class MaidNodeEvaluatorMixin {
             return;
         }
         if (type == PathType.WATER) {
-            if (MaidConfig.AVOID_DEEP_WATER.get() && !ownerInWater && !maidInWater) {
+            if (((Boolean) MaidConfig.AVOID_DEEP_WATER.get()).booleanValue() && !ownerInWater && !maidInWater) {
+                // Follow-mode maids may jump into water and swim across rivers or
+                // gaps narrower than the unified 32-block follow range.
+                if (mob instanceof EntityMaid followMaid && !followMaid.isHomeModeEnable()
+                        && followMaid.getOwner() != null
+                        && followMaid.getOwner().level() == followMaid.level()) {
+                    double followMax = ((Number) MaidConfig.FOLLOW_WALK_DISTANCE.get()).doubleValue();
+                    if (followMaid.distanceToSqr(followMaid.getOwner()) <= followMax * followMax) {
+                        return;
+                    }
+                }
                 cir.setReturnValue(PathType.DAMAGE_OTHER);
             }
             return;
