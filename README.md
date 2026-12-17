@@ -117,6 +117,8 @@ MIT
 
 ### 可选船载具适配（maidtweaks-ships 分支）
 
+> 船相关研发独立在 `maidtweaks-ships` 分支推进，不合并回 `maidtweaks` 或旧 `maidtweaks-aircraft`；分支规则与路线见 [docs/SHIP_BRANCH.md](docs/SHIP_BRANCH.md)。
+
 - 可选支持 **aleki's Nifty Ships**（alekiships，MIT；MC 1.21.1 NeoForge 开发版 2.0.0）。本仓库不包含船模 jar，未安装时自动跳过。
 - 主人乘坐 AlekiShips 船只时，跟随且开启「可骑乘」的女仆会走近并登上空闲的非驾驶舱位，随船移动；主人下船后会安全下船，不留在船体里。
 - 女仆在船上时仍可通过空手右键打开背包；不修改船的操控、驾驶舱或相机；女仆不会抢占驾驶位。
