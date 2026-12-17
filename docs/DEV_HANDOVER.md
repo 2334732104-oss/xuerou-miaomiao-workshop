@@ -417,3 +417,12 @@
 - 家园范围跟随找床：findNearbyBed 对 homeMode 或 MaidHomeArea.isNearHomeArea 的跟随女仆使用家园中心并优先自己的床；移除 following 时主人到床 48 格限制；跟随模式路径检测后恢复原 restriction，home 模式保持原逻辑。
 - 跟随让路：MaidBrainStrollMixin 在 GOING_TO_BED/sleeping 时禁止随机游荡；现有 follow mixin 继续暂停跟随。
 - 实机验证：world 12138 自然补间从 12960 越过 13000 后，女仆 e34a... 与 0cdf... 自动 walks to bed -> goes to sleep；无需手动时间跳到深夜。
+
+### 5.23 跟随与找床冲突修复（2026-12-17 17:04）
+
+- 日志检查：Hina（c3b1a7a2，MaidIsHome=0，跟随模式）在黄昏 13000 前后仍在外跟随/游荡，只有犯困台词；其 MaidSchedulePos 是自己旧的 [84,86,454]（Configured=0），不在当前家园范围判断内。
+- 根因：跟随女仆只按自己旧家园判断 homeArea，找不到/不优先附近床；即使锁定床，跟随目标/寻路状态可能覆盖；路径检测不可达时直接返回 null 导致一直在外跟随。
+- 修复：isInHomeAreaForSleep/findHomeCenterForSleep 识别相邻家园模式女仆的 32 格/文礼家园范围；findNearbyBed 对跟随模式使用可用床兜底并恢复原 restriction；putToSleep 设置 GOING_TO_BED 后调用 MaidFollowHandler.clearFollowIntent，清 WALK_TARGET/PATH/LOOK_TARGET、停导航，再写床目标；保留每轮无有效床目标时重设的恢复逻辑。
+- 同伴唤醒修复：isPeerRestingInValidWindow 仅把处于有效窗口/宽限内的睡眠或回床同伴计入，防止时间跳回白天时因处理顺序短暂误睡。
+- 跟随女仆睡到可用床时 assignOwnBed 会更新其睡眠点（跟随模式也适用），下次不再依赖旧家园。
+- 实机验证：time set 6000（无午间误睡）-> time set 12960，自然越过 13000 后 e34a/ c3b1/ 0cdf 全部自动 walks to bed；Hina c3b1 walks 228,79,308 at 17:04:16.925 -> goes to sleep at 17:04:26.038；无摇铃、无手动刷新；其余 圣娅 307、柚鸟夏 309 均睡。

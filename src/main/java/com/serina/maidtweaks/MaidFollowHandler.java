@@ -104,6 +104,18 @@ public final class MaidFollowHandler {
         }
     }
 
+    /** Bed-seeking takes priority: drop any pending follow/recall/sprint intent immediately. */
+    public static void clearFollowIntent(EntityMaid maid) {
+        UUID id = maid.getUUID();
+        RECALL_UNTIL.remove(id);
+        LOOK_OWNER_UNTIL.remove(id);
+        NEXT_PATH_CHECK.remove(id);
+        LAST_ATTEMPT.remove(id);
+        FOLLOW_ARMED.remove(id);
+        maid.setSprinting(false);
+        maid.getPersistentData().remove("maidtweaks_follow_sprint");
+    }
+
     public static void tickFollow(EntityMaid maid, LivingEntity owner) {
         if (!MaidFollowHandler.followConditionsMet(maid, owner)) return;
         long now = maid.level().getGameTime();

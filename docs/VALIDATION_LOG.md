@@ -318,3 +318,11 @@
 - 构建：本地 compileJava 成功；repo build 成功（maidtweaks-1.0.3-beta.jar 204398 字节），jar 内含 MaidClearSleepTaskMixin 且 mixins.json 注册。
 - 实机：time set 12960 后自然时间越过 13000，日志 [maidtweaks] maid e34a... walks to bed at 223,79,307 -> goes to sleep 12:43:01；maid 0cdf... walks to bed 228,79,309 -> goes to sleep 12:43:09。
 - 备份：pre-groundsleep-flex-backup-20261217_123637 / groundsleep-flex-deploy-backup-20261217_123843。
+
+### 2026-12-17 17:04 - 跟随算法与找床算法冲突修复
+
+- 修改：MaidSleepHandler（isInHomeAreaForSleep/findHomeCenterForSleep、findNearbyBed 跟随兜底与原 restriction 恢复、putToSleep 清跟随记忆并硬切目标、hasBedWalkTarget 恢复、isPeerRestingInValidWindow、assignOwnBed 跟随模式）、MaidFollowHandler.clearFollowIntent。
+- 构建：local compileJava 成功；repo build 成功；live 205666 字节（1.0.3-beta）。
+- 实机测试（world 12138，Hina 跟随模式 MaidIsHome=0 / 其余两女仆家园模式）：time set 6000 无午间误睡；time set 12960 后自然越过 13000，三女仆全部自动回床：圣娅 307、Hina 308、柚鸟夏 309；Hina 17:04:16.925 walks -> 17:04:26.038 goes to sleep，无 bell、无手动刷新、无 gave up。
+- 额外排查：16:57:58 用户空手右键直接命中女仆 id=7，打开 BigBackpackContainerScreen；容器界面打开时无法放方块，已用 Esc 关闭（status screen=none）；非找床/跟随代码问题。
+- 备份：pre-follow-bed-priority-backup-20261217_130110 / follow-bed-final2-deploy-backup-20261217_165938。

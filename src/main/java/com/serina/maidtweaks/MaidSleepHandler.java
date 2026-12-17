@@ -212,10 +212,18 @@ public final class MaidSleepHandler {
         MaidSchedule shift = maid.getSchedule();
         double radiusSqr = PEER_SLEEP_RADIUS * PEER_SLEEP_RADIUS;
         for (EntityMaid other : level.getEntities(EntityMaid.TYPE, m -> m != maid && m.isAlive() && m.getSchedule() == shift
-                && (m.isSleeping() || m.getPersistentData().getBoolean(GOING_TO_BED)))) {
+                && MaidSleepHandler.isPeerRestingInValidWindow(m))) {
             if (other.distanceToSqr(maid) <= radiusSqr) return true;
         }
         return false;
+    }
+
+    /** A peer counts for social sleep sync only while her own window or peer-grace is still valid. */
+    private static boolean isPeerRestingInValidWindow(EntityMaid other) {
+        if (!other.isSleeping() && !other.getPersistentData().getBoolean(GOING_TO_BED)) return false;
+        if (MaidSleepHandler.isSleepWindowNow(other)) return true;
+        Long until = PEER_SLEEP_GRACE.get(other.getUUID());
+        return until != null && other.level().getGameTime() < until;
     }
 
     /** Keep a sleeper asleep during her sleep window, or briefly after peer-triggered dozing. */
@@ -224,15 +232,48 @@ public final class MaidSleepHandler {
                 || !((Boolean) MaidConfig.SLEEP_ENABLED.get()).booleanValue()) return false;
         if (!maid.isAlive() || MaidSleepHandler.isGuarding(maid)) return false;
         if (MaidSleepHandler.isSleepWindowNow(maid)) return true;
+        if (maid.getPersistentData().getBoolean(GOING_TO_BED) && MaidSleepHandler.hasSameShiftSleepingPeer(maid)) return true;
         Long until = PEER_SLEEP_GRACE.get(maid.getUUID());
         return until != null && maid.level().getGameTime() < until && MaidSleepHandler.hasSameShiftSleepingPeer(maid);
+    }
+
+    /** True when a following maid is physically inside her own or another home-mode maid's home area. */
+    public static boolean isInHomeAreaForSleep(EntityMaid maid) {
+        if (maid == null || !(maid.level() instanceof ServerLevel level)) return false;
+        if (maid.isHomeModeEnable()) return true;
+        if (MaidHomeArea.isNearHomeArea(maid)) return true;
+        for (EntityMaid other : level.getEntities(EntityMaid.TYPE, m -> m != maid && m.isHomeModeEnable())) {
+            if (MaidHomeArea.isNearHomeArea(other, maid.blockPosition())) return true;
+        }
+        return false;
+    }
+
+    /** Home point used for bed search: own nearby home, else a nearby home-mode maid's home area. */
+    private static BlockPos findHomeCenterForSleep(ServerLevel level, EntityMaid maid) {
+        if (maid.isHomeModeEnable() || MaidHomeArea.isNearHomeArea(maid)) {
+            BlockPos own = MaidSleepHandler.getHomePos(maid);
+            if (own != null) return own;
+        }
+        BlockPos nearest = null;
+        double best = Double.MAX_VALUE;
+        for (EntityMaid other : level.getEntities(EntityMaid.TYPE, m -> m != maid && m.isHomeModeEnable())) {
+            if (!MaidHomeArea.isNearHomeArea(other, maid.blockPosition())) continue;
+            BlockPos home = MaidSleepHandler.getHomePos(other);
+            if (home == null) continue;
+            double dist = home.distSqr(maid.blockPosition());
+            if (dist < best) {
+                best = dist;
+                nearest = home;
+            }
+        }
+        return nearest;
     }
 
     public static boolean isHomeRestSleepBypass(EntityMaid maid) {
         return ((Boolean) MaidConfig.ENABLED.get()).booleanValue()
                 && ((Boolean) MaidConfig.SLEEP_ENABLED.get()).booleanValue()
                 && maid.isAlive()
-                && (maid.isHomeModeEnable() || MaidHomeArea.isNearHomeArea(maid))
+                && MaidSleepHandler.isInHomeAreaForSleep(maid)
                 && MaidSleepHandler.shouldStayAsleep(maid)
                 && (maid.isSleeping() || maid.getPersistentData().getBoolean(GOING_TO_BED));
     }
@@ -305,12 +346,27 @@ public final class MaidSleepHandler {
     private static boolean putToSleep(EntityMaid maid, BlockPos pos) {
         if (!MaidSleepHandler.isSleepEligible(maid)) return false;
         NEXT_SLEEPY_PROMPT.remove(maid.getUUID());
+        if (!MaidSleepHandler.isSleepWindowNow(maid)) {
+            PEER_SLEEP_GRACE.put(maid.getUUID(), maid.level().getGameTime() + PEER_SLEEP_GRACE_TICKS);
+        } else {
+            PEER_SLEEP_GRACE.remove(maid.getUUID());
+        }
         MaidSleepHandler.assignOwnBed(maid, pos);
         double distSqr = maid.distanceToSqr((double)pos.getX() + 0.5, (double)pos.getY() + 0.8, (double)pos.getZ() + 0.5);
         if (distSqr > 9.0) {
-            if (!MaidSleepHandler.isActivelyWalkingToBed(maid)) {
-                maid.setSprinting(false);
+            if (!MaidSleepHandler.isActivelyWalkingToBed(maid) && !MaidSleepHandler.hasBedWalkTarget(maid, pos)) {
+                // GOING_TO_BED must be set before clearing follow memories, so no follow task can
+                // re-assert an owner target between the clear and the bed target write.
                 maid.getPersistentData().putBoolean(GOING_TO_BED, true);
+                MaidFollowHandler.clearFollowIntent(maid);
+                Brain brain = maid.getBrain();
+                brain.eraseMemory(MemoryModuleType.WALK_TARGET);
+                brain.eraseMemory(MemoryModuleType.PATH);
+                brain.eraseMemory(MemoryModuleType.LOOK_TARGET);
+                try {
+                    maid.getNavigation().stop();
+                } catch (Throwable ignored) {
+                }
                 BED_TARGETS.put(maid.getUUID(), pos);
                 BehaviorUtils.setWalkAndLookTargetMemories((LivingEntity)maid, (BlockPos)pos, (float)((Double)MaidConfig.SLEEP_WALK_SPEED.get()).floatValue(), (int)1);
                 MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} walks to bed at {}", (Object)maid.getUUID(), (Object)pos);
@@ -352,6 +408,7 @@ public final class MaidSleepHandler {
         boolean going = maid.getPersistentData().getBoolean(GOING_TO_BED);
         PEER_SLEEP_GRACE.remove(maid.getUUID());
         maid.getPersistentData().remove(GOING_TO_BED);
+        if (going) MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} stopped walking to bed (state changed)", (Object)maid.getUUID());
         BED_TARGETS.remove(maid.getUUID());
         MaidSleepHandler.RETRIES.remove(maid.getUUID());
         if (!going) return;
@@ -392,6 +449,12 @@ public final class MaidSleepHandler {
         MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} gave up walking to bed (unreachable?), back to idle", (Object)maid.getUUID());
     }
 
+    private static boolean hasBedWalkTarget(EntityMaid maid, BlockPos pos) {
+        return maid.getBrain().getMemory(MemoryModuleType.WALK_TARGET)
+                .map(walkTarget -> walkTarget.getTarget() != null && pos.equals(walkTarget.getTarget().currentBlockPosition()))
+                .orElse(false);
+    }
+
     private static boolean isActivelyWalkingToBed(EntityMaid maid) {
         return maid.getPersistentData().getBoolean(GOING_TO_BED)
                 && maid.getNavigation().getPath() != null
@@ -410,10 +473,10 @@ public final class MaidSleepHandler {
     private static BlockPos findNearbyBed(ServerLevel level, EntityMaid maid, boolean requireReachable) {
         PoiManager poi = level.getPoiManager();
         boolean homeMode = maid.isHomeModeEnable();
-        boolean homeArea = homeMode || MaidHomeArea.isNearHomeArea(maid);
-        BlockPos home = MaidSleepHandler.getHomePos(maid);
+        BlockPos home = MaidSleepHandler.findHomeCenterForSleep(level, maid);
+        boolean homeArea = home != null;
         BlockPos center0 = maid.blockPosition();
-        if (homeArea && home != null && level.dimension().location().equals(maid.getSchedulePos().getDimension())) {
+        if (homeArea && level.dimension().location().equals(maid.getSchedulePos().getDimension())) {
             center0 = home;
         }
         final BlockPos center = center0;
@@ -475,11 +538,20 @@ public final class MaidSleepHandler {
             if (reachable) {
                 return bed;
             }
-            if (!requireReachable && firstAvailable == null) {
+            if (firstAvailable == null && (!requireReachable || !homeMode)) {
+                // Following maids (including those in a home area) must not stay outside just
+                // because a temporary path test failed; target the nearby bed and let follow yield.
                 firstAvailable = bed;
             }
         }
         if (firstAvailable != null) {
+            if (!homeMode && hadRestriction && oldCenter != null) {
+                maid.restrictTo(oldCenter, Math.round(oldRadius));
+            }
+            if (!homeMode && requireReachable) {
+                MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} targets nearby bed {} despite unreachable path test (homeArea={}, center={})",
+                        (Object)maid.getUUID(), (Object)firstAvailable, homeArea, center);
+            }
             return firstAvailable;
         }
         if (hadRestriction && oldCenter != null) {
@@ -733,7 +805,8 @@ public final class MaidSleepHandler {
     }
 
     private static void assignOwnBed(EntityMaid maid, BlockPos bed) {
-        if (!maid.isHomeModeEnable()) return;
+        boolean homeMode = maid.isHomeModeEnable();
+        if (!homeMode && !MaidSleepHandler.isInHomeAreaForSleep(maid)) return;
         try {
             var schedulePos = maid.getSchedulePos();
             boolean auto = !schedulePos.isConfigured();
@@ -741,8 +814,10 @@ public final class MaidSleepHandler {
             if (auto) {
                 schedulePos.setWorkPos(bed);
                 schedulePos.setIdlePos(bed);
-                schedulePos.setSleepPos(bed);
                 schedulePos.setConfigured(true);
+            }
+            if (!homeMode && maid.level().dimension() != null) {
+                schedulePos.setDimension(maid.level().dimension().location());
             }
         } catch (Throwable ignored) {
         }
