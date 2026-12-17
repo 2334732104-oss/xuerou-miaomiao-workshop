@@ -25,7 +25,8 @@
     "VehiclePassengerDismountMixin",
     "AircraftWaterDismountMixin",
     "BuzzardBoardFixMixin",
-    "CivilianAnyPlayerControlMixin"
+    "CivilianAnyPlayerControlMixin",
+    "AlekiShipSeatPositionMixin"
   ],
   "client": [
     "PauseScreenSaveMixin",

@@ -18,6 +18,7 @@
 - 同伴判定只统计处于自身睡眠窗口或同伴宽限内的同伴，修复时间切回白天时因处理顺序导致的短暂误睡
 - 高空飞行视野：原 altitude optimizer 把 Voxy 距离压到 3→1 sections、服务器视距压到 7→2、云层上暂停 Voxy 摄取，导致高空看不到远景/地平线；改为飞行保留原版服务器视距、不暂停后台摄取，新增 preserveFlightChunkLoading 与 flightVoxySectionRenderDistance=10；Voxy 基础 sectionRenderDistance 5→8（256 区块），飞行中 10 sections（320 区块），粗化 subdivision 最高 256
 - 持续飞行覆盖：VoxySeedGen 原 continuous=false 只在启动时填充一次，飞行中无法跟随补齐；改为 continuous=true、fillRadius=256、threads=6、trees/foliage=false、waterFeatures=true、realChunks=false；Voxy/altitude flight distance 统一为 8 sections（256 区块），与 fillRadius 对齐，粗 LOD 最高 subdivision 256
+- 船载具适配（实验分支 maidtweaks-ships）：可选支持 aleki's Nifty Ships 1.21.1 NeoForge 开发版 2.0.0（不随仓库分发）；新增 AlekiShipsCompat、MaidShipHandler 与 AlekiShipSeatPositionMixin，跟随且可骑乘的女仆自动登上非驾驶空舱、随船移动、主人下船后安全下船，修复开发版对女仆竖直位置的双重 Y 叠加，保留空手右键背包；不改船操控/驾驶舱/相机
 - 跟随与家园：家园范围内跟随女仆同样以家园点搜床并优先自己的床；附近有床时无视跟随状态，移除主人到床的 48 格限制；跟随模式路径检测后恢复原跟随限制
 - 分支规则：女仆与飞机有关的改动统一进入女仆分支 maidtweaks，不再写入 maidtweaks-aircraft
 - 测试版后缀保持 1.0.3-beta；所有改动前后本地备份与交接文档已留档

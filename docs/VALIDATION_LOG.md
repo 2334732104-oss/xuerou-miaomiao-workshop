@@ -347,3 +347,13 @@
 
 - 用户实机确认：开启 VoxySeedGen continuous=true / fillRadius=256 / 6 线程后，已加载区块与粗 LOD 能跟随飞行/传送持续补齐，高空与云层以上也能持续看到脚下地形，不再掉成虚空。
 - 本次仅补记验收，不改代码、不重启；live 保持 maidtweaks-1.0.3-beta.jar（205886 字节，SHA256 E649A05464F0BE120D28CF479BB49ABA79AD5E20F3A1F1C17A40F03463F8DB7F）。
+
+
+### 2026-12-17 20:13 - AlekiShips 船载具桥接（maidtweaks-ships）
+
+- 构建：repo build 成功（maidtweaks-ships，基于 7e3dcb2；live 214141 字节）。
+- 船模本地构建：aleki's Nifty Ships 2.0.0 dev/1.21，MC 1.21.1 NeoForge 21.1.197+，22,605,536 字节；世界 12138 启动加载成功，无 alekiships 致命错误/注册崩溃。
+- 第一次登船（无位置 mixin）：日志 ship board maid=c3b1a7a2 seat=13 ship=9 dist=6.9；Hina Y=132.08（船 Y≈66），确认开发版 non-player positionRider 把世界 Y 双重叠加。
+- 加入 AlekiShipSeatPositionMixin 后重启：Hina Pos=[294.985,65.98,314.689]（甲板 Y=66），位置正常；玩家下车后 handler 日志 ship dismount target=(294.26,66.625,315.52)；重新 ride 上车后 0.7s 日志 ship board maid=c3b1a7a2 seat=18 ship=7 dist=6.4，Hina Pos=[295.735,65.98,315.54]。
+- 清理：测试 Oak Rowboat 已 kill，vehicle_part 无残留；Hina 回地面 [292.73,66,317.47] 跟随玩家；世界 save-all flush。
+- 未验证项：真正海上航行中的长时间跟随、客户端视觉/背包 GUI 实机点击（右键链路沿用飞机同款）；需用户实机验收。

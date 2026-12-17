@@ -73,3 +73,13 @@
 - 原 voxyseedgen.json 的 continuous=false，导致 VoxySeedGen 只在启动/手动命令时填充一次，不会随飞机移动继续生成，飞机会很快飞出已填充区域。
 - 已改为 continuous=true、fillRadius=256、threads=6、trees=false、foliage=false、waterFeatures=true、structures=false；只补低精度地形/水面，不生成树冠/叶子/结构轮廓，也不生成真实区块（realChunks=false）。
 - 首次进入世界会一次性铺满 256 区块范围的粗 LOD（实测 212,928 chunks / 36.4s，期间 FPS 14 平均/1 最低；进度会保存，之后进入世界直接续接）；飞行中 VoxySeedGen 持续跟随玩家补齐前方/侧方 tiles。
+
+
+### 2026-12-17 AlekiShips 船载具适配（maidtweaks-ships 实验分支）
+
+- 视频中的船模是 aleki's Nifty Ships。Modrinth 正式发布版最新 1.0.14 只支持 MC 1.20.1；1.21.1 适配来自作者 GitLab 的 dev/1.21 分支（2.0.0，构建产物约 22.6MB），该版本尚未正式发布，船模本体不随 Maid Tweaks 仓库分发。
+- 适配方式：AlekiShipsCompat 通过反射访问 AbstractVehicle / EmptyCompartmentEntity；MaidShipHandler 仅在主人已在船上、女仆处于跟随且 isRideable()、非家园/睡眠/战斗/午睡状态、有空闲非驾驶空舱且距离足够近时让女仆 startRiding(空舱)；不占用驾驶位、不改船控制/视角。
+- 开发版 EmptyCompartmentEntity#positionRider 对非玩家乘客把世界坐标 Y 当局部坐标，TLM 女仆会飞到空中；AlekiShipSeatPositionMixin 只对 EntityMaid 在 RETURN 重新定位，玩家和其他生物不受影响。若船模后续修复/改动此方法，需要同步调整或移除该 mixin。
+- 实测（服务端）：登船、随船位置、主人下船后下船、Hina 坐姿高度 65.98（甲板 Y=66）、重复登船均正常；背包右键沿用飞机同款 payload，仍需在实机航行时确认客户端手感。
+- 女仆必须开启 TLM 的「可骑乘」配置才会自动上船；未开启时保持原跟随/家园行为。
+- 未做：女仆掌舵、睡眠在船舱、船帆/火炮操作、Sloop 全尺寸航行回归；这些不属于本次桥接范围。

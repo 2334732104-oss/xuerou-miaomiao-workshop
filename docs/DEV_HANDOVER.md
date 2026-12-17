@@ -445,3 +445,14 @@
 - 注意：首次进入世界会一次性铺 256 区块粗 LOD，实测 14fps 平均/1 最低约 36s；进度保存，后续续接。已提供回滚备份。
 
 - 用户实机确认（2026-12-17）：VoxySeedGen continuous 持续跟随与已加载区块/远景补齐生效，飞行和传送后地平线地形持续覆盖，验收通过。
+
+
+### 5.26 船载具适配：aleki's Nifty Ships（实验分支 maidtweaks-ships，2026-12-17）
+
+- 基线：从 maidtweaks 7e3dcb2 切出独立分支 maidtweaks-ships，不向 maidtweaks 或旧 maidtweaks-aircraft 追加。
+- 船模：视频 BV1rf421v7Be 为 aleki's Nifty Ships；Modrinth 正式版仅 MC 1.20.1；作者 GitLab 的 dev/1.21 分支为 2.0.0 / MC 1.21.1 / NeoForge 21.1.197+，本地构建成功（22,605,536 字节），仅本地安装为可选运行依赖，不进入仓库/归档代码快照。
+- 新增 AlekiShipsCompat：反射仅访问 AbstractVehicle.collectCompartments/getPilotCompartment 与 EmptyCompartmentEntity.canAddNonPlayers/getDismountLocationForPassenger，缺船模自动返回不可用。
+- 新增 MaidShipHandler（ServerTickEvent，每 5 tick）：主人 root 为 AbstractVehicle 时，对跟随、isRideable、非家园、非睡眠/去睡、非战斗/守卫、非乘客的女仆选最近空闲非驾驶 EmptyCompartment；距离 <=7 格直接 startRiding(seat,true)，7-16 格设置走向 seat 的 walk target；女仆在某船上但主人不在同一艘船超过 20 tick 时调用舱位 dismount 并清理导航/路径。
+- 新增 AlekiShipSeatPositionMixin（@Pseudo targets EmptyCompartmentEntity.positionRider RETURN）：仅 EntityMaid 用 (ridingPos.y - compartment.getY()) + maidAttachment.y 重算局部 Y 后 setPos；修复开发版把世界 Y 叠加两次导致 Y=132（甲板 66）。
+- 交互复用：MaidInteractClientHandler seated-fallback 以 getRootVehicle() 判断同船；MaidVehicleInteractHandler 服务端校验空手/所有者/清醒/距离；船模原版驾驶舱与相机未改。
+- 实机验证（live，alekiships dev 2.0.0 + maidtweaks-ships 构建）：世界 12138 正常加载；rowboat 召唤后 5 个 EmptyCompartment；玩家 ride 到前舱后 0.7s 日志 ship board maid=c3b1a7a2 seat=18 ship=7 dist=6.4；Hina Pos=[295.735,65.98,315.54]；玩家下车后日志 ship dismount target=(294.26,66.625,315.52)；重新上车后再次 board；测试用 Oak Rowboat 已清理，无 vehicle_part 残留，Hina 已回地面。
