@@ -29,7 +29,7 @@ public abstract class MaidFollowOwnerTaskMixin {
     private void maidtweaks$pauseFollowForBedCheck(ServerLevel level, EntityMaid maid, CallbackInfoReturnable<Boolean> cir) {
         if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
                 || maid.isSleeping()
-                || MaidSleepHandler.isSleepTimeAtHome(maid)) {
+                || MaidSleepHandler.isSleepingOrGoingToBed(maid)) {
             cir.setReturnValue(false);
         }
     }
@@ -38,7 +38,7 @@ public abstract class MaidFollowOwnerTaskMixin {
     private void maidtweaks$jogFollow(ServerLevel level, EntityMaid maid, long gameTime, CallbackInfo ci) {
         if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
                 || maid.isSleeping()
-                || MaidSleepHandler.isSleepTimeAtHome(maid)) {
+                || MaidSleepHandler.isSleepingOrGoingToBed(maid)) {
             maid.setSprinting(false);
             maid.getPersistentData().remove("maidtweaks_follow_sprint");
             ci.cancel();
@@ -51,17 +51,17 @@ public abstract class MaidFollowOwnerTaskMixin {
         }
         if (!MaidConfig.FOLLOW_WALK_ENABLED.get()) return;
         if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) return;
-        double distSqr = maid.distanceToSqr((Entity) owner);
-        double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
-        if (distSqr > max * max) {
-            MaidFollowHandler.tryTeleport(maid, owner);
-            ci.cancel();
-            return;
-        }
         if (maid.isInWater() && !owner.isInWater() && MaidConfig.SWIM_FOLLOW_TO_LAND.get()) {
             maid.setSprinting(false);
             maid.getPersistentData().remove("maidtweaks_follow_sprint");
             MaidSwimFollowHandler.ensureDogLanding(level, maid, owner);
+            ci.cancel();
+            return;
+        }
+        double distSqr = maid.distanceToSqr((Entity) owner);
+        double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
+        if (distSqr > max * max) {
+            MaidFollowHandler.tryTeleport(maid, owner);
             ci.cancel();
             return;
         }

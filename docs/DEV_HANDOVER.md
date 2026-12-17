@@ -268,3 +268,25 @@
 - 界面上不暴露多余判定：空手/潜行/骑乘/满座/座位数等复杂度留在代码或完全不做。
 - 一个入口只做一件事：飞机储物仍按 E，女仆背包只由直接右键女仆触发，互不抢占。
 - 优先最终交付与可预测体验，不以算法炫技或规则堆叠作为实现目标。
+
+### 3.2.1 夜间睡眠时间修复、犯困台词与游泳速度（2026-12-17）
+
+- 时间模型：`MaidSleepHandler.isSleepEligible` 只负责 REST 时尝试睡觉；只有 `maid.isSleeping() || GOING_TO_BED`（`MaidSleepHandler.isSleepingOrGoingToBed`）才让跟随/游荡让路。REST 时间本身不再冻结行动。
+- 跟随模式：家园范围外没有床时保持正常跟随；发现可达床，或回到家园范围（`MaidHomeArea.isNearHomeArea`：床 32 格 / Civillis 混合判定），就忽略跟随边界去回床（不传送）。找不到床、不可达或超时由 `giveUpWalkToBed` 释放让路，立即恢复跟随或家园内游荡。
+- 家园模式：REST 时找床；无床或不可达时允许在 home 范围内游荡，不整夜站桩。
+- 犯困台词：跟随模式夜间 REST 且当前无床时，用 actionbar 向主人不定期发送（首次 60–140 tick，之后 240–480 tick 随机）；8 条中英台词位于 `assets/maidtweaks/lang/*.json` 的 `maidtweaks.sleepy.0..7`。纯台词，不修改任何移动、目标或状态。
+- 游泳上岸：水中且主人在岸上时，先用 `MaidSwimFollowHandler.canReachOwnerOnLand` 检查可达；可达就保持狗式上岸导航游泳，不因 unreachable/距离传送。只有确实不可达/出视野才传送；传送前调用 `cancelDogLanding` 清理狗模式标记。
+- 游泳速度：在 TLM 游泳状态（`wantToSwim`，不含狗式上岸）下，女仆目标水平速度 = 玩家游泳速度 × 80%。玩家游泳速度由每 tick 实际水平位移 EMA 测得（基准 0.10 格/tick → 女仆目标 0.08 格/tick；上下限 0.04–0.5）；保留垂直速度，不破坏 TLM 浮力/水道；玩家静止或不在水里时回退基准速度。
+
+### 5.9 夜晚站桩：把 REST 时间误当成正在睡觉
+
+- 现象：白天女仆很活跃也会跟随，入夜后站在原地看着不动，不跟随也不回床。
+- 根因：`MaidSleepHandler.isSleepTimeAtHome` 只看 REST 时间与距离，然后让 `MaidFollowHandler`、`MaidFollowOwnerTaskMixin`、`MaidIdleRoamHandler` 全部停止；但睡眠流程不能保证找到或到达床。跟随女仆还错误地按女仆离家距离而不是主人位置判断；无床时 `findNearbyBed` 返回 null 后没有释放行动。
+- 日志证据：夜间 `/time set 18000` 后立即出现 `walks to bed`；`/time set 1000` 同一秒立刻恢复 `follow teleport`；00:36/02:11 曾有成功入睡日志；白天与夜间行为切换完全由 time gate 驱动。
+- 修复：拆分尝试睡觉与实际让路（GOING_TO_BED/sleeping）；只有后者暂停跟随与游荡；回床失败或超时由现有 `giveUpWalkToBed` 释放；`findNearbyBed` 在家园附近以 home 为中心；`isHomeRestSleepBypass` 仅在真的去睡或睡着时生效。
+
+### 5.10 水中可达却传送上岸
+
+- 现象：女仆在水里、主人在岸上时直接传送上岸，而不是游泳靠岸。
+- 根因：`MaidFollowOwnerTaskMixin.start` 先判定超过跟随距离就 `tryTeleport`，后判水中分支；`MaidFollowHandler.tickFollow` 在主人移动时把地面路径不可达一律 `teleport(reason=unreachable)`，抢走了狗式上岸导航。
+- 修复：Mixin 中把水中分支移到距离传送之前；`MaidFollowHandler` 在 `waterToLand` 时先 `ensureDogLanding` 并检查 `canReachOwnerOnLand`，可达则继续游泳，不做 unreachable 传送；只有不可达、出视野或超过范围且不能游到主人才传送；`teleport` 前 `cancelDogLanding` 清理标志。

@@ -192,3 +192,23 @@
 - 实机验证：部署后进入世界 `12138` 正常；资源包锁 12 packs、键位 258；右键交互待用户回家测试。
 - 回滚备份：`vehicle-interact-direct-backup-20261216_225033`
 - 遗留：无。
+
+### 2026-12-17 09:10 - 夜间站桩修复、犯困台词、游泳不传送与 80% 泳速
+
+- 类型：日志诊断 / 需求实现 / 实机启动验证（功能待用户确认）
+- 现象：白天女仆活跃且跟随，晚上站桩不跟随也不回床；另要求能游到主人时不要传送上岸，并把女仆游泳速度提高到玩家游泳速度的 80%。
+- 日志诊断：
+  - 00:00-08:31 Hina 累计 97 次 `follow teleport reason=distance`；00:36 柚鸟夏、02:11 Hina 有成功 `walks to bed` 到 `goes to sleep` 记录；08:41:32/08:41:55 夜间出现 `walks to bed`；08:41:46 `/time set 1000` 同秒恢复跟随；08:41:55 `/time set 18000` 立即进入回床。证明主体逻辑正常，问题在时间门控。
+  - 根因：REST（dayTime 16000-24000）时 `isSleepTimeAtHome` 让跟随/游荡全部停止；跟随女仆只看女仆离家距离而非主人；无床/不可达时没有释放行动，整夜站桩。
+- 改动文件：`MaidSleepHandler.java`、`MaidFollowHandler.java`、`MaidIdleRoamHandler.java`、`MaidFollowOwnerTaskMixin.java`、`MaidSwimFollowHandler.java`、`MaidHomeArea.java`、`assets/maidtweaks/lang/zh_cn.json`、`en_us.json`
+- 实现：
+  - 睡眠时间：`isSleepEligible` 只负责 REST 尝试；只有 `isSleepingOrGoingToBed`（sleeping 或 GOING_TO_BED）才让路；旧 `isSleepTimeAtHome` 保留为兼容别名但改为实际睡眠状态。
+  - 跟随模式：家园外无床保持跟随；有可达床或回到家园范围（`MaidHomeArea.isNearHomeArea`，床 32 格或 Civillis）就回床；失败或超时由 `giveUpWalkToBed` 释放；`findNearbyBed` 在家园附近以 home 为中心。
+  - 家园模式：无床时不再被 REST 锁死，可在 home 范围游荡；`isHomeRestSleepBypass` 仅在真的去睡或睡着时生效。
+  - 犯困台词：跟随模式夜间 REST 且无床时，actionbar 不定期显示（首次 60-140 tick，之后 240-480 tick 随机）8 条 `maidtweaks.sleepy.0..7` 中英台词；纯台词，不修改行动。
+  - 游泳不传送：`MaidFollowOwnerTaskMixin` 水中分支提前到距离传送之前；`MaidFollowHandler` 在 `waterToLand` 时先狗式上岸并检查 `canReachOwnerOnLand`，可达不传送；仅不可达或出视野才传送，传送前 `cancelDogLanding` 清理标志。
+  - 80% 泳速：`MaidSwimFollowHandler.applyMaidSwimSpeed` 每 tick 用玩家实际水平位移 EMA 测游泳速度（基准 0.10 格/tick），设定女仆目标 80%（0.08 格/tick，clamp 0.04-0.5），仅在 TLM `wantToSwim` 状态生效，保留垂直 delta。
+- 构建验证：本地 `compileJava` 成功；仓库 build 见下。
+- 实机验证：部署后世界 `12138` 正常加载；资源包锁 `12 packs`、键位保护 `258`；无 Mixin/FML 错误；玩法待用户确认。
+- 回滚备份：`sleep-time-fix-backup-20261217_085317`、`sleep-swim-fix-backup-20261217_085654`、`swim-speed80-backup-20261217_090618`
+- 备注：曾发现 `jar uf` 对多资源路径覆盖失败导致 language key 未更新；改用 Python zipfile 重写 staging 并校验 `zh_cn.json`/`en_us.json` 含 8 条 sleepy key 后部署。

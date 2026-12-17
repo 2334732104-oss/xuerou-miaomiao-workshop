@@ -103,7 +103,7 @@ public final class MaidIdleRoamHandler {
         if (!maid.isAlive() || !maid.canBrainMoving() || maid.isSleeping() || maid.isPassenger()) return false;
         if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
                 || maid.getPersistentData().getBoolean("maidtweaks_swim_to_land")) return false;
-        if (MaidSleepHandler.isHomeRestSleepBypass(maid) || MaidSleepHandler.isSleepTimeAtHome(maid)) return false;
+        if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) return false;
         if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) return false;
         return maid.getTask() != null && maid.getTask().enableLookAndRandomWalk(maid);
     }

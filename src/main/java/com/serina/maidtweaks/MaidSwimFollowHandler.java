@@ -4,7 +4,9 @@ import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -41,6 +43,15 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public final class MaidSwimFollowHandler {
     private static final String SWIM_TO_LAND = "maidtweaks_swim_to_land";
     private static final Map<UUID, Float> SAVED_WATER_MALUS = new ConcurrentHashMap<>();
+    // Maid swim speed target: 80% of the player's observed vanilla swim speed
+    // (baseline player swimming is about 0.10 blocks/tick; sprint/dolphin grace
+    // are measured from the owner's actual per-tick displacement).
+    private static final double SWIM_SPEED_RATIO = 0.8;
+    private static final double DEFAULT_PLAYER_SWIM_SPEED = 0.1;
+    private static final double MIN_SWIM_SPEED = 0.04;
+    private static final double MAX_SWIM_SPEED = 0.5;
+    private static final Map<UUID, Vec3> LAST_PLAYER_SWIM_POS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Double> OWNER_SWIM_SPEED = new ConcurrentHashMap<>();
 
     private MaidSwimFollowHandler() {
     }
@@ -49,9 +60,107 @@ public final class MaidSwimFollowHandler {
         return maid.getPersistentData().getBoolean(SWIM_TO_LAND);
     }
 
+    private static void applyMaidSwimSpeed(MinecraftServer server) {
+        for (ServerLevel level : server.getAllLevels()) {
+            for (ServerPlayer player : level.players()) {
+                UUID pid = player.getUUID();
+                if (player.isInWater() && !player.isPassenger() && !player.isFallFlying()) {
+                    Vec3 now = player.position();
+                    Vec3 prev = LAST_PLAYER_SWIM_POS.put(pid, now);
+                    if (prev != null) {
+                        double h = Math.hypot(now.x - prev.x, now.z - prev.z);
+                        if (h > 0.015 && h < 0.8) {
+                            double old = OWNER_SWIM_SPEED.getOrDefault(pid, DEFAULT_PLAYER_SWIM_SPEED);
+                            double ema = old + (h - old) * 0.35;
+                            OWNER_SWIM_SPEED.put(pid, Math.max(0.02, Math.min(0.6, ema)));
+                        } else if (h <= 0.015) {
+                            OWNER_SWIM_SPEED.remove(pid);
+                        }
+                    }
+                } else {
+                    LAST_PLAYER_SWIM_POS.remove(pid);
+                    OWNER_SWIM_SPEED.remove(pid);
+                }
+            }
+            for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, m -> true)) {
+                if (!maid.isAlive() || !(maid.isInWater() || maid.isUnderWater())) continue;
+                if (!maid.getSwimManager().wantToSwim()) continue;
+                LivingEntity owner = maid.getOwner();
+                double targetSpeed = DEFAULT_PLAYER_SWIM_SPEED;
+                double dirX = 0.0;
+                double dirZ = 0.0;
+                boolean hasDir = false;
+                if (!maid.isHomeModeEnable() && owner != null && owner.level() == level
+                        && (owner.isInWater() || owner.isUnderWater())) {
+                    if (owner instanceof ServerPlayer sp) {
+                        targetSpeed = OWNER_SWIM_SPEED.getOrDefault(sp.getUUID(), DEFAULT_PLAYER_SWIM_SPEED);
+                    }
+                    double dx = owner.getX() - maid.getX();
+                    double dz = owner.getZ() - maid.getZ();
+                    double d = Math.sqrt(dx * dx + dz * dz);
+                    if (d > 1.0) {
+                        dirX = dx / d;
+                        dirZ = dz / d;
+                        hasDir = true;
+                    }
+                }
+                if (!hasDir) {
+                    Vec3 dm0 = maid.getDeltaMovement();
+                    double h0 = dm0.horizontalDistance();
+                    if (h0 > 0.002) {
+                        dirX = dm0.x / h0;
+                        dirZ = dm0.z / h0;
+                        hasDir = true;
+                    } else {
+                        var wt = maid.getBrain().getMemory(MemoryModuleType.WALK_TARGET);
+                        if (wt.isPresent()) {
+                            Vec3 t = wt.get().getTarget().currentPosition();
+                            double dx = t.x - maid.getX();
+                            double dz = t.z - maid.getZ();
+                            double d = Math.sqrt(dx * dx + dz * dz);
+                            if (d > 0.2) {
+                                dirX = dx / d;
+                                dirZ = dz / d;
+                                hasDir = true;
+                            }
+                        }
+                    }
+                }
+                if (!hasDir) continue;
+                double v = Math.max(MIN_SWIM_SPEED, Math.min(MAX_SWIM_SPEED, targetSpeed * SWIM_SPEED_RATIO));
+                Vec3 dm = maid.getDeltaMovement();
+                maid.setDeltaMovement(dirX * v, dm.y, dirZ * v);
+            }
+        }
+    }
+
+    public static void cancelDogLanding(EntityMaid maid) {
+        if (isDogLanding(maid)) disableDogMode(maid);
+    }
+
+    /**
+     * True when the maid is in water, the owner is on land, and the dog-style
+     * ground navigation can actually reach the owner. In that case we keep
+     * swimming to shore instead of teleporting.
+     */
+    public static boolean canReachOwnerOnLand(EntityMaid maid, LivingEntity owner) {
+        if (!MaidConfig.ENABLED.get() || !MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return false;
+        if (!(maid.isInWater() || maid.isUnderWater())) return false;
+        if (owner == null || owner.isInWater() || owner.isUnderWater()) return false;
+        if (owner.level() != maid.level()) return false;
+        try {
+            var path = maid.getNavigation().createPath(owner.blockPosition(), 1);
+            return path != null && path.canReach();
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
     @SubscribeEvent
     public static void onServerTick(ServerTickEvent.Post event) {
-        if (!MaidConfig.ENABLED.get() || !MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return;
+        if (!MaidConfig.ENABLED.get()) return;
+        MaidSwimFollowHandler.applyMaidSwimSpeed(event.getServer());
+        if (!MaidConfig.SWIM_FOLLOW_TO_LAND.get()) return;
         int interval = Math.max(1, MaidConfig.SWIM_FOLLOW_INTERVAL.get());
         if (event.getServer().getTickCount() % interval != 0) return;
         for (ServerLevel level : event.getServer().getAllLevels()) {
@@ -60,7 +169,7 @@ public final class MaidSwimFollowHandler {
                 if (maid.getTarget() != null
                         || maid.getPersistentData().getBoolean("maidguard_active")
                         || maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")
-                        || MaidSleepHandler.isSleepTimeAtHome(maid)) continue;
+                        || MaidSleepHandler.isSleepingOrGoingToBed(maid)) continue;
                 boolean wet = maid.isInWater() || maid.isUnderWater();
                 LivingEntity owner = maid.getOwner();
                 boolean ownerInWater = owner != null && owner.level() == level

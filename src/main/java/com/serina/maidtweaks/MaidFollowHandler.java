@@ -69,7 +69,7 @@ public final class MaidFollowHandler {
                 }
                 if (!maid.isAlive() || !maid.canBrainMoving() || maid.isSleeping() || maid.isHomeModeEnable()) continue;
                 if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")) continue;
-                if (MaidSleepHandler.isSleepTimeAtHome(maid)) continue;
+                if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) continue;
                 if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) continue;
                 LivingEntity owner = maid.getOwner();
                 if (owner == null || owner.level() != level || owner.isSpectator() || owner.isDeadOrDying()) continue;
@@ -96,11 +96,20 @@ public final class MaidFollowHandler {
         int renderChunks = MaidFollowHandler.renderDistanceChunks(owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
         double sight = (double) renderChunks * 16.0;
+        boolean waterToLand = MaidConfig.SWIM_FOLLOW_TO_LAND.get()
+                && (maid.isInWater() || maid.isUnderWater())
+                && !owner.isInWater() && !owner.isUnderWater();
         if (distSqr > sight * sight) {
             MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "out-of-sight");
             return;
         }
         if (distSqr > max * max) {
+            // If she can actually swim to the shore/owner, do not teleport ashore.
+            if (waterToLand && maid.level() instanceof ServerLevel serverLevel) {
+                MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+                if (MaidSwimFollowHandler.canReachOwnerOnLand(maid, owner)) return;
+                MaidSwimFollowHandler.cancelDogLanding(maid);
+            }
             MaidFollowHandler.teleport(maid, owner, now, distSqr, renderChunks, "distance");
             return;
         }
@@ -112,6 +121,14 @@ public final class MaidFollowHandler {
             return;
         }
         RECALL_UNTIL.remove(maid.getUUID());
+        if (waterToLand) {
+            // Dog-style shore landing handles the whole swim; never teleport for
+            // an "unreachable" ground path while she is still in water.
+            if (maid.level() instanceof ServerLevel serverLevel) {
+                MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+            }
+            return;
+        }
         MaidFollowHandler.maintainFollowTarget(maid, owner, distSqr);
         UUID id = maid.getUUID();
         if (distSqr <= MIN_PATH_CHECK_DISTANCE_SQR) {
@@ -246,10 +263,18 @@ public final class MaidFollowHandler {
     public static boolean tryTeleport(EntityMaid maid, LivingEntity owner) {
         if (!MaidFollowHandler.followConditionsMet(maid, owner)) return false;
         if (maid.isHomeModeEnable()) return false;
-        if (MaidSleepHandler.isSleepTimeAtHome(maid)) return false;
+        if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) return false;
         double distSqr = maid.distanceToSqr(owner);
         double max = MaidConfig.FOLLOW_WALK_DISTANCE.get();
         if (distSqr <= max * max) return false;
+        if (MaidConfig.SWIM_FOLLOW_TO_LAND.get()
+                && (maid.isInWater() || maid.isUnderWater())
+                && !owner.isInWater() && !owner.isUnderWater()
+                && maid.level() instanceof ServerLevel serverLevel) {
+            MaidSwimFollowHandler.ensureDogLanding(serverLevel, maid, owner);
+            if (MaidSwimFollowHandler.canReachOwnerOnLand(maid, owner)) return false;
+            MaidSwimFollowHandler.cancelDogLanding(maid);
+        }
         return MaidFollowHandler.teleport(maid, owner, maid.level().getGameTime(), distSqr,
                 MaidFollowHandler.renderDistanceChunks(owner), "distance");
     }
@@ -280,6 +305,7 @@ public final class MaidFollowHandler {
         }
         maid.setSprinting(false);
         maid.getPersistentData().remove("maidtweaks_follow_sprint");
+        MaidSwimFollowHandler.cancelDogLanding(maid);
         maid.getNavigationManager().resetNavigation();
         MaidTweaksMod.LOGGER.info("[maidtweaks] follow teleport {} to owner (dist={}, render={}, reason={})",
                 id, String.format("%.1f", Math.sqrt(distSqr)), renderChunks, reason);
