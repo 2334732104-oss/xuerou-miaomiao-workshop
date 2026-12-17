@@ -406,3 +406,14 @@
 - 分支规则：女仆与飞机有关的功能/修复一律提交到女仆分支 `maidtweaks`，不再提交到 `maidtweaks-aircraft`。旧飞机分支历史保留，不再追加此类改动。
 
 - 用户实机确认（2026-12-17）：飞机上空手右键旁边女仆成功打开背包 GUI，可在空中管理女仆武器配置；本次修复验收通过，无需再改代码。
+
+### 5.22 地面女仆睡眠互动与家园跟随找床（2026-12-17）
+
+- 问题：游荡女仆自然到夜里不主动睡，要手动刷新时间；跟随女仆在家园范围内不找床；附近有床时仍被跟随状态拉走；同班次女仆不互相影响。
+- 灵活睡眠窗口：DAY 班从 dayTime 13000（黄昏）到 24000 即可睡，不再只等 TLM REST 16000；NIGHT 班 0-8000；ALL 班只有同伴睡眠触发。
+- 巡检：ServerTick 周期由 100 tick 改为 40 tick，BOUNDARIES 增加 13000；自然时间越过黄昏即触发 applySchedule，不再需要手动刷新时间。
+- 同伴同步：hasSameShiftSleepingPeer 检测同 MaidSchedule、32 格内 sleeping/GOING_TO_BED 的女仆；isSleepEligible 允许同伴触发；PEER_SLEEP_GRACE 60 秒防止无限互带；reset/summon/guard wake 清理。
+- 保持弹性睡眠：新增 MaidClearSleepTaskMixin，MaidSleepHandler.shouldStayAsleep 为真时取消 TLM MaidClearSleepTask 的叫醒，兼容 IDLE 脑活动的黄昏小睡。
+- 家园范围跟随找床：findNearbyBed 对 homeMode 或 MaidHomeArea.isNearHomeArea 的跟随女仆使用家园中心并优先自己的床；移除 following 时主人到床 48 格限制；跟随模式路径检测后恢复原 restriction，home 模式保持原逻辑。
+- 跟随让路：MaidBrainStrollMixin 在 GOING_TO_BED/sleeping 时禁止随机游荡；现有 follow mixin 继续暂停跟随。
+- 实机验证：world 12138 自然补间从 12960 越过 13000 后，女仆 e34a... 与 0cdf... 自动 walks to bed -> goes to sleep；无需手动时间跳到深夜。

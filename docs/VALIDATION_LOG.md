@@ -311,3 +311,10 @@
 
 - 用户在飞行中的飞机上右键旁边女仆，成功打开女仆背包/装备界面；确认可在空中管理女仆武器配置。
 - live jar：maidtweaks-1.0.3-beta.jar（201905 字节，SHA256 34480C7A0B3895610731F586BC3AF15C08EA2AA66ABE9C9C57279766FA92D86A）；本次仅补记验收文档，不改代码、不重启。
+
+### 2026-12-17 12:45 - 地面睡眠灵活判定 + 同班次同步 + 家园跟随找床
+
+- 改动：MaidSleepHandler 弹性睡眠窗口/同伴信号/宽限、findNearbyBed 家园跟随及移除主人床边限制、跟随 restriction 恢复；MaidBrainStrollMixin 保护回床；新增 MaidClearSleepTaskMixin 并注册 mixins.json。
+- 构建：本地 compileJava 成功；repo build 成功（maidtweaks-1.0.3-beta.jar 204398 字节），jar 内含 MaidClearSleepTaskMixin 且 mixins.json 注册。
+- 实机：time set 12960 后自然时间越过 13000，日志 [maidtweaks] maid e34a... walks to bed at 223,79,307 -> goes to sleep 12:43:01；maid 0cdf... walks to bed 228,79,309 -> goes to sleep 12:43:09。
+- 备份：pre-groundsleep-flex-backup-20261217_123637 / groundsleep-flex-deploy-backup-20261217_123843。

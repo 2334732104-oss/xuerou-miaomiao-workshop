@@ -6,6 +6,7 @@
   "mixins": [
     "BlockMaidBedMixin",
     "MaidBedTaskMixin",
+    "MaidClearSleepTaskMixin",
     "ServantBellMixin",
     "MaidNodeEvaluatorMixin",
     "NodeEvaluatorAccessor",

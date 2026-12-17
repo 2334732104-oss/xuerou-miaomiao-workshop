@@ -37,7 +37,7 @@ public abstract class MaidBrainStrollMixin {
     private static OneShot<PathfinderMob> maidtweaks$boundedStroll(float speed, int xzDistance, int yDistance) {
         return BehaviorBuilder.create(context -> context.group(context.absent(MemoryModuleType.WALK_TARGET))
                 .apply(context, walkTarget -> (level, mob, gameTime) -> {
-                    if (mob instanceof EntityMaid maid && MaidSleepHandler.isHomeRestSleepBypass(maid)) {
+                    if (mob instanceof EntityMaid maid && (MaidSleepHandler.isHomeRestSleepBypass(maid) || MaidSleepHandler.isSleepingOrGoingToBed(maid))) {
                         return false;
                     }
                     Vec3 target = MaidBrainStrollMixin.maidtweaks$pickStrollTarget(mob, xzDistance, yDistance);

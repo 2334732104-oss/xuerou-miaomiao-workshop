@@ -11,6 +11,9 @@
 - 飞机门不做自研：移除 AircraftDoorBoardHandler；Civilian Aviation / IA Steampunked 带门飞机使用原版右键门盒；无门飞机保持原版；调研见 docs/AIRCRAFT_DOORS_RESEARCH.md
 - 飞机上右键女仆开背包修复：客户端改用驾驶舱相机射线 + 同载具座位兜底，并通过本模组 MaidOpenRequestPayload 直接请求服务端打开；不再依赖原版实体交互包/事件是否被载具吞掉
 - 实机确认：飞机上右键旁边女仆已成功打开背包 GUI，可在空中管理武器配置
+- 地面睡眠判定灵活化：白班黄昏 13000 起进入睡眠窗口，不再等 TLM REST 16000；夜班 0-8000；每 40 tick 巡检并监听 13000 边界；MaidClearSleepTask mixin 保持弹性睡眠
+- 同伴睡眠：同班次 32 格内看到女仆 sleeping/GOING_TO_BED 也会去睡；同伴触发睡眠 60 秒宽限
+- 跟随与家园：家园范围内跟随女仆同样以家园点搜床并优先自己的床；附近有床时无视跟随状态，移除主人到床的 48 格限制；跟随模式路径检测后恢复原跟随限制
 - 分支规则：女仆与飞机有关的改动统一进入女仆分支 maidtweaks，不再写入 maidtweaks-aircraft
 - 测试版后缀保持 1.0.3-beta；所有改动前后本地备份与交接文档已留档
 
