@@ -3,6 +3,18 @@
 > **测试版（Beta）提示：本分支为测试版，不保证稳定运行。使用前请先备份存档，并先在测试存档验证；不要直接用于长期存档。**
 
 
+## 项目分栏（分支 / Fork 导航）
+
+> 仓库主页按独立方向分栏；以后 fork 或新增的分支模组统一挂到这里，并在 [docs/BRANCHES.md](docs/BRANCHES.md) 登记。
+
+| 分栏 | 方向 | 内容与状态 | 入口 |
+|---|---|---|---|
+| **女仆微调（默认主页）** | 女仆体验向微调 | Touhou Little Maid 1.5.4 睡眠/跟随/游泳/飞机兼容/Voxy 空中视野；1.0.3-beta 测试版 | [maidtweaks 分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks) |
+| **船载具研发** | aleki's Nifty Ships 适配 | 女仆自动登船/下船、座位位置修正、原版问题自研清单；独立研发，不回写主分支 | [maidtweaks-ships 分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks-ships) · [研发说明](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/blob/maidtweaks-ships/docs/SHIP_BRANCH.md) |
+| **模组汉化包** | Minecraft 1.21.1 zh_cn 补全 | 71 个命名空间、3,522 个缺失键；仅缺失键资源包，含源文件、构建脚本、验证 workflow 与成品 zip | [maidtweaks-lang-zh 分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks-lang-zh) · [资源包成品](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/blob/maidtweaks-lang-zh/dist/MaidTweaks-ModChinese.zip) |
+| **飞机兼容（旧快照）** | 历史快照 | 只读保留，不再追加改动 | [maidtweaks-aircraft 分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks-aircraft) |
+| **Fork / 后续分支** | 待登记 | 以后所有 fork 出来的模组/分支都挂到主页这里，写清方向、入口与维护状态 | [分支登记表](docs/BRANCHES.md) |
+
 Touhou Little Maid 的体验向微调模组。所有功能都尽量采用事件驱动实现，避免常驻轮询。
 
 ## 功能
