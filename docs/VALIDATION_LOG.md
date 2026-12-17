@@ -277,3 +277,10 @@
 
 - 用户确认跟随和游泳暂时正常；创建稳定归档 `H:\BA-Local\notes\maidtweaks-stable-follow-swim-archive-20261217_103530`（live jar 194916，SHA256 `8F8CBA2FAADAE7FC2EF2208A5FA45BEAED906EE5F0A8FE705119F640A1303E41`）及回滚索引 `ROLLBACK-INDEX.md`；未改动代码。
 - 当前 options：`renderDistance:12`、`simulationDistance:5`、`entityDistanceScaling:0.5`。强加载=5×16=80 格（高空可降到 4/1 chunks 即 64/16 格）；弱加载=12×16=192 格（取 requestedViewDistance）；实际跟随/游荡/水漂边界=`followWalkDistance=32` 格。
+
+### 2026-12-17 11:05 - 成功运行代码归档、微信输入法设置与飞机门调研
+
+- 用户确认跟随/游泳正常；归档 live jar 194916（SHA256 8F8CBA2FAADAE7FC2EF2208A5FA45BEAED906EE5F0A8FE705119F640A1303E41）与源码/配置/调研到 `H:\BA-Local\notes\maidtweaks-successful-code-archive-20261217_110409`。
+- 微信输入法：在 输入 页关闭 符号自动转换（当前 toggle 已灰/关，打印窗口截图确认）；Microsoft Pinyin 注册表改动已还原。未改模组代码。
+- 飞机门调研写入 `docs/AIRCRAFT_DOORS_RESEARCH.md`：官方 IA 无门；Man of Many Planes/Immersive Machinery 无门；IA Steampunked Buzzard 固定门盒、reach6.0、12tick自动关门；Civilian Aviation per-model 门盒、reach3.0、DoorMessage 8格校验、上机/引擎启动自动关门；未改飞机部分。
+- 女仆范围单位纠正为格数；未做区块 ticket 或环境加载改动，等待三档行为确认。

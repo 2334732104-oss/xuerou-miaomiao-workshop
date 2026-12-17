@@ -367,3 +367,10 @@
   - `weakLoadRadiusBlocks = renderDistanceChunks(owner) × 16`：优先 `ServerPlayer.requestedViewDistance()`，当前 `renderDistance:12` → **192 格**；不会随 altitude optimizer 的服务端 viewDistance 同步降低。
   - `followWalkDistance` 配置 = **32 格**：陆上游荡锚点/水中漂浮判定/跟随和水中超距传送边界；这是实际最近的活动范围。
   - 强/弱加载范围当前仅用于传送判定，不是本模组强制加载区块；原版 `entityDistanceScaling:0.5` 影响实体追踪/渲染，不等于 tick 模拟距离。
+
+### 5.18 成功运行归档、微信输入法修正与飞机门调研（2026-12-17 11:05）
+
+- 用户确认女仆跟随与游泳正常；成功运行代码归档 `H:\BA-Local\notes\maidtweaks-successful-code-archive-20261217_110409`（live jar 194916，SHA256 8F8CBA2F...303E41）。
+- 输入法：实际使用微信输入法 WeType 1.4.3.9；已关闭 设置-输入 中的 [符号自动转换]（数字间部分符号处理为英文标点，例如 12：00 替换为 12:00）。误改的 Microsoft Pinyin 值已移除。截图存归档 `wetype-before.png` / `wetype-after.png`。
+- 飞机门调研：详见 `docs/AIRCRAFT_DOORS_RESEARCH.md`。官方 Immersive Aircraft 1.7.0 无门，右键直接 startRiding；Man of Many Planes/Immersive Machinery 无飞机门；ia_steampunked Buzzard 与 Civilian Aviation 各自实现门盒/开关；未改任何飞机代码。
+- 女仆范围：用户明确全部为格数、无区块；当前模组代码未因加载范围改动，待确认 8/16/32 或 12/24/32 格的三档含义后实施。
