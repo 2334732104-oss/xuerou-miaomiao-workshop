@@ -320,3 +320,9 @@
 - 日志证据：09:42:06、09:42:31、09:42:57 出现 6-28 格 `follow teleport ... reason=unreachable`；`reason=unreachable` 只来自 `MaidFollowHandler.tickFollow` 末尾的地面 `createPath(owner)` 检查。该检查此前只跳过 `maidWet`，未跳过 `ownerWet`：当女仆在岸上、主人在水里时仍把主人水中位置当不可达目标，触发传送，抢走游泳过河/上岸。
 - 修复：在 `maintainFollowTarget` 后若 `maidWet || ownerWet` 直接返回，完全跳过地面 unreachable 判定；水中跟随由 TLM 水路或狗式上岸处理；>32 的 distance 传送保持统一规则。
 - 同时：`applyMaidSwimSpeed` 现在也覆盖狗式上岸状态（此前只在 TLM `wantToSwim` 时生效，狗式上岸速度只有约 0.028 格/tick，慢得像不动）；狗式上岸启动/完成与传送日志补充 `maidWet`、`ownerWet`、`dog` 状态，便于后续核对。
+
+### 5.14 改用原版猫狗算法：为何之前狗式上岸不生效（2026-12-17 10:00）
+
+- 原版猫/狗：`FollowOwnerGoal` 使用普通 `GroundPathNavigation`（`WalkNodeEvaluator.canFloat=false`），临时把 `PathType.WATER` 惩罚设为 0，每 10 tick `navigation.moveTo(owner, speed)`；`GroundPathNavigation.canUpdatePath()` 在 `isInLiquid()` 时为 true；`MoveControl` 触发 jump，`LivingEntity` 水中跳跃调用 `Mob.jumpInLiquidInternal`，因 `navigation.canFloat()==false` 直接加 +0.3 Y，从而跳上岸。
+- 之前失败根因：TLM 的 `MaidPathNavigation.createPathFinder` 明确调用 `nodeEvaluator.setCanFloat(true)`；我们虽设置 dog 模式与 water malus 0，但仍在用 `MaidPathNavigation` 和 TLM `MaidMoveControl`，`canFloat()` 为 true，`jumpInLiquidInternal` 不会给 +0.3，`WalkNodeEvaluator` 也按浮水节点而非狗的地面水路处理；同时 80% 速度控制器覆盖了狗模式水平 delta，导致水里乱飘不上岸。
+- 本次实现：新增 `MobAccessor` mixin（访问 `Mob.navigation`、`Mob.moveControl`）；dog landing 开始时运行期换上原版 `GroundPathNavigation`（canFloat=false）与原版 `MoveControl`，设置 WATER malus 0，按 `FollowOwnerGoal` 方式 `navigation.moveTo(owner, speed)` 并每 10 tick 重算；结束或取消时恢复 TLM `MaidPathNavigation` 与 `MaidMoveControl`。80% 泳速控制器只作用于 TLM `wantToSwim`，不再覆盖原版狗式移动。

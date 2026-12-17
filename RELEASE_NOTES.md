@@ -165,3 +165,4 @@ sleep.walkSpeed = 0.45
 - 统一 32 格：超过 32 格两种皮肤都传送；32 格内允许游泳过河。
 - 已有 4 套泳装皮肤已适配；泳装可在一格深水漂浮，两格以上需游上岸；非泳装主人站在岸边时立即跟随上岸。
 - 09:50 热修复：不再只检查女仆湿身；若女仆或主人任一方在水中，完全跳过地面 unreachable 传送判定；狗式上岸也纳入 80% 泳速控制，并补充湿身/狗模式诊断日志。
+- 10:00 上岸算法修正：dog landing 改用原版 `GroundPathNavigation`（canFloat=false）与原版 `MoveControl`（自动换装并在结束时恢复 TLM 导航），复刻原版猫狗 `FollowOwnerGoal` 水路 + `Mob.jumpInLiquidInternal` +0.3 Y 跳上岸；80% 泳速不再覆盖狗式上岸。

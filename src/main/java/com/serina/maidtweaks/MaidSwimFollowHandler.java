@@ -1,6 +1,7 @@
 package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.serina.maidtweaks.mixin.MobAccessor;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -15,11 +16,14 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.control.MoveControl;
 import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.behavior.EntityTracker;
 import net.minecraft.world.entity.ai.behavior.PositionTracker;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.phys.Vec3;
@@ -57,6 +61,8 @@ public final class MaidSwimFollowHandler {
     private static final double MAX_SWIM_SPEED = 0.5;
     private static final Map<UUID, Vec3> LAST_PLAYER_SWIM_POS = new ConcurrentHashMap<>();
     private static final Map<UUID, Double> OWNER_SWIM_SPEED = new ConcurrentHashMap<>();
+    private static final Map<UUID, MoveControl> SAVED_MOVE_CONTROL = new ConcurrentHashMap<>();
+    private static final Map<UUID, PathNavigation> DOG_NAVIGATIONS = new ConcurrentHashMap<>();
     // Broad swimsuit lexicon: model id / YSM id / texture / name / tags are checked.
     private static final List<String> SWIMSUIT_KEYWORDS = List.of("swim", "swimsuit", "swimwear", "swim_suit", "swim-suit", "bikini", "maillot", "beachwear", "poolside", "swimwearhina", "泳装", "泳裝", "泳衣", "泳服", "水着", "水泳", "競泳水着", "スクール水着", "ビキニ", "比基尼", "死库水", "连体泳衣", "分体泳衣", "海滩", "沙滩", "海边", "泳池", "夏日", "夏装", "度假", "beach", "summer", "vacation", "resort", "tropical", "hawaii", "aloha");
     // Explicitly verified swimsuit models currently installed in this modpack.
@@ -96,7 +102,7 @@ public final class MaidSwimFollowHandler {
             }
             for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, m -> true)) {
                 if (!maid.isAlive() || !(maid.isInWater() || maid.isUnderWater())) continue;
-                if (!maid.getSwimManager().wantToSwim() && !isDogLanding(maid)) continue;
+                if (!maid.getSwimManager().wantToSwim() || isDogLanding(maid)) continue;
                 LivingEntity owner = maid.getOwner();
                 double targetSpeed = DEFAULT_PLAYER_SWIM_SPEED;
                 double dirX = 0.0;
@@ -321,8 +327,10 @@ public final class MaidSwimFollowHandler {
         maid.getSwimManager().setWantToSwim(false);
         maid.getSwimManager().setReadyToLand(false);
         try {
-            if (maid.getNavigation() != maid.getNavigationManager().getBasicNavigation()) {
-                maid.getNavigationManager().resetNavigation();
+            MobAccessor accessor = (MobAccessor) (Object) maid;
+            PathNavigation dogNav = DOG_NAVIGATIONS.get(maid.getUUID());
+            if (dogNav != null && accessor.maidtweaks$getNavigation() != dogNav) {
+                accessor.maidtweaks$setNavigation(dogNav);
             }
         } catch (Throwable ignored) {
         }
@@ -355,12 +363,23 @@ public final class MaidSwimFollowHandler {
     private static void enableDogMode(EntityMaid maid) {
         if (isDogLanding(maid)) return;
         maid.getPersistentData().putBoolean(SWIM_TO_LAND, true);
-        MaidTweaksMod.LOGGER.info("[maidtweaks] dog landing start {} (pos={}, onGround={})",
+        MaidTweaksMod.LOGGER.info("[maidtweaks] dog landing start {} (pos={}, onGround={}) -> vanilla GroundPathNavigation + MoveControl",
                 maid.getUUID(), maid.blockPosition(), maid.onGround());
         try {
             SAVED_WATER_MALUS.putIfAbsent(maid.getUUID(), maid.getPathfindingMalus(PathType.WATER));
             maid.setPathfindingMalus(PathType.WATER, 0.0f);
         } catch (Throwable ignored) {
+        }
+        try {
+            MobAccessor accessor = (MobAccessor) (Object) maid;
+            MoveControl savedControl = accessor.maidtweaks$getMoveControl();
+            if (savedControl != null) SAVED_MOVE_CONTROL.putIfAbsent(maid.getUUID(), savedControl);
+            accessor.maidtweaks$setMoveControl(new MoveControl(maid));
+            PathNavigation dogNav = new GroundPathNavigation(maid, maid.level());
+            DOG_NAVIGATIONS.put(maid.getUUID(), dogNav);
+            accessor.maidtweaks$setNavigation(dogNav);
+        } catch (Throwable t) {
+            MaidTweaksMod.LOGGER.warn("[maidtweaks] dog landing swap failed for {}: {}", maid.getUUID(), String.valueOf(t));
         }
         maid.getSwimManager().setGoingToBreath(false);
         maid.getSwimManager().setWantToSwim(false);
@@ -379,9 +398,15 @@ public final class MaidSwimFollowHandler {
         maid.getSwimManager().setWantToSwim(false);
         maid.getSwimManager().setReadyToLand(false);
         try {
-            if (maid.getNavigation() != maid.getNavigationManager().getBasicNavigation()) {
-                maid.getNavigationManager().resetNavigation();
+            MobAccessor accessor = (MobAccessor) (Object) maid;
+            PathNavigation current = accessor.maidtweaks$getNavigation();
+            if (current != null) {
+                try { current.stop(); } catch (Throwable ignored) {}
             }
+            MoveControl savedControl = SAVED_MOVE_CONTROL.remove(maid.getUUID());
+            if (savedControl != null) accessor.maidtweaks$setMoveControl(savedControl);
+            DOG_NAVIGATIONS.remove(maid.getUUID());
+            maid.getNavigationManager().resetNavigation();
         } catch (Throwable ignored) {
         }
     }

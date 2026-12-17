@@ -240,3 +240,13 @@
 - 构建验证：本地 `compileJava` 成功；仓库 build 见下。
 - 实机验证：部署后世界 `12138` 加载正常；资源包锁 12、键位 258、无 Mixin/FML 错误；待用户再次测试。
 - 回滚备份：`dog-swim-ownerwet-backup-20261217_094547`
+
+### 2026-12-17 10:00 - 改用原版猫狗 GroundPathNavigation + MoveControl 上岸
+
+- 用户反馈：女仆在水里乱飘就是不上岸，要求原版猫狗怎么跟随主人上岸就用那套算法。
+- 根因确认：TLM `MaidPathNavigation.createPathFinder` 调用了 `nodeEvaluator.setCanFloat(true)`，与 vanilla `GroundPathNavigation`（canFloat=false）不同；dog 模式仍使用 TLM 导航/移动控制和 80% 速度覆写，所以 `Mob.jumpInLiquidInternal` 不加 +0.3，且路径节点是浮水而非原版狗式地面水路。
+- 实现：新增 `Mixin/MobAccessor.java` 与 mixins.json 注册；`MaidSwimFollowHandler` 在 dog landing 开始时保存并替换 `Mob.navigation` 为原版 `GroundPathNavigation`、`Mob.moveControl` 为原版 `MoveControl`，设置 WATER malus 0，并按 `FollowOwnerGoal` 方式 `moveTo(owner, speed)`、10 tick 重算；退出时恢复 TLM 导航与移动控制；`applyMaidSwimSpeed` 不再作用于 dog landing（只用于 TLM wantToSwim 的 80% 泳速）。
+- 改动文件：`MaidSwimFollowHandler.java`、新增 `mixin/MobAccessor.java`、`maidtweaks.mixins.json`
+- 构建验证：本地 `compileJava` 成功；仓库 build 见下。
+- 实机验证：部署后世界 `12138` 正常加载；资源包锁 12、键位 258、无 Mixin/FML 错误；等待用户再次测试水中上岸，日志新增 dog landing start/finished 与 wet 状态诊断。
+- 回滚备份：`vanilla-dog-nav-backup-20261217_095441`
