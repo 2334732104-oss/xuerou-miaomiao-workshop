@@ -326,3 +326,11 @@
 - 实机测试（world 12138，Hina 跟随模式 MaidIsHome=0 / 其余两女仆家园模式）：time set 6000 无午间误睡；time set 12960 后自然越过 13000，三女仆全部自动回床：圣娅 307、Hina 308、柚鸟夏 309；Hina 17:04:16.925 walks -> 17:04:26.038 goes to sleep，无 bell、无手动刷新、无 gave up。
 - 额外排查：16:57:58 用户空手右键直接命中女仆 id=7，打开 BigBackpackContainerScreen；容器界面打开时无法放方块，已用 Esc 关闭（status screen=none）；非找床/跟随代码问题。
 - 备份：pre-follow-bed-priority-backup-20261217_130110 / follow-bed-final2-deploy-backup-20261217_165938。
+
+### 2026-12-17 17:36 - 高程飞行地平线可见性调整
+
+- 修改：AltitudeOptimizerConfig.java、AltitudeServerOptimizer.java、client/AltitudeVoxyOptimizer.java；voxy-client.toml / voxy-config.json sectionRenderDistance=8；config/maidtweaks/altitude-optimization.json preserveFlightChunkLoading=true, flightVoxySectionRenderDistance=10, pauseBackgroundWorkAtCloudBase=false。
+- 构建：repo build 成功；live 205886 字节（1.0.3-beta）。
+- 实测：启动 VSS Voxy horizon configuredSections=8.0 effectiveBlocks=4096 / VoxySeedGen reach 256 ch；Y=420 altitude optimizer Voxy distance=10 subdivision=183.1 server view=12 simulation=3；后台摄取未暂停；返回地面后恢复 Voxy distance=8 subdivision=96.0。
+- 女仆在机日志：17:23 飞行时 Hina 与玩家同高度/同飞机位置伴随，无 maid/vehicle 错误；17:35 重启后玩家落地，Hina 在身旁地面。
+- 备份：pre-flight-horizon-backup-20261217_172503、flight-horizon-deploy-backup-20261217_172639、pre-voxy-horizon256-backup-20261217_173154。

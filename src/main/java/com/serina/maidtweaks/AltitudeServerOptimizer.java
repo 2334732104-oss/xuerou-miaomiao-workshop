@@ -73,6 +73,12 @@ public final class AltitudeServerOptimizer {
             }
         }
 
+        if (airborne && y > cfg.startAltitudeY && cfg.preserveFlightChunkLoading) {
+            // Terrain loading for the flight horizon stays at the original view distance;
+            // simulation distance may still shrink to keep entity/AI cost low at altitude.
+            targetView = originalView;
+        }
+
         boolean changed = false;
         if (targetView != appliedView) {
             server.getPlayerList().setViewDistance(targetView);

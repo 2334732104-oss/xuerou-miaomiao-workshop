@@ -88,7 +88,18 @@ public final class AltitudeOptimizerConfig {
         public float maxVoxySubDivisionSize = 256.0f;
 
         /** Pause Voxy/VSS ingestion, server LOD transfer and trim Voxy workers above cloud base. */
-        public boolean pauseBackgroundWorkAtCloudBase = true;
+        public boolean pauseBackgroundWorkAtCloudBase = false;
+
+        /**
+         * Flight horizon mode: keep terrain chunk loading and far Voxy LOD alive at
+         * cloud/base altitude instead of shrinking view distance and pausing ingestion.
+         * LOD precision is still coarsened via maxVoxySubDivisionSize, so distant
+         * terrain is cheap to draw while the horizon stays filled.
+         */
+        public boolean preserveFlightChunkLoading = true;
+
+        /** Voxy section render distance target while airborne above startAltitudeY (1 section = 32 chunks). */
+        public int flightVoxySectionRenderDistance = 10;
 
         private static int clamp(int v, int lo, int hi) {
             return Math.max(lo, Math.min(hi, v));
@@ -112,6 +123,7 @@ public final class AltitudeOptimizerConfig {
             minVoxySectionRenderDistance = clamp(minVoxySectionRenderDistance, 1, mildVoxySectionRenderDistance);
             mildVoxySubDivisionSize = clamp(mildVoxySubDivisionSize, 28.0f, 256.0f);
             maxVoxySubDivisionSize = clamp(maxVoxySubDivisionSize, mildVoxySubDivisionSize, 256.0f);
+        flightVoxySectionRenderDistance = clamp(flightVoxySectionRenderDistance, 1, 64);
         }
     }
 }

@@ -426,3 +426,12 @@
 - 同伴唤醒修复：isPeerRestingInValidWindow 仅把处于有效窗口/宽限内的睡眠或回床同伴计入，防止时间跳回白天时因处理顺序短暂误睡。
 - 跟随女仆睡到可用床时 assignOwnBed 会更新其睡眠点（跟随模式也适用），下次不再依赖旧家园。
 - 实机验证：time set 6000（无午间误睡）-> time set 12960，自然越过 13000 后 e34a/ c3b1/ 0cdf 全部自动 walks to bed；Hina c3b1 walks 228,79,308 at 17:04:16.925 -> goes to sleep at 17:04:26.038；无摇铃、无手动刷新；其余 圣娅 307、柚鸟夏 309 均睡。
+
+### 5.24 高空飞行地平线地形覆盖（2026-12-17 17:36）
+
+- 现状检查：玩家 17:23 在高空 ~[4494.9,378.6,807.7] 飞行时，Hina（c3b1a7a2，跟随模式 MaidIsHome=0，DAY）在 [4417.96,378.56,815.90] 同高度伴随移动，日志无女仆/载具错误；仅有 immersive_gateways 结构缺失的无关区块警告。
+- 根因：原 altitude optimizer 在云层上把 Voxy sectionRenderDistance 压到 3->1、server view 7->2、simulation 3->1，并在云层上暂停 BackgroundWorkPauser/Voxy 摄取，导致高空远景无法延展。
+- 代码：AltitudeOptimizerConfig 新增 preserveFlightChunkLoading=true、flightVoxySectionRenderDistance=10，pauseBackgroundWorkAtCloudBase 默认 false；AltitudeServerOptimizer 在 preserve 模式下飞行保留 originalView（实测 12），simulation 仍可降；AltitudeVoxyOptimizer 在高空把 targetSection=max(base,10)，subdivision 继续粗化到最高 256，不暂停后台摄取。
+- 配置：voxy-client.toml 与 voxy-config.json 的 sectionRenderDistance 由 5 调整为 8（8x32=256 区块/4096 格），备份在 pre-voxy-horizon256-backup-20261217_173154；altitude-optimization.json 同步 preserveFlightChunkLoading=true、flightVoxySectionRenderDistance=10、pauseBackgroundWorkAtCloudBase=false。
+- 实测日志：启动 VSS Voxy horizon configuredSections=8.0 effectiveBlocks=4096；VoxySeedGen reach 256 ch；Y=420 时 altitude optimizer: Voxy distance=10, subdivision=183.1（最高粗化 256），server view=12, simulation=3；Voxy telemetry topNodes 634、render sections 持续出现。
+- 备注：VSS prediction 保持关闭，未开服务器远区块生成；保持低依赖与性能。若需更远可调 flightVoxySectionRenderDistance。

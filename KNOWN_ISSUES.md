@@ -58,3 +58,11 @@
 - 跟随女仆的家园识别不只看自己旧的 SchedulePos：如果她物理上处在任一家园模式女仆的 32 格/文礼家园范围内，也按该家园中心找床。
 - 找床时若附近有可用床但临时路径检测失败，跟随女仆仍会先锁定该床并暂停跟随，由导航重寻路；仍不可达则走正常重试/放弃流程。
 - 空手直接右键女仆会打开女仆背包 GUI（这是功能，不是放不了方块）；打开容器界面期间 Minecraft 本身不能放方块；主手拿着方块时不会触发女仆背包。
+
+
+### 2026-12-17 高空飞行地平线补充
+
+- Voxy 基础 sectionRenderDistance 为 8（8×32=256 区块，VSS/VoxySeedGen 实测 reach 256 ch / effectiveBlocks=4096）；飞行高度 >120 时自动提升到 10 sections（320 区块），subdivisionSize 随高度粗化到最高 256。
+- 高空不再降低服务器 viewDistance（保持原版 12），仅 simulationDistance 仍可降；pauseBackgroundWorkAtCloudBase 默认关闭，Voxy 后台摄取不再在云层上暂停。
+- 相关参数在 config/maidtweaks/altitude-optimization.json：preserveFlightChunkLoading、flightVoxySectionRenderDistance、pauseBackgroundWorkAtCloudBase。
+- 若显卡余量不足，可把 flightVoxySectionRenderDistance 降到 8 或把 Voxy sectionRenderDistance 降到 6；若需要更远可提高。
