@@ -334,3 +334,10 @@
 - 实测：启动 VSS Voxy horizon configuredSections=8.0 effectiveBlocks=4096 / VoxySeedGen reach 256 ch；Y=420 altitude optimizer Voxy distance=10 subdivision=183.1 server view=12 simulation=3；后台摄取未暂停；返回地面后恢复 Voxy distance=8 subdivision=96.0。
 - 女仆在机日志：17:23 飞行时 Hina 与玩家同高度/同飞机位置伴随，无 maid/vehicle 错误；17:35 重启后玩家落地，Hina 在身旁地面。
 - 备份：pre-flight-horizon-backup-20261217_172503、flight-horizon-deploy-backup-20261217_172639、pre-voxy-horizon256-backup-20261217_173154。
+
+### 2026-12-17 18:09 - 启用 VoxySeedGen 持续跟飞填充
+
+- 配置修改：voxyseedgen.json continuous=true, fillRadius=256, threads=6, trees=false, foliage=false, waterFeatures=true, structures=false, realChunks=false；altitude-optimization.json flightVoxySectionRenderDistance=8；Voxy sectionRenderDistance=8。
+- 代码：AltitudeOptimizerConfig flightVoxySectionRenderDistance 默认 10 -> 8。
+- 验证日志：Voxy SeedGen is keeping up with you ... Filling 256 chunks around you with 6 threads；fill started radius 256 kept up around you, 3327 tiles, 6 threads；done 212,928 chunks in 36.4s；模拟 300 格位移后 renderListSections 200-226 / draws 428-475 / chunkBounds 168-643 / topNodes 394（此前远距离会掉到 8-20 sections / chunkBounds 0）。
+- 备份：pre-voxyseedgen-continuous-backup-20261217_175332、pre-voxyseedgen-keepup-backup-20261217_180306、voxyseedgen-keepup-deploy-backup-20261217_180346。

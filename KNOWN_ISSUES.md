@@ -62,7 +62,14 @@
 
 ### 2026-12-17 高空飞行地平线补充
 
-- Voxy 基础 sectionRenderDistance 为 8（8×32=256 区块，VSS/VoxySeedGen 实测 reach 256 ch / effectiveBlocks=4096）；飞行高度 >120 时自动提升到 10 sections（320 区块），subdivisionSize 随高度粗化到最高 256。
+- Voxy sectionRenderDistance 为 8（8×32=256 区块/4096 格）；飞行高度 >120 时 subdivisionSize 随高度粗化到最高 256，Voxy distance 保持 8，与 VoxySeedGen fillRadius 256 对齐。
 - 高空不再降低服务器 viewDistance（保持原版 12），仅 simulationDistance 仍可降；pauseBackgroundWorkAtCloudBase 默认关闭，Voxy 后台摄取不再在云层上暂停。
 - 相关参数在 config/maidtweaks/altitude-optimization.json：preserveFlightChunkLoading、flightVoxySectionRenderDistance、pauseBackgroundWorkAtCloudBase。
 - 若显卡余量不足，可把 flightVoxySectionRenderDistance 降到 8 或把 Voxy sectionRenderDistance 降到 6；若需要更远可提高。
+
+
+### 2026-12-17 飞行持续覆盖补充（VoxySeedGen continuous）
+
+- 原 voxyseedgen.json 的 continuous=false，导致 VoxySeedGen 只在启动/手动命令时填充一次，不会随飞机移动继续生成，飞机会很快飞出已填充区域。
+- 已改为 continuous=true、fillRadius=256、threads=6、trees=false、foliage=false、waterFeatures=true、structures=false；只补低精度地形/水面，不生成树冠/叶子/结构轮廓，也不生成真实区块（realChunks=false）。
+- 首次进入世界会一次性铺满 256 区块范围的粗 LOD（实测 212,928 chunks / 36.4s，期间 FPS 14 平均/1 最低；进度会保存，之后进入世界直接续接）；飞行中 VoxySeedGen 持续跟随玩家补齐前方/侧方 tiles。

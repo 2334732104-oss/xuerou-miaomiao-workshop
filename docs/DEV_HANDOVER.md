@@ -435,3 +435,11 @@
 - 配置：voxy-client.toml 与 voxy-config.json 的 sectionRenderDistance 由 5 调整为 8（8x32=256 区块/4096 格），备份在 pre-voxy-horizon256-backup-20261217_173154；altitude-optimization.json 同步 preserveFlightChunkLoading=true、flightVoxySectionRenderDistance=10、pauseBackgroundWorkAtCloudBase=false。
 - 实测日志：启动 VSS Voxy horizon configuredSections=8.0 effectiveBlocks=4096；VoxySeedGen reach 256 ch；Y=420 时 altitude optimizer: Voxy distance=10, subdivision=183.1（最高粗化 256），server view=12, simulation=3；Voxy telemetry topNodes 634、render sections 持续出现。
 - 备注：VSS prediction 保持关闭，未开服务器远区块生成；保持低依赖与性能。若需更远可调 flightVoxySectionRenderDistance。
+
+### 5.25 飞行持续覆盖：启用 VoxySeedGen continuous（2026-12-17 18:09）
+
+- 现象：高空飞行时 Voxy telemetry topNodes 长期固定 634、chunkBounds 跳 0、renderListSections 掉到个位数，地形覆盖跟不上飞行速度。
+- 根因：VoxySeedGen 配置 continuous=false，SeedFill 只在启动/手动 /voxyseedgen fill 时跑一次，不会跟随玩家；fillRadius 原为 50000 也不合理。
+- 修改：voxyseedgen.json -> continuous=true、fillRadius=256、threads=6、trees=false、foliage=false、waterFeatures=true、structures=false、realChunks=false、renderDistance=0；Voxy sectionRenderDistance 与 altitude flightVoxySectionRenderDistance 统一为 8 sections=256 区块（4096 格），与 fillRadius 对齐；subdivision 仍可粗化到 256。
+- 实测：VoxySeedGen 日志出现 Voxy SeedGen is keeping up with you / fill started radius 256 kept up around you … 6 threads / done 212,928 chunks in 36.4s（首次铺满）；之后模拟 20 格/秒位移 300 格，Voxy telemetry renderListSections 稳定 200-226、draws 428-475、chunkBounds 保持 168-643，不再掉到个位数/0，topNodes 394。
+- 注意：首次进入世界会一次性铺 256 区块粗 LOD，实测 14fps 平均/1 最低约 36s；进度保存，后续续接。已提供回滚备份。

@@ -99,7 +99,7 @@ public final class AltitudeOptimizerConfig {
         public boolean preserveFlightChunkLoading = true;
 
         /** Voxy section render distance target while airborne above startAltitudeY (1 section = 32 chunks). */
-        public int flightVoxySectionRenderDistance = 10;
+        public int flightVoxySectionRenderDistance = 8;
 
         private static int clamp(int v, int lo, int hi) {
             return Math.max(lo, Math.min(hi, v));
