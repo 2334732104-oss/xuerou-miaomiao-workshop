@@ -10,9 +10,9 @@
 |---|---|---|---|---|
 | 女仆微调 (Maid Tweaks) | `maidtweaks` | 主模组分支 | ⚠️ Beta / 部分验证 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks)；1.0.3-beta，含睡眠/跟随/游泳/飞机兼容/Voxy 视野 |
 | 女仆护卫 (Maid Guard) | `maidguard` | 独立模组分支 | ⚠️ Beta / 核心已用 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidguard)；独立护卫，TACZ 可选 |
-| 船载具研发 | `maidtweaks-ships` | 独立研发分支 | 🧪 进行中 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks-ships) · [研发说明](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/blob/maidtweaks-ships/docs/SHIP_BRANCH.md) |
+| 船载具研发（拼装船适配） | `maidtweaks-ships` | 独立研发分支 | 🧪 实验 / 未经完整实机验证 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks-ships) · [研发说明](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/blob/maidtweaks-ships/docs/SHIP_BRANCH.md)；服务端上下船/坐姿仅局部测试，长航/客户端 GUI/Sloop 待验收 |
 | 模组汉化包 | `maidtweaks-lang-zh` | 独立 orphan 资源包分支 | 📦 可用（机器翻译补全） | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks-lang-zh) · [成品 zip](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/blob/maidtweaks-lang-zh/dist/MaidTweaks-ModChinese.zip) |
-| 光速船 (Lightspeed Boat) | `lightspeedboat` | 独立模组分支 | 🚧 WIP / 未测试 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/lightspeedboat)；NeoForge 1.21.1 移植骨架 |
+| 光速船 (Lightspeed Boat) | `lightspeedboat` | 独立模组分支 | 🚧 WIP / 未经实机验证 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/lightspeedboat)；NeoForge 1.21.1 移植骨架；驱动/转向/同步/实机验证未完成，不发布 jar |
 | 苦力怕微调 (Creeper Tweaks) | `creepertweaks` | 独立模组分支 | 🚧 WIP / 未测试 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/creepertweaks)；Creeper Overhaul 联动 |
 | 飞机兼容旧快照 | `maidtweaks-aircraft` | 只读快照 | 🧊 冻结 | [分支](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidtweaks-aircraft) |
 | 仓库主页/索引 | `main` | 索引与愿望单 | 当前页 | 仅 README / BRANCHES 等门面内容，不放模组源码 |
