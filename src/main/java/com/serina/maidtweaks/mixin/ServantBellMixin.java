@@ -3,11 +3,10 @@ package com.serina.maidtweaks.mixin;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.item.ItemServantBell;
 import com.serina.maidtweaks.MaidConfig;
+import com.serina.maidtweaks.MaidSoulArchive;
+import com.serina.maidtweaks.MaidSoulArchiveEvents;
 import com.serina.maidtweaks.MaidSummonUtil;
-import com.serina.maidtweaks.ServantBellSummonQueue;
-import java.util.List;
 import java.util.UUID;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -64,23 +63,17 @@ public abstract class ServantBellMixin {
         if (!MaidConfig.BELL_ENABLED.get()) return false;
         UUID id = this.getMaidUuid(stack);
         if (id == null) return false;
-        EntityMaid target = null;
-        for (ServerLevel serverLevel : player.server.getAllLevels()) {
-            List<? extends EntityMaid> found = serverLevel.getEntities(EntityMaid.TYPE,
-                    maid -> id.equals(maid.getUUID()) && player.getUUID().equals(maid.getOwnerUUID()));
-            if (!found.isEmpty()) {
-                target = found.get(0);
-                break;
-            }
-        }
-        if (target == null) {
-            if (!MaidConfig.BELL_LOAD_UNLOADED_CHUNK.get()) return false;
-            return ServantBellSummonQueue.enqueue(player, id);
-        }
-        if (target.level() != player.level() && !MaidConfig.BELL_CROSS_DIMENSION.get()) {
+        // Soul-archive recall: no world entity search and no forced chunk load.
+        // Loaded source: fresh snapshot from our weak live index. Unloaded
+        // source: persistent NBT archive. Destination is always the owner's
+        // current level. Cross-dimension/unloaded are handled uniformly.
+        MaidSoulArchive archive = MaidSoulArchive.get(player.server);
+        EntityMaid live = MaidSoulArchiveEvents.live(id);
+        if (!MaidConfig.BELL_CROSS_DIMENSION.get() && live != null && live.level() != player.level()) {
             return false;
         }
-        if (!MaidSummonUtil.summonMaid(target, player)) return false;
+        EntityMaid summoned = archive.recall(player, id, live);
+        if (summoned == null) return false;
         level.playSound(null, player.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.BLOCKS, 2.0f, 1.0f);
         player.getCooldowns().addCooldown((Item) (Object) this, 10);
         return true;
