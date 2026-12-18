@@ -274,6 +274,7 @@ public final class MaidGuardHandler {
         }
         ItemStack current = maid.getMainHandItem();
         maid.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        boolean sameWeaponTypeAsPrevious = !state.previousMain.isEmpty() && ItemStack.isSameItem(state.previousMain, current);
         if (state.weaponInv != null) {
             returnToInventory(maid, state.weaponInv, state.weaponSlot, current);
         } else if (!current.isEmpty()) {
@@ -282,7 +283,14 @@ public final class MaidGuardHandler {
             // dropped it on the floor; stow it into the maid inventory instead.
             storeItem(maid, current);
         }
-        if (!state.previousMain.isEmpty() && !ItemStack.isSameItemSameComponents(state.previousMain, current)) {
+        // RT-TASK-008: if the armed weapon was already in the main hand, current
+        // is that same stack after use (bow durability changed). Comparing all
+        // components treated the pristine pre-guard copy as a second item and
+        // duplicated the bow. With no inventory source, only restore the
+        // previous stack again when it was actually a different item type.
+        boolean duplicateOfCurrentFromHand = state.weaponInv == null && sameWeaponTypeAsPrevious;
+        if (!state.previousMain.isEmpty() && !duplicateOfCurrentFromHand
+                && !ItemStack.isSameItemSameComponents(state.previousMain, current)) {
             storeItem(maid, state.previousMain);
         }
 
