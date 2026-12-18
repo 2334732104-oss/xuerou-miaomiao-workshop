@@ -45,13 +45,14 @@ public final class MaidSoulArchive extends SavedData {
     public static final String KEY_ACCOUNT = "maidtweaks:soul_account";
     public static final int STATE_ACTIVE = 0;
     public static final int STATE_DEAD = 1;
+    /** One immediate snapshot is always kept current; up to four slower periodic snapshots rotate beside it. */
+    public static final int PERIODIC_SNAPSHOT_SLOTS = 4;
+    public static final long PERIODIC_SNAPSHOT_INTERVAL_TICKS = 1200L; // one minute while the maid is loaded
 
     /** player UUID -> hidden stable account UUID */
     private final Map<UUID, UUID> accounts = new HashMap<>();
     /** maid UUID -> serialized archive record */
     private final Map<UUID, CompoundTag> maids = new HashMap<>();
-    /** Runtime-only flag: archive changed since the last local rotating backup. */
-    private boolean backupPending;
 
     private MaidSoulArchive() {
     }
@@ -76,27 +77,20 @@ public final class MaidSoulArchive extends SavedData {
         return archive;
     }
 
-    /** Marks both the vanilla SavedData dirty flag and our local backup rotation queue. */
-    private void markChanged() {
-        setDirty();
-        backupPending = true;
-    }
-
-    public boolean isBackupPending() {
-        return backupPending;
-    }
-
-    public void clearBackupPending() {
-        backupPending = false;
-    }
-
-    public void markBackupPending() {
-        backupPending = true;
-    }
-
-    /** Serializes the complete authoritative archive for a local rotating backup file. */
-    public CompoundTag exportSnapshot(HolderLookup.Provider registries) {
-        return save(new CompoundTag(), registries);
+    /** Every record holds at most five saves: Snapshot (immediate) + Periodic list (max 4, oldest overwritten). */
+    private static ListTag rotatedPeriodic(CompoundTag existing, CompoundTag instantSnapshot, long gen, long tick) {
+        ListTag list = new ListTag();
+        if (existing != null && existing.contains("Periodic", Tag.TAG_LIST)) {
+            ListTag old = existing.getList("Periodic", Tag.TAG_COMPOUND);
+            for (int i = 0; i < old.size(); i++) list.add(old.getCompound(i).copy());
+        }
+        CompoundTag slot = new CompoundTag();
+        slot.put("Snapshot", instantSnapshot.copy());
+        slot.putLong("Gen", gen);
+        slot.putLong("Time", tick);
+        list.add(slot);
+        while (list.size() > PERIODIC_SNAPSHOT_SLOTS) list.remove(0); // oldest periodic save overwritten
+        return list;
     }
 
     @Override
@@ -120,7 +114,7 @@ public final class MaidSoulArchive extends SavedData {
         if (id == null) {
             id = UUID.randomUUID();
             accounts.put(playerId, id);
-            markChanged();
+            setDirty();
         }
         return id;
     }
@@ -148,7 +142,20 @@ public final class MaidSoulArchive extends SavedData {
         }
         data.putLong(KEY_GEN, entityGen);
         data.putUUID(KEY_ACCOUNT, account);
-        return newRecord(id, owner, account, entityGen, STATE_ACTIVE, maid, serverTick);
+        CompoundTag rec = newRecord(id, owner, account, entityGen, STATE_ACTIVE, maid, serverTick);
+        ListTag periodic = new ListTag();
+        long lastPeriodic = existing == null ? 0L : existing.getLong("LastPeriodic");
+        if (existing != null && existing.contains("Periodic", Tag.TAG_LIST)) {
+            ListTag old = existing.getList("Periodic", Tag.TAG_COMPOUND);
+            for (int i = 0; i < old.size(); i++) periodic.add(old.getCompound(i).copy());
+        }
+        if (lastPeriodic == 0L || serverTick - lastPeriodic >= PERIODIC_SNAPSHOT_INTERVAL_TICKS) {
+            periodic = rotatedPeriodic(existing, rec.getCompound("Snapshot"), entityGen, serverTick);
+            lastPeriodic = serverTick;
+        }
+        rec.put("Periodic", periodic);
+        rec.putLong("LastPeriodic", lastPeriodic);
+        return rec;
     }
 
     private CompoundTag newRecord(UUID id, UUID owner, UUID account, long gen, int state, EntityMaid maid, long tick) {
@@ -175,7 +182,7 @@ public final class MaidSoulArchive extends SavedData {
         CompoundTag rec = activeRecord(maid, serverTick);
         if (rec == null) return false;
         maids.put(maid.getUUID(), rec);
-        markChanged();
+        setDirty();
         return true;
     }
 
@@ -192,8 +199,19 @@ public final class MaidSoulArchive extends SavedData {
         data.putLong(KEY_GEN, gen);
         data.putUUID(KEY_ACCOUNT, account);
         CompoundTag rec = newRecord(id, owner, account, gen, STATE_DEAD, maid, serverTick);
+        ListTag periodic = new ListTag();
+        long lastPeriodic = 0L;
+        if (existing != null) {
+            lastPeriodic = existing.getLong("LastPeriodic");
+            if (existing.contains("Periodic", Tag.TAG_LIST)) {
+                ListTag old = existing.getList("Periodic", Tag.TAG_COMPOUND);
+                for (int i = 0; i < old.size(); i++) periodic.add(old.getCompound(i).copy());
+            }
+        }
+        rec.put("Periodic", periodic);
+        rec.putLong("LastPeriodic", lastPeriodic);
         maids.put(id, rec);
-        markChanged();
+        setDirty();
     }
 
     /**
@@ -287,8 +305,15 @@ public final class MaidSoulArchive extends SavedData {
             }
             MaidSummonUtil.arrive(copy, player);
             CompoundTag stored = newRecord(maidId, rec.getUUID("Owner"), account, newGen, STATE_ACTIVE, copy, player.server.getTickCount());
+            ListTag periodic = new ListTag();
+            if (rec.contains("Periodic", Tag.TAG_LIST)) {
+                ListTag old = rec.getList("Periodic", Tag.TAG_COMPOUND);
+                for (int i = 0; i < old.size(); i++) periodic.add(old.getCompound(i).copy());
+            }
+            stored.put("Periodic", periodic);
+            stored.putLong("LastPeriodic", rec.getLong("LastPeriodic"));
             maids.put(maidId, stored);
-            markChanged();
+            setDirty();
             MaidSoulArchiveEvents.track(copy);
             return copy;
         } catch (Throwable t) {
