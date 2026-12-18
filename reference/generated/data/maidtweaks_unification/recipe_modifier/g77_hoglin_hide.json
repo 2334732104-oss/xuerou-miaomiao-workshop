@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_nether:hoglin_hide",
+      "alternative": {
+        "item": "mynethersdelight:hoglin_hide"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mynethersdelight:hoglin_hide",
+      "alternative": {
+        "item": "kaleidoscope_nether:hoglin_hide"
+      }
+    }
+  ]
+}

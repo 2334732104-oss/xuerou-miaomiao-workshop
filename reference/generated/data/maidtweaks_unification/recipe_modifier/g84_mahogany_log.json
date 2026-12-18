@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:mahogany_log",
+      "alternative": {
+        "item": "natures_spirit:mahogany_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:mahogany_log",
+      "alternative": {
+        "item": "biomeswevegone:mahogany_log"
+      }
+    }
+  ]
+}

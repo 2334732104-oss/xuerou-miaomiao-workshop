@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:palm_pressure_plate",
+      "alternative": {
+        "item": "crabbersdelight:palm_pressure_plate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:palm_pressure_plate",
+      "alternative": {
+        "item": "biomeswevegone:palm_pressure_plate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "cratedelight:beetroot_crate",
+      "alternative": {
+        "item": "farmersdelight:beetroot_crate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:beetroot_crate",
+      "alternative": {
+        "item": "cratedelight:beetroot_crate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:stripped_palm_log",
+      "alternative": {
+        "item": "crabbersdelight:stripped_palm_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:stripped_palm_log",
+      "alternative": {
+        "item": "biomeswevegone:stripped_palm_log"
+      }
+    }
+  ]
+}

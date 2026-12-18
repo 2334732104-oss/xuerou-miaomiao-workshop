@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:cucumber_crate",
+      "alternative": {
+        "item": "youkaisfeasts:cucumber_crate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:cucumber_crate",
+      "alternative": {
+        "item": "culturaldelights:cucumber_crate"
+      }
+    }
+  ]
+}

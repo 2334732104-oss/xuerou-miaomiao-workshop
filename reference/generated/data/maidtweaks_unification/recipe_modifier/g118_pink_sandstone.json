@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:pink_sandstone",
+      "alternative": {
+        "item": "natures_spirit:pink_sandstone"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:pink_sandstone",
+      "alternative": {
+        "item": "biomeswevegone:pink_sandstone"
+      }
+    }
+  ]
+}

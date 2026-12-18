@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "fruitsdelight:blueberry",
+      "alternative": {
+        "item": "twilightforest:blueberry"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "twilightforest:blueberry",
+      "alternative": {
+        "item": "fruitsdelight:blueberry"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "corn_delight:popcorn",
+      "alternative": {
+        "item": "culturaldelights:popcorn"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:popcorn",
+      "alternative": {
+        "item": "corn_delight:popcorn"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:dou_fu",
+      "alternative": {
+        "item": "vegandelight:tofu"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:dou_fu",
+      "alternative": {
+        "item": "youkaisfeasts:tofu"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "vegandelight:tofu",
+      "alternative": {
+        "item": "mystias_izakaya:dou_fu"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "vegandelight:tofu",
+      "alternative": {
+        "item": "youkaisfeasts:tofu"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:tofu",
+      "alternative": {
+        "item": "mystias_izakaya:dou_fu"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:tofu",
+      "alternative": {
+        "item": "vegandelight:tofu"
+      }
+    }
+  ]
+}

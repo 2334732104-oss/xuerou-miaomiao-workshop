@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:diamond_knife",
+      "alternative": {
+        "item": "weaponmod:knife.diamond"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "weaponmod:knife.diamond",
+      "alternative": {
+        "item": "farmersdelight:diamond_knife"
+      }
+    }
+  ]
+}

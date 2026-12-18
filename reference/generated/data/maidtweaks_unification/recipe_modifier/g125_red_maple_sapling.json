@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:red_maple_sapling",
+      "alternative": {
+        "item": "natures_spirit:red_maple_sapling"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:red_maple_sapling",
+      "alternative": {
+        "item": "biomeswevegone:red_maple_sapling"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:palm_log",
+      "alternative": {
+        "item": "crabbersdelight:palm_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:palm_log",
+      "alternative": {
+        "item": "biomeswevegone:palm_log"
+      }
+    }
+  ]
+}

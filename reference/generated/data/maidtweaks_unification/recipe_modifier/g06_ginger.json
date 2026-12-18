@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "snowyspirit:ginger",
+      "alternative": {
+        "item": "ubesdelight:ginger"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "ubesdelight:ginger",
+      "alternative": {
+        "item": "snowyspirit:ginger"
+      }
+    }
+  ]
+}

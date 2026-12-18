@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:mahogany_trapdoor",
+      "alternative": {
+        "item": "natures_spirit:mahogany_trapdoor"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:mahogany_trapdoor",
+      "alternative": {
+        "item": "biomeswevegone:mahogany_trapdoor"
+      }
+    }
+  ]
+}

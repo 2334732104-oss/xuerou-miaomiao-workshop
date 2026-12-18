@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:bing_kuai",
+      "alternative": {
+        "item": "youkaisfeasts:ice_cube"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:ice_cube",
+      "alternative": {
+        "item": "mystias_izakaya:bing_kuai"
+      }
+    }
+  ]
+}

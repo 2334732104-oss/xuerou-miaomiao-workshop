@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:onion",
+      "alternative": {
+        "item": "mystias_izakaya:yang_cong"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:yang_cong",
+      "alternative": {
+        "item": "farmersdelight:onion"
+      }
+    }
+  ]
+}

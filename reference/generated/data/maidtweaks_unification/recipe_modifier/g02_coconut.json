@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:coconut",
+      "alternative": {
+        "item": "natures_spirit:coconut"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:coconut",
+      "alternative": {
+        "item": "crabbersdelight:coconut"
+      }
+    }
+  ]
+}

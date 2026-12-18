@@ -1,0 +1,1144 @@
+{
+  "version": "2.0.0",
+  "ghosts": [
+    "culturaldelights:ginger",
+    "expandeddelight:lemon",
+    "more_engines:compressed_fuel"
+  ],
+  "classes_total": 265,
+  "classes_skipped": 142,
+  "tag_additions": {
+    "c:cooked_eggs": [
+      "cuisinedelight:fried_egg"
+    ],
+    "c:crops/cucumber": [
+      "mystias_izakaya:huang_gua"
+    ],
+    "c:crops/rice": [
+      "kaleidoscope_cookery:rice_panicle"
+    ],
+    "c:crops/tomato": [
+      "mystias_izakaya:xi_hong_shi"
+    ],
+    "c:fence_gates/wooden": [
+      "natures_spirit:aspen_fence_gate",
+      "natures_spirit:cypress_fence_gate",
+      "natures_spirit:fir_fence_gate",
+      "natures_spirit:mahogany_fence_gate",
+      "natures_spirit:maple_fence_gate",
+      "natures_spirit:redwood_fence_gate",
+      "natures_spirit:willow_fence_gate"
+    ],
+    "c:fences/wooden": [
+      "natures_spirit:aspen_fence",
+      "natures_spirit:cypress_fence",
+      "natures_spirit:fir_fence",
+      "natures_spirit:mahogany_fence",
+      "natures_spirit:maple_fence",
+      "natures_spirit:redwood_fence",
+      "natures_spirit:willow_fence"
+    ],
+    "c:foods/cooked_egg": [
+      "cuisinedelight:fried_egg",
+      "kaleidoscope_cookery:fried_egg"
+    ],
+    "c:foods/cooked_squid": [
+      "culturaldelights:cooked_calamari"
+    ],
+    "c:foods/cookie": [
+      "festive_delight:gingerbread_cookie_flake",
+      "festive_delight:gingerbread_cookie_sword",
+      "festive_delight:gingerbread_man",
+      "festive_delight:gingerbread_man_creeper",
+      "festive_delight:sus_bread"
+    ],
+    "c:foods/fruit": [
+      "mystias_izakaya:ning_meng",
+      "mystias_izakaya:tao_zi",
+      "yuushya:green_apple"
+    ],
+    "c:foods/raw_calamari": [
+      "minersdelight:glow_squid",
+      "minersdelight:squid"
+    ],
+    "c:foods/raw_pork": [
+      "farmersdelight:ham"
+    ],
+    "c:foods/raw_squid": [
+      "culturaldelights:glow_squid",
+      "culturaldelights:raw_calamari",
+      "culturaldelights:squid",
+      "oceansdelight:tentacles"
+    ],
+    "c:foods/safe_raw_fish": [
+      "oceansdelight:tentacles"
+    ],
+    "c:foods/vegetable": [
+      "mystias_izakaya:di_gua",
+      "mystias_izakaya:huang_gua",
+      "mystias_izakaya:yang_cong"
+    ],
+    "c:foods/vegetables": [
+      "mystias_izakaya:yang_cong"
+    ],
+    "c:raw_pork": [
+      "farmersdelight:ham"
+    ],
+    "c:ropes": [
+      "beautify:rope"
+    ],
+    "c:salad_ingredients": [
+      "mystias_izakaya:yang_cong"
+    ],
+    "c:sands": [
+      "natures_spirit:pink_sand"
+    ],
+    "c:stripped_logs": [
+      "biomeswevegone:stripped_palo_verde_log"
+    ],
+    "c:stripped_woods": [
+      "natures_spirit:stripped_aspen_wood",
+      "natures_spirit:stripped_coconut_wood",
+      "natures_spirit:stripped_cypress_wood",
+      "natures_spirit:stripped_fir_wood",
+      "natures_spirit:stripped_mahogany_wood",
+      "natures_spirit:stripped_maple_wood",
+      "natures_spirit:stripped_redwood_wood",
+      "natures_spirit:stripped_willow_wood"
+    ],
+    "c:tools/knife": [
+      "kaleidoscope_end:dragon_tooth_knife",
+      "mystias_izakaya:iron_knife",
+      "weaponmod:knife.diamond",
+      "weaponmod:knife.gold",
+      "weaponmod:knife.iron",
+      "weaponmod:knife.netherite",
+      "weaponmod:knife.stone",
+      "weaponmod:knife.wood"
+    ],
+    "forge:cooked_eggs": [
+      "cuisinedelight:fried_egg",
+      "kaleidoscope_cookery:fried_egg"
+    ],
+    "forge:salad_ingredients": [
+      "mystias_izakaya:yang_cong"
+    ],
+    "forge:vegetables": [
+      "mystias_izakaya:yang_cong"
+    ],
+    "maidtweaks:unified/apple_crate": [
+      "cratedelight:apple_crate",
+      "fruitsdelight:apple_crate"
+    ],
+    "maidtweaks:unified/aspen_boat": [
+      "biomeswevegone:aspen_boat",
+      "natures_spirit:aspen_boat"
+    ],
+    "maidtweaks:unified/aspen_button": [
+      "biomeswevegone:aspen_button",
+      "natures_spirit:aspen_button"
+    ],
+    "maidtweaks:unified/aspen_log": [
+      "biomeswevegone:aspen_log",
+      "natures_spirit:aspen_log"
+    ],
+    "maidtweaks:unified/aspen_planks": [
+      "biomeswevegone:aspen_planks",
+      "natures_spirit:aspen_planks"
+    ],
+    "maidtweaks:unified/aspen_pressure_plate": [
+      "biomeswevegone:aspen_pressure_plate",
+      "natures_spirit:aspen_pressure_plate"
+    ],
+    "maidtweaks:unified/aspen_sapling": [
+      "biomeswevegone:aspen_sapling",
+      "natures_spirit:aspen_sapling"
+    ],
+    "maidtweaks:unified/aspen_sign": [
+      "biomeswevegone:aspen_sign",
+      "natures_spirit:aspen_sign"
+    ],
+    "maidtweaks:unified/aspen_slab": [
+      "biomeswevegone:aspen_slab",
+      "natures_spirit:aspen_slab"
+    ],
+    "maidtweaks:unified/aspen_trapdoor": [
+      "biomeswevegone:aspen_trapdoor",
+      "natures_spirit:aspen_trapdoor"
+    ],
+    "maidtweaks:unified/aspen_wood": [
+      "biomeswevegone:aspen_wood",
+      "natures_spirit:aspen_wood"
+    ],
+    "maidtweaks:unified/beetroot_crate": [
+      "cratedelight:beetroot_crate",
+      "farmersdelight:beetroot_crate"
+    ],
+    "maidtweaks:unified/butter": [
+      "mystias_izakaya:huang_you",
+      "youkaisfeasts:butter"
+    ],
+    "maidtweaks:unified/carrot_crate": [
+      "cratedelight:carrot_crate",
+      "farmersdelight:carrot_crate"
+    ],
+    "maidtweaks:unified/champagne": [
+      "kaleidoscope_tavern:champagne",
+      "youkaisfeasts:champagne"
+    ],
+    "maidtweaks:unified/chiseled_pink_sandstone": [
+      "biomeswevegone:chiseled_pink_sandstone",
+      "natures_spirit:chiseled_pink_sandstone"
+    ],
+    "maidtweaks:unified/clam": [
+      "crabbersdelight:clam",
+      "crittersandcompanions:clam"
+    ],
+    "maidtweaks:unified/coconut": [
+      "crabbersdelight:coconut",
+      "ecologics:coconut",
+      "natures_spirit:coconut"
+    ],
+    "maidtweaks:unified/coconut_boat": [
+      "ecologics:coconut_boat",
+      "natures_spirit:coconut_boat"
+    ],
+    "maidtweaks:unified/coconut_button": [
+      "ecologics:coconut_button",
+      "natures_spirit:coconut_button"
+    ],
+    "maidtweaks:unified/coconut_fence": [
+      "ecologics:coconut_fence",
+      "natures_spirit:coconut_fence"
+    ],
+    "maidtweaks:unified/coconut_leaves": [
+      "ecologics:coconut_leaves",
+      "natures_spirit:coconut_leaves"
+    ],
+    "maidtweaks:unified/coconut_log": [
+      "ecologics:coconut_log",
+      "natures_spirit:coconut_log"
+    ],
+    "maidtweaks:unified/coconut_planks": [
+      "ecologics:coconut_planks",
+      "natures_spirit:coconut_planks"
+    ],
+    "maidtweaks:unified/coconut_pressure_plate": [
+      "ecologics:coconut_pressure_plate",
+      "natures_spirit:coconut_pressure_plate"
+    ],
+    "maidtweaks:unified/coconut_sign": [
+      "ecologics:coconut_sign",
+      "natures_spirit:coconut_sign"
+    ],
+    "maidtweaks:unified/coconut_slab": [
+      "ecologics:coconut_slab",
+      "natures_spirit:coconut_slab"
+    ],
+    "maidtweaks:unified/coconut_stairs": [
+      "ecologics:coconut_stairs",
+      "natures_spirit:coconut_stairs"
+    ],
+    "maidtweaks:unified/coconut_trapdoor": [
+      "ecologics:coconut_trapdoor",
+      "natures_spirit:coconut_trapdoor"
+    ],
+    "maidtweaks:unified/coconut_wood": [
+      "ecologics:coconut_wood",
+      "natures_spirit:coconut_wood"
+    ],
+    "maidtweaks:unified/coffee_beans": [
+      "coffee_delight:coffee_beans",
+      "rusticdelight:coffee_beans"
+    ],
+    "maidtweaks:unified/crab": [
+      "crabbersdelight:crab",
+      "mystias_izakaya:pang_xie",
+      "youkaisfeasts:crab"
+    ],
+    "maidtweaks:unified/crab_meat": [
+      "ecologics:crab_meat",
+      "youkaisfeasts:crab_meat"
+    ],
+    "maidtweaks:unified/cucumber_crate": [
+      "culturaldelights:cucumber_crate",
+      "youkaisfeasts:cucumber_crate"
+    ],
+    "maidtweaks:unified/cut_pink_sandstone": [
+      "biomeswevegone:cut_pink_sandstone",
+      "natures_spirit:cut_pink_sandstone"
+    ],
+    "maidtweaks:unified/cypress_boat": [
+      "biomeswevegone:cypress_boat",
+      "natures_spirit:cypress_boat"
+    ],
+    "maidtweaks:unified/cypress_button": [
+      "biomeswevegone:cypress_button",
+      "natures_spirit:cypress_button"
+    ],
+    "maidtweaks:unified/cypress_log": [
+      "biomeswevegone:cypress_log",
+      "natures_spirit:cypress_log"
+    ],
+    "maidtweaks:unified/cypress_planks": [
+      "biomeswevegone:cypress_planks",
+      "natures_spirit:cypress_planks"
+    ],
+    "maidtweaks:unified/cypress_pressure_plate": [
+      "biomeswevegone:cypress_pressure_plate",
+      "natures_spirit:cypress_pressure_plate"
+    ],
+    "maidtweaks:unified/cypress_sapling": [
+      "biomeswevegone:cypress_sapling",
+      "natures_spirit:cypress_sapling"
+    ],
+    "maidtweaks:unified/cypress_sign": [
+      "biomeswevegone:cypress_sign",
+      "natures_spirit:cypress_sign"
+    ],
+    "maidtweaks:unified/cypress_slab": [
+      "biomeswevegone:cypress_slab",
+      "natures_spirit:cypress_slab"
+    ],
+    "maidtweaks:unified/cypress_trapdoor": [
+      "biomeswevegone:cypress_trapdoor",
+      "natures_spirit:cypress_trapdoor"
+    ],
+    "maidtweaks:unified/cypress_wood": [
+      "biomeswevegone:cypress_wood",
+      "natures_spirit:cypress_wood"
+    ],
+    "maidtweaks:unified/dragon_egg_shell": [
+      "ends_delight:half_dragon_egg_shell",
+      "kaleidoscope_end:dragon_egg_shell"
+    ],
+    "maidtweaks:unified/fir_boat": [
+      "biomeswevegone:fir_boat",
+      "natures_spirit:fir_boat"
+    ],
+    "maidtweaks:unified/fir_button": [
+      "biomeswevegone:fir_button",
+      "natures_spirit:fir_button"
+    ],
+    "maidtweaks:unified/fir_log": [
+      "biomeswevegone:fir_log",
+      "natures_spirit:fir_log"
+    ],
+    "maidtweaks:unified/fir_planks": [
+      "biomeswevegone:fir_planks",
+      "natures_spirit:fir_planks"
+    ],
+    "maidtweaks:unified/fir_pressure_plate": [
+      "biomeswevegone:fir_pressure_plate",
+      "natures_spirit:fir_pressure_plate"
+    ],
+    "maidtweaks:unified/fir_sapling": [
+      "biomeswevegone:fir_sapling",
+      "natures_spirit:fir_sapling"
+    ],
+    "maidtweaks:unified/fir_sign": [
+      "biomeswevegone:fir_sign",
+      "natures_spirit:fir_sign"
+    ],
+    "maidtweaks:unified/fir_slab": [
+      "biomeswevegone:fir_slab",
+      "natures_spirit:fir_slab"
+    ],
+    "maidtweaks:unified/fir_trapdoor": [
+      "biomeswevegone:fir_trapdoor",
+      "natures_spirit:fir_trapdoor"
+    ],
+    "maidtweaks:unified/fir_wood": [
+      "biomeswevegone:fir_wood",
+      "natures_spirit:fir_wood"
+    ],
+    "maidtweaks:unified/flour": [
+      "kaleidoscope_cookery:flour",
+      "mystias_izakaya:mian_fen"
+    ],
+    "maidtweaks:unified/ginger_crate": [
+      "snowyspirit:ginger_crate",
+      "ubesdelight:ginger_crate"
+    ],
+    "maidtweaks:unified/hoglin_hide": [
+      "kaleidoscope_nether:hoglin_hide",
+      "mynethersdelight:hoglin_hide"
+    ],
+    "maidtweaks:unified/ironwood_log": [
+      "biomeswevegone:ironwood_log",
+      "twilightdelight:ironwood_log"
+    ],
+    "maidtweaks:unified/ironwood_sapling": [
+      "biomeswevegone:ironwood_sapling",
+      "twilightdelight:ironwood_sapling"
+    ],
+    "maidtweaks:unified/mahogany_boat": [
+      "biomeswevegone:mahogany_boat",
+      "natures_spirit:mahogany_boat"
+    ],
+    "maidtweaks:unified/mahogany_button": [
+      "biomeswevegone:mahogany_button",
+      "natures_spirit:mahogany_button"
+    ],
+    "maidtweaks:unified/mahogany_log": [
+      "biomeswevegone:mahogany_log",
+      "natures_spirit:mahogany_log"
+    ],
+    "maidtweaks:unified/mahogany_planks": [
+      "biomeswevegone:mahogany_planks",
+      "natures_spirit:mahogany_planks"
+    ],
+    "maidtweaks:unified/mahogany_pressure_plate": [
+      "biomeswevegone:mahogany_pressure_plate",
+      "natures_spirit:mahogany_pressure_plate"
+    ],
+    "maidtweaks:unified/mahogany_sapling": [
+      "biomeswevegone:mahogany_sapling",
+      "natures_spirit:mahogany_sapling"
+    ],
+    "maidtweaks:unified/mahogany_sign": [
+      "biomeswevegone:mahogany_sign",
+      "natures_spirit:mahogany_sign"
+    ],
+    "maidtweaks:unified/mahogany_slab": [
+      "biomeswevegone:mahogany_slab",
+      "natures_spirit:mahogany_slab"
+    ],
+    "maidtweaks:unified/mahogany_trapdoor": [
+      "biomeswevegone:mahogany_trapdoor",
+      "natures_spirit:mahogany_trapdoor"
+    ],
+    "maidtweaks:unified/mahogany_wood": [
+      "biomeswevegone:mahogany_wood",
+      "natures_spirit:mahogany_wood"
+    ],
+    "maidtweaks:unified/maple_boat": [
+      "biomeswevegone:maple_boat",
+      "natures_spirit:maple_boat"
+    ],
+    "maidtweaks:unified/maple_button": [
+      "biomeswevegone:maple_button",
+      "natures_spirit:maple_button"
+    ],
+    "maidtweaks:unified/maple_log": [
+      "biomeswevegone:maple_log",
+      "natures_spirit:maple_log"
+    ],
+    "maidtweaks:unified/maple_planks": [
+      "biomeswevegone:maple_planks",
+      "natures_spirit:maple_planks"
+    ],
+    "maidtweaks:unified/maple_pressure_plate": [
+      "biomeswevegone:maple_pressure_plate",
+      "natures_spirit:maple_pressure_plate"
+    ],
+    "maidtweaks:unified/maple_sign": [
+      "biomeswevegone:maple_sign",
+      "natures_spirit:maple_sign"
+    ],
+    "maidtweaks:unified/maple_slab": [
+      "biomeswevegone:maple_slab",
+      "natures_spirit:maple_slab"
+    ],
+    "maidtweaks:unified/maple_trapdoor": [
+      "biomeswevegone:maple_trapdoor",
+      "natures_spirit:maple_trapdoor"
+    ],
+    "maidtweaks:unified/maple_wood": [
+      "biomeswevegone:maple_wood",
+      "natures_spirit:maple_wood"
+    ],
+    "maidtweaks:unified/palm_boat": [
+      "biomeswevegone:palm_boat",
+      "crabbersdelight:palm_boat"
+    ],
+    "maidtweaks:unified/palm_button": [
+      "biomeswevegone:palm_button",
+      "crabbersdelight:palm_button"
+    ],
+    "maidtweaks:unified/palm_log": [
+      "biomeswevegone:palm_log",
+      "crabbersdelight:palm_log"
+    ],
+    "maidtweaks:unified/palm_planks": [
+      "biomeswevegone:palm_planks",
+      "crabbersdelight:palm_planks"
+    ],
+    "maidtweaks:unified/palm_pressure_plate": [
+      "biomeswevegone:palm_pressure_plate",
+      "crabbersdelight:palm_pressure_plate"
+    ],
+    "maidtweaks:unified/palm_sapling": [
+      "biomeswevegone:palm_sapling",
+      "crabbersdelight:palm_sapling"
+    ],
+    "maidtweaks:unified/palm_sign": [
+      "biomeswevegone:palm_sign",
+      "crabbersdelight:palm_sign"
+    ],
+    "maidtweaks:unified/palm_slab": [
+      "biomeswevegone:palm_slab",
+      "crabbersdelight:palm_slab"
+    ],
+    "maidtweaks:unified/palm_wood": [
+      "biomeswevegone:palm_wood",
+      "crabbersdelight:palm_wood"
+    ],
+    "maidtweaks:unified/palo_verde_log": [
+      "biomeswevegone:palo_verde_log",
+      "natures_spirit:palo_verde_log"
+    ],
+    "maidtweaks:unified/palo_verde_sapling": [
+      "biomeswevegone:palo_verde_sapling",
+      "natures_spirit:palo_verde_sapling"
+    ],
+    "maidtweaks:unified/palo_verde_wood": [
+      "biomeswevegone:palo_verde_wood",
+      "natures_spirit:palo_verde_wood"
+    ],
+    "maidtweaks:unified/pink_sandstone": [
+      "biomeswevegone:pink_sandstone",
+      "natures_spirit:pink_sandstone"
+    ],
+    "maidtweaks:unified/pink_sandstone_slab": [
+      "biomeswevegone:pink_sandstone_slab",
+      "natures_spirit:pink_sandstone_slab"
+    ],
+    "maidtweaks:unified/poisonous_potato_crate": [
+      "cratedelight:poisonous_potato_crate",
+      "frightsdelight:poisonous_potato_crate"
+    ],
+    "maidtweaks:unified/potato_crate": [
+      "cratedelight:potato_crate",
+      "farmersdelight:potato_crate"
+    ],
+    "maidtweaks:unified/raw_endermite_meat": [
+      "ends_delight:raw_ender_mite_meat",
+      "kaleidoscope_end:raw_endermite_meat"
+    ],
+    "maidtweaks:unified/red_maple_sapling": [
+      "biomeswevegone:red_maple_sapling",
+      "natures_spirit:red_maple_sapling"
+    ],
+    "maidtweaks:unified/redwood_boat": [
+      "biomeswevegone:redwood_boat",
+      "natures_spirit:redwood_boat"
+    ],
+    "maidtweaks:unified/redwood_button": [
+      "biomeswevegone:redwood_button",
+      "natures_spirit:redwood_button"
+    ],
+    "maidtweaks:unified/redwood_log": [
+      "biomeswevegone:redwood_log",
+      "natures_spirit:redwood_log"
+    ],
+    "maidtweaks:unified/redwood_planks": [
+      "biomeswevegone:redwood_planks",
+      "natures_spirit:redwood_planks"
+    ],
+    "maidtweaks:unified/redwood_pressure_plate": [
+      "biomeswevegone:redwood_pressure_plate",
+      "natures_spirit:redwood_pressure_plate"
+    ],
+    "maidtweaks:unified/redwood_sapling": [
+      "biomeswevegone:redwood_sapling",
+      "natures_spirit:redwood_sapling"
+    ],
+    "maidtweaks:unified/redwood_sign": [
+      "biomeswevegone:redwood_sign",
+      "natures_spirit:redwood_sign"
+    ],
+    "maidtweaks:unified/redwood_slab": [
+      "biomeswevegone:redwood_slab",
+      "natures_spirit:redwood_slab"
+    ],
+    "maidtweaks:unified/redwood_trapdoor": [
+      "biomeswevegone:redwood_trapdoor",
+      "natures_spirit:redwood_trapdoor"
+    ],
+    "maidtweaks:unified/redwood_wood": [
+      "biomeswevegone:redwood_wood",
+      "natures_spirit:redwood_wood"
+    ],
+    "maidtweaks:unified/roasted_coffee_beans": [
+      "coffee_delight:coffee_beans_cooked",
+      "rusticdelight:roasted_coffee_beans"
+    ],
+    "maidtweaks:unified/shrimp": [
+      "crabbersdelight:shrimp",
+      "mystias_izakaya:xia"
+    ],
+    "maidtweaks:unified/shulker_meat": [
+      "ends_delight:shulker_meat",
+      "kaleidoscope_end:shulker_shell_meat"
+    ],
+    "maidtweaks:unified/smooth_pink_sandstone": [
+      "biomeswevegone:smooth_pink_sandstone",
+      "natures_spirit:smooth_pink_sandstone"
+    ],
+    "maidtweaks:unified/stripped_palo_verde_wood": [
+      "biomeswevegone:stripped_palo_verde_wood",
+      "natures_spirit:stripped_palo_verde_wood"
+    ],
+    "maidtweaks:unified/tofu": [
+      "mystias_izakaya:dou_fu",
+      "vegandelight:tofu",
+      "youkaisfeasts:tofu"
+    ],
+    "maidtweaks:unified/wild_corn": [
+      "corn_delight:wild_corn",
+      "culturaldelights:wild_corn"
+    ],
+    "maidtweaks:unified/willow_boat": [
+      "biomeswevegone:willow_boat",
+      "natures_spirit:willow_boat"
+    ],
+    "maidtweaks:unified/willow_button": [
+      "biomeswevegone:willow_button",
+      "natures_spirit:willow_button"
+    ],
+    "maidtweaks:unified/willow_log": [
+      "biomeswevegone:willow_log",
+      "natures_spirit:willow_log"
+    ],
+    "maidtweaks:unified/willow_planks": [
+      "biomeswevegone:willow_planks",
+      "natures_spirit:willow_planks"
+    ],
+    "maidtweaks:unified/willow_pressure_plate": [
+      "biomeswevegone:willow_pressure_plate",
+      "natures_spirit:willow_pressure_plate"
+    ],
+    "maidtweaks:unified/willow_sapling": [
+      "biomeswevegone:willow_sapling",
+      "natures_spirit:willow_sapling"
+    ],
+    "maidtweaks:unified/willow_sign": [
+      "biomeswevegone:willow_sign",
+      "natures_spirit:willow_sign"
+    ],
+    "maidtweaks:unified/willow_slab": [
+      "biomeswevegone:willow_slab",
+      "natures_spirit:willow_slab"
+    ],
+    "maidtweaks:unified/willow_trapdoor": [
+      "biomeswevegone:willow_trapdoor",
+      "natures_spirit:willow_trapdoor"
+    ],
+    "maidtweaks:unified/willow_wood": [
+      "biomeswevegone:willow_wood",
+      "natures_spirit:willow_wood"
+    ]
+  },
+  "synthetic_tags": {
+    "maidtweaks:unified/coconut": [
+      "crabbersdelight:coconut",
+      "ecologics:coconut",
+      "natures_spirit:coconut"
+    ],
+    "maidtweaks:unified/crab": [
+      "crabbersdelight:crab",
+      "mystias_izakaya:pang_xie",
+      "youkaisfeasts:crab"
+    ],
+    "maidtweaks:unified/tofu": [
+      "mystias_izakaya:dou_fu",
+      "vegandelight:tofu",
+      "youkaisfeasts:tofu"
+    ],
+    "maidtweaks:unified/apple_crate": [
+      "cratedelight:apple_crate",
+      "fruitsdelight:apple_crate"
+    ],
+    "maidtweaks:unified/aspen_boat": [
+      "biomeswevegone:aspen_boat",
+      "natures_spirit:aspen_boat"
+    ],
+    "maidtweaks:unified/aspen_button": [
+      "biomeswevegone:aspen_button",
+      "natures_spirit:aspen_button"
+    ],
+    "maidtweaks:unified/aspen_log": [
+      "biomeswevegone:aspen_log",
+      "natures_spirit:aspen_log"
+    ],
+    "maidtweaks:unified/aspen_planks": [
+      "biomeswevegone:aspen_planks",
+      "natures_spirit:aspen_planks"
+    ],
+    "maidtweaks:unified/aspen_pressure_plate": [
+      "biomeswevegone:aspen_pressure_plate",
+      "natures_spirit:aspen_pressure_plate"
+    ],
+    "maidtweaks:unified/aspen_sapling": [
+      "biomeswevegone:aspen_sapling",
+      "natures_spirit:aspen_sapling"
+    ],
+    "maidtweaks:unified/aspen_sign": [
+      "biomeswevegone:aspen_sign",
+      "natures_spirit:aspen_sign"
+    ],
+    "maidtweaks:unified/aspen_slab": [
+      "biomeswevegone:aspen_slab",
+      "natures_spirit:aspen_slab"
+    ],
+    "maidtweaks:unified/aspen_trapdoor": [
+      "biomeswevegone:aspen_trapdoor",
+      "natures_spirit:aspen_trapdoor"
+    ],
+    "maidtweaks:unified/aspen_wood": [
+      "biomeswevegone:aspen_wood",
+      "natures_spirit:aspen_wood"
+    ],
+    "maidtweaks:unified/beetroot_crate": [
+      "cratedelight:beetroot_crate",
+      "farmersdelight:beetroot_crate"
+    ],
+    "maidtweaks:unified/butter": [
+      "mystias_izakaya:huang_you",
+      "youkaisfeasts:butter"
+    ],
+    "maidtweaks:unified/carrot_crate": [
+      "cratedelight:carrot_crate",
+      "farmersdelight:carrot_crate"
+    ],
+    "maidtweaks:unified/champagne": [
+      "kaleidoscope_tavern:champagne",
+      "youkaisfeasts:champagne"
+    ],
+    "maidtweaks:unified/chiseled_pink_sandstone": [
+      "biomeswevegone:chiseled_pink_sandstone",
+      "natures_spirit:chiseled_pink_sandstone"
+    ],
+    "maidtweaks:unified/clam": [
+      "crabbersdelight:clam",
+      "crittersandcompanions:clam"
+    ],
+    "maidtweaks:unified/coconut_boat": [
+      "ecologics:coconut_boat",
+      "natures_spirit:coconut_boat"
+    ],
+    "maidtweaks:unified/coconut_button": [
+      "ecologics:coconut_button",
+      "natures_spirit:coconut_button"
+    ],
+    "maidtweaks:unified/coconut_fence": [
+      "ecologics:coconut_fence",
+      "natures_spirit:coconut_fence"
+    ],
+    "maidtweaks:unified/coconut_leaves": [
+      "ecologics:coconut_leaves",
+      "natures_spirit:coconut_leaves"
+    ],
+    "maidtweaks:unified/coconut_log": [
+      "ecologics:coconut_log",
+      "natures_spirit:coconut_log"
+    ],
+    "maidtweaks:unified/coconut_planks": [
+      "ecologics:coconut_planks",
+      "natures_spirit:coconut_planks"
+    ],
+    "maidtweaks:unified/coconut_pressure_plate": [
+      "ecologics:coconut_pressure_plate",
+      "natures_spirit:coconut_pressure_plate"
+    ],
+    "maidtweaks:unified/coconut_sign": [
+      "ecologics:coconut_sign",
+      "natures_spirit:coconut_sign"
+    ],
+    "maidtweaks:unified/coconut_slab": [
+      "ecologics:coconut_slab",
+      "natures_spirit:coconut_slab"
+    ],
+    "maidtweaks:unified/coconut_stairs": [
+      "ecologics:coconut_stairs",
+      "natures_spirit:coconut_stairs"
+    ],
+    "maidtweaks:unified/coconut_trapdoor": [
+      "ecologics:coconut_trapdoor",
+      "natures_spirit:coconut_trapdoor"
+    ],
+    "maidtweaks:unified/coconut_wood": [
+      "ecologics:coconut_wood",
+      "natures_spirit:coconut_wood"
+    ],
+    "maidtweaks:unified/coffee_beans": [
+      "coffee_delight:coffee_beans",
+      "rusticdelight:coffee_beans"
+    ],
+    "maidtweaks:unified/crab_meat": [
+      "ecologics:crab_meat",
+      "youkaisfeasts:crab_meat"
+    ],
+    "maidtweaks:unified/cucumber_crate": [
+      "culturaldelights:cucumber_crate",
+      "youkaisfeasts:cucumber_crate"
+    ],
+    "maidtweaks:unified/cut_pink_sandstone": [
+      "biomeswevegone:cut_pink_sandstone",
+      "natures_spirit:cut_pink_sandstone"
+    ],
+    "maidtweaks:unified/cypress_boat": [
+      "biomeswevegone:cypress_boat",
+      "natures_spirit:cypress_boat"
+    ],
+    "maidtweaks:unified/cypress_button": [
+      "biomeswevegone:cypress_button",
+      "natures_spirit:cypress_button"
+    ],
+    "maidtweaks:unified/cypress_log": [
+      "biomeswevegone:cypress_log",
+      "natures_spirit:cypress_log"
+    ],
+    "maidtweaks:unified/cypress_planks": [
+      "biomeswevegone:cypress_planks",
+      "natures_spirit:cypress_planks"
+    ],
+    "maidtweaks:unified/cypress_pressure_plate": [
+      "biomeswevegone:cypress_pressure_plate",
+      "natures_spirit:cypress_pressure_plate"
+    ],
+    "maidtweaks:unified/cypress_sapling": [
+      "biomeswevegone:cypress_sapling",
+      "natures_spirit:cypress_sapling"
+    ],
+    "maidtweaks:unified/cypress_sign": [
+      "biomeswevegone:cypress_sign",
+      "natures_spirit:cypress_sign"
+    ],
+    "maidtweaks:unified/cypress_slab": [
+      "biomeswevegone:cypress_slab",
+      "natures_spirit:cypress_slab"
+    ],
+    "maidtweaks:unified/cypress_trapdoor": [
+      "biomeswevegone:cypress_trapdoor",
+      "natures_spirit:cypress_trapdoor"
+    ],
+    "maidtweaks:unified/cypress_wood": [
+      "biomeswevegone:cypress_wood",
+      "natures_spirit:cypress_wood"
+    ],
+    "maidtweaks:unified/dragon_egg_shell": [
+      "ends_delight:half_dragon_egg_shell",
+      "kaleidoscope_end:dragon_egg_shell"
+    ],
+    "maidtweaks:unified/fir_boat": [
+      "biomeswevegone:fir_boat",
+      "natures_spirit:fir_boat"
+    ],
+    "maidtweaks:unified/fir_button": [
+      "biomeswevegone:fir_button",
+      "natures_spirit:fir_button"
+    ],
+    "maidtweaks:unified/fir_log": [
+      "biomeswevegone:fir_log",
+      "natures_spirit:fir_log"
+    ],
+    "maidtweaks:unified/fir_planks": [
+      "biomeswevegone:fir_planks",
+      "natures_spirit:fir_planks"
+    ],
+    "maidtweaks:unified/fir_pressure_plate": [
+      "biomeswevegone:fir_pressure_plate",
+      "natures_spirit:fir_pressure_plate"
+    ],
+    "maidtweaks:unified/fir_sapling": [
+      "biomeswevegone:fir_sapling",
+      "natures_spirit:fir_sapling"
+    ],
+    "maidtweaks:unified/fir_sign": [
+      "biomeswevegone:fir_sign",
+      "natures_spirit:fir_sign"
+    ],
+    "maidtweaks:unified/fir_slab": [
+      "biomeswevegone:fir_slab",
+      "natures_spirit:fir_slab"
+    ],
+    "maidtweaks:unified/fir_trapdoor": [
+      "biomeswevegone:fir_trapdoor",
+      "natures_spirit:fir_trapdoor"
+    ],
+    "maidtweaks:unified/fir_wood": [
+      "biomeswevegone:fir_wood",
+      "natures_spirit:fir_wood"
+    ],
+    "maidtweaks:unified/flour": [
+      "kaleidoscope_cookery:flour",
+      "mystias_izakaya:mian_fen"
+    ],
+    "maidtweaks:unified/ginger_crate": [
+      "snowyspirit:ginger_crate",
+      "ubesdelight:ginger_crate"
+    ],
+    "maidtweaks:unified/hoglin_hide": [
+      "kaleidoscope_nether:hoglin_hide",
+      "mynethersdelight:hoglin_hide"
+    ],
+    "maidtweaks:unified/ironwood_log": [
+      "biomeswevegone:ironwood_log",
+      "twilightdelight:ironwood_log"
+    ],
+    "maidtweaks:unified/ironwood_sapling": [
+      "biomeswevegone:ironwood_sapling",
+      "twilightdelight:ironwood_sapling"
+    ],
+    "maidtweaks:unified/mahogany_boat": [
+      "biomeswevegone:mahogany_boat",
+      "natures_spirit:mahogany_boat"
+    ],
+    "maidtweaks:unified/mahogany_button": [
+      "biomeswevegone:mahogany_button",
+      "natures_spirit:mahogany_button"
+    ],
+    "maidtweaks:unified/mahogany_log": [
+      "biomeswevegone:mahogany_log",
+      "natures_spirit:mahogany_log"
+    ],
+    "maidtweaks:unified/mahogany_planks": [
+      "biomeswevegone:mahogany_planks",
+      "natures_spirit:mahogany_planks"
+    ],
+    "maidtweaks:unified/mahogany_pressure_plate": [
+      "biomeswevegone:mahogany_pressure_plate",
+      "natures_spirit:mahogany_pressure_plate"
+    ],
+    "maidtweaks:unified/mahogany_sapling": [
+      "biomeswevegone:mahogany_sapling",
+      "natures_spirit:mahogany_sapling"
+    ],
+    "maidtweaks:unified/mahogany_sign": [
+      "biomeswevegone:mahogany_sign",
+      "natures_spirit:mahogany_sign"
+    ],
+    "maidtweaks:unified/mahogany_slab": [
+      "biomeswevegone:mahogany_slab",
+      "natures_spirit:mahogany_slab"
+    ],
+    "maidtweaks:unified/mahogany_trapdoor": [
+      "biomeswevegone:mahogany_trapdoor",
+      "natures_spirit:mahogany_trapdoor"
+    ],
+    "maidtweaks:unified/mahogany_wood": [
+      "biomeswevegone:mahogany_wood",
+      "natures_spirit:mahogany_wood"
+    ],
+    "maidtweaks:unified/maple_boat": [
+      "biomeswevegone:maple_boat",
+      "natures_spirit:maple_boat"
+    ],
+    "maidtweaks:unified/maple_button": [
+      "biomeswevegone:maple_button",
+      "natures_spirit:maple_button"
+    ],
+    "maidtweaks:unified/maple_log": [
+      "biomeswevegone:maple_log",
+      "natures_spirit:maple_log"
+    ],
+    "maidtweaks:unified/maple_planks": [
+      "biomeswevegone:maple_planks",
+      "natures_spirit:maple_planks"
+    ],
+    "maidtweaks:unified/maple_pressure_plate": [
+      "biomeswevegone:maple_pressure_plate",
+      "natures_spirit:maple_pressure_plate"
+    ],
+    "maidtweaks:unified/maple_sign": [
+      "biomeswevegone:maple_sign",
+      "natures_spirit:maple_sign"
+    ],
+    "maidtweaks:unified/maple_slab": [
+      "biomeswevegone:maple_slab",
+      "natures_spirit:maple_slab"
+    ],
+    "maidtweaks:unified/maple_trapdoor": [
+      "biomeswevegone:maple_trapdoor",
+      "natures_spirit:maple_trapdoor"
+    ],
+    "maidtweaks:unified/maple_wood": [
+      "biomeswevegone:maple_wood",
+      "natures_spirit:maple_wood"
+    ],
+    "maidtweaks:unified/palm_boat": [
+      "biomeswevegone:palm_boat",
+      "crabbersdelight:palm_boat"
+    ],
+    "maidtweaks:unified/palm_button": [
+      "biomeswevegone:palm_button",
+      "crabbersdelight:palm_button"
+    ],
+    "maidtweaks:unified/palm_log": [
+      "biomeswevegone:palm_log",
+      "crabbersdelight:palm_log"
+    ],
+    "maidtweaks:unified/palm_planks": [
+      "biomeswevegone:palm_planks",
+      "crabbersdelight:palm_planks"
+    ],
+    "maidtweaks:unified/palm_pressure_plate": [
+      "biomeswevegone:palm_pressure_plate",
+      "crabbersdelight:palm_pressure_plate"
+    ],
+    "maidtweaks:unified/palm_sapling": [
+      "biomeswevegone:palm_sapling",
+      "crabbersdelight:palm_sapling"
+    ],
+    "maidtweaks:unified/palm_sign": [
+      "biomeswevegone:palm_sign",
+      "crabbersdelight:palm_sign"
+    ],
+    "maidtweaks:unified/palm_slab": [
+      "biomeswevegone:palm_slab",
+      "crabbersdelight:palm_slab"
+    ],
+    "maidtweaks:unified/palm_wood": [
+      "biomeswevegone:palm_wood",
+      "crabbersdelight:palm_wood"
+    ],
+    "maidtweaks:unified/palo_verde_log": [
+      "biomeswevegone:palo_verde_log",
+      "natures_spirit:palo_verde_log"
+    ],
+    "maidtweaks:unified/palo_verde_sapling": [
+      "biomeswevegone:palo_verde_sapling",
+      "natures_spirit:palo_verde_sapling"
+    ],
+    "maidtweaks:unified/palo_verde_wood": [
+      "biomeswevegone:palo_verde_wood",
+      "natures_spirit:palo_verde_wood"
+    ],
+    "maidtweaks:unified/pink_sandstone": [
+      "biomeswevegone:pink_sandstone",
+      "natures_spirit:pink_sandstone"
+    ],
+    "maidtweaks:unified/pink_sandstone_slab": [
+      "biomeswevegone:pink_sandstone_slab",
+      "natures_spirit:pink_sandstone_slab"
+    ],
+    "maidtweaks:unified/poisonous_potato_crate": [
+      "cratedelight:poisonous_potato_crate",
+      "frightsdelight:poisonous_potato_crate"
+    ],
+    "maidtweaks:unified/potato_crate": [
+      "cratedelight:potato_crate",
+      "farmersdelight:potato_crate"
+    ],
+    "maidtweaks:unified/raw_endermite_meat": [
+      "ends_delight:raw_ender_mite_meat",
+      "kaleidoscope_end:raw_endermite_meat"
+    ],
+    "maidtweaks:unified/red_maple_sapling": [
+      "biomeswevegone:red_maple_sapling",
+      "natures_spirit:red_maple_sapling"
+    ],
+    "maidtweaks:unified/redwood_boat": [
+      "biomeswevegone:redwood_boat",
+      "natures_spirit:redwood_boat"
+    ],
+    "maidtweaks:unified/redwood_button": [
+      "biomeswevegone:redwood_button",
+      "natures_spirit:redwood_button"
+    ],
+    "maidtweaks:unified/redwood_log": [
+      "biomeswevegone:redwood_log",
+      "natures_spirit:redwood_log"
+    ],
+    "maidtweaks:unified/redwood_planks": [
+      "biomeswevegone:redwood_planks",
+      "natures_spirit:redwood_planks"
+    ],
+    "maidtweaks:unified/redwood_pressure_plate": [
+      "biomeswevegone:redwood_pressure_plate",
+      "natures_spirit:redwood_pressure_plate"
+    ],
+    "maidtweaks:unified/redwood_sapling": [
+      "biomeswevegone:redwood_sapling",
+      "natures_spirit:redwood_sapling"
+    ],
+    "maidtweaks:unified/redwood_sign": [
+      "biomeswevegone:redwood_sign",
+      "natures_spirit:redwood_sign"
+    ],
+    "maidtweaks:unified/redwood_slab": [
+      "biomeswevegone:redwood_slab",
+      "natures_spirit:redwood_slab"
+    ],
+    "maidtweaks:unified/redwood_trapdoor": [
+      "biomeswevegone:redwood_trapdoor",
+      "natures_spirit:redwood_trapdoor"
+    ],
+    "maidtweaks:unified/redwood_wood": [
+      "biomeswevegone:redwood_wood",
+      "natures_spirit:redwood_wood"
+    ],
+    "maidtweaks:unified/roasted_coffee_beans": [
+      "coffee_delight:coffee_beans_cooked",
+      "rusticdelight:roasted_coffee_beans"
+    ],
+    "maidtweaks:unified/shrimp": [
+      "crabbersdelight:shrimp",
+      "mystias_izakaya:xia"
+    ],
+    "maidtweaks:unified/shulker_meat": [
+      "ends_delight:shulker_meat",
+      "kaleidoscope_end:shulker_shell_meat"
+    ],
+    "maidtweaks:unified/smooth_pink_sandstone": [
+      "biomeswevegone:smooth_pink_sandstone",
+      "natures_spirit:smooth_pink_sandstone"
+    ],
+    "maidtweaks:unified/stripped_palo_verde_wood": [
+      "biomeswevegone:stripped_palo_verde_wood",
+      "natures_spirit:stripped_palo_verde_wood"
+    ],
+    "maidtweaks:unified/wild_corn": [
+      "corn_delight:wild_corn",
+      "culturaldelights:wild_corn"
+    ],
+    "maidtweaks:unified/willow_boat": [
+      "biomeswevegone:willow_boat",
+      "natures_spirit:willow_boat"
+    ],
+    "maidtweaks:unified/willow_button": [
+      "biomeswevegone:willow_button",
+      "natures_spirit:willow_button"
+    ],
+    "maidtweaks:unified/willow_log": [
+      "biomeswevegone:willow_log",
+      "natures_spirit:willow_log"
+    ],
+    "maidtweaks:unified/willow_planks": [
+      "biomeswevegone:willow_planks",
+      "natures_spirit:willow_planks"
+    ],
+    "maidtweaks:unified/willow_pressure_plate": [
+      "biomeswevegone:willow_pressure_plate",
+      "natures_spirit:willow_pressure_plate"
+    ],
+    "maidtweaks:unified/willow_sapling": [
+      "biomeswevegone:willow_sapling",
+      "natures_spirit:willow_sapling"
+    ],
+    "maidtweaks:unified/willow_sign": [
+      "biomeswevegone:willow_sign",
+      "natures_spirit:willow_sign"
+    ],
+    "maidtweaks:unified/willow_slab": [
+      "biomeswevegone:willow_slab",
+      "natures_spirit:willow_slab"
+    ],
+    "maidtweaks:unified/willow_trapdoor": [
+      "biomeswevegone:willow_trapdoor",
+      "natures_spirit:willow_trapdoor"
+    ],
+    "maidtweaks:unified/willow_wood": [
+      "biomeswevegone:willow_wood",
+      "natures_spirit:willow_wood"
+    ]
+  },
+  "modifier_groups": 177,
+  "modifier_count": 384,
+  "validation_ids": 381,
+  "jar": "dist/maidtweaks-unification-2.0.0.jar",
+  "jar_bytes": 106888,
+  "jar_sha256": "9139d28081658c5f3c3c717a8b29629a5a36ff90e79770a7e0270a6c90aaa753"
+}

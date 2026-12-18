@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:coconut_pressure_plate",
+      "alternative": {
+        "item": "natures_spirit:coconut_pressure_plate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:coconut_pressure_plate",
+      "alternative": {
+        "item": "ecologics:coconut_pressure_plate"
+      }
+    }
+  ]
+}

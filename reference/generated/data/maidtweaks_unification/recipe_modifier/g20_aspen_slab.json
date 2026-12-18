@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:aspen_slab",
+      "alternative": {
+        "item": "natures_spirit:aspen_slab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:aspen_slab",
+      "alternative": {
+        "item": "biomeswevegone:aspen_slab"
+      }
+    }
+  ]
+}

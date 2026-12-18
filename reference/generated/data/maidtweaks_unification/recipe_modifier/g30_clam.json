@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:clam",
+      "alternative": {
+        "item": "crittersandcompanions:clam"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crittersandcompanions:clam",
+      "alternative": {
+        "item": "crabbersdelight:clam"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:mahogany_pressure_plate",
+      "alternative": {
+        "item": "natures_spirit:mahogany_pressure_plate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:mahogany_pressure_plate",
+      "alternative": {
+        "item": "biomeswevegone:mahogany_pressure_plate"
+      }
+    }
+  ]
+}

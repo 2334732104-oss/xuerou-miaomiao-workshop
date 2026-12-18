@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:redwood_slab",
+      "alternative": {
+        "item": "natures_spirit:redwood_slab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:redwood_slab",
+      "alternative": {
+        "item": "biomeswevegone:redwood_slab"
+      }
+    }
+  ]
+}

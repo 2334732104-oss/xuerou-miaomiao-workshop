@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:aspen_trapdoor",
+      "alternative": {
+        "item": "natures_spirit:aspen_trapdoor"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:aspen_trapdoor",
+      "alternative": {
+        "item": "biomeswevegone:aspen_trapdoor"
+      }
+    }
+  ]
+}

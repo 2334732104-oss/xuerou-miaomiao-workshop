@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:squid",
+      "alternative": {
+        "item": "minersdelight:squid"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "minersdelight:squid",
+      "alternative": {
+        "item": "culturaldelights:squid"
+      }
+    }
+  ]
+}

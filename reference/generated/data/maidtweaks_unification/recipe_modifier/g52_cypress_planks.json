@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:cypress_planks",
+      "alternative": {
+        "item": "natures_spirit:cypress_planks"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:cypress_planks",
+      "alternative": {
+        "item": "biomeswevegone:cypress_planks"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "cratedelight:poisonous_potato_crate",
+      "alternative": {
+        "item": "frightsdelight:poisonous_potato_crate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "frightsdelight:poisonous_potato_crate",
+      "alternative": {
+        "item": "cratedelight:poisonous_potato_crate"
+      }
+    }
+  ]
+}

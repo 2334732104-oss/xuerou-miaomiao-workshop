@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:palm_planks",
+      "alternative": {
+        "item": "crabbersdelight:palm_planks"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:palm_planks",
+      "alternative": {
+        "item": "biomeswevegone:palm_planks"
+      }
+    }
+  ]
+}

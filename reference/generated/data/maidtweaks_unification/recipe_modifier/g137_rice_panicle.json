@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:rice_panicle",
+      "alternative": {
+        "item": "kaleidoscope_cookery:rice_panicle"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_cookery:rice_panicle",
+      "alternative": {
+        "item": "farmersdelight:rice_panicle"
+      }
+    }
+  ]
+}

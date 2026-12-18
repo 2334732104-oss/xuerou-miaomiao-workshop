@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:crab_meat",
+      "alternative": {
+        "item": "youkaisfeasts:crab_meat"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:crab_meat",
+      "alternative": {
+        "item": "ecologics:crab_meat"
+      }
+    }
+  ]
+}

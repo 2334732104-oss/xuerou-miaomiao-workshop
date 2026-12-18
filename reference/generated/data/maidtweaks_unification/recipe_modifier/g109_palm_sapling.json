@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:palm_sapling",
+      "alternative": {
+        "item": "crabbersdelight:palm_sapling"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:palm_sapling",
+      "alternative": {
+        "item": "biomeswevegone:palm_sapling"
+      }
+    }
+  ]
+}

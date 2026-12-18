@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:maple_fence",
+      "alternative": {
+        "item": "natures_spirit:maple_fence"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:maple_fence",
+      "alternative": {
+        "item": "biomeswevegone:maple_fence"
+      }
+    }
+  ]
+}

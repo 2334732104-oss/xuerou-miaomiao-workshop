@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:fir_sapling",
+      "alternative": {
+        "item": "natures_spirit:fir_sapling"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:fir_sapling",
+      "alternative": {
+        "item": "biomeswevegone:fir_sapling"
+      }
+    }
+  ]
+}

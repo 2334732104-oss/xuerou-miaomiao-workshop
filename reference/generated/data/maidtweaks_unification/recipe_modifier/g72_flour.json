@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_cookery:flour",
+      "alternative": {
+        "item": "mystias_izakaya:mian_fen"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:mian_fen",
+      "alternative": {
+        "item": "kaleidoscope_cookery:flour"
+      }
+    }
+  ]
+}

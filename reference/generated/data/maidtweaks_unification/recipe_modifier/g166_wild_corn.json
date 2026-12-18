@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "corn_delight:wild_corn",
+      "alternative": {
+        "item": "culturaldelights:wild_corn"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:wild_corn",
+      "alternative": {
+        "item": "corn_delight:wild_corn"
+      }
+    }
+  ]
+}

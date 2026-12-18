@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:aspen_wood",
+      "alternative": {
+        "item": "natures_spirit:aspen_wood"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:aspen_wood",
+      "alternative": {
+        "item": "biomeswevegone:aspen_wood"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:aspen_sapling",
+      "alternative": {
+        "item": "natures_spirit:aspen_sapling"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:aspen_sapling",
+      "alternative": {
+        "item": "biomeswevegone:aspen_sapling"
+      }
+    }
+  ]
+}

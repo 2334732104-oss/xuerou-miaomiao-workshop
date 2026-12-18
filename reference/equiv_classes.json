@@ -1,0 +1,7552 @@
+{
+  "classes": [
+    {
+      "name": "Gingerbread Cookie",
+      "slug": "gingerbread_cookie",
+      "form": "item",
+      "namespaces": [
+        "festive_delight",
+        "snowyspirit"
+      ],
+      "members": [
+        "festive_delight:gingerbread_cookie_flake",
+        "festive_delight:gingerbread_cookie_sword",
+        "festive_delight:gingerbread_man",
+        "festive_delight:gingerbread_man_creeper",
+        "festive_delight:sus_bread",
+        "snowyspirit:gingerbread_cookie"
+      ],
+      "usable_members": [
+        "festive_delight:gingerbread_cookie_flake",
+        "festive_delight:gingerbread_cookie_sword",
+        "festive_delight:gingerbread_man",
+        "festive_delight:gingerbread_man_creeper"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/cookie",
+          "covered": 1,
+          "total": 6,
+          "missing": [
+            "festive_delight:gingerbread_cookie_flake",
+            "festive_delight:gingerbread_cookie_sword",
+            "festive_delight:gingerbread_man",
+            "festive_delight:gingerbread_man_creeper",
+            "festive_delight:sus_bread"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.17,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/candy",
+          "covered": 1,
+          "total": 6,
+          "missing": [
+            "festive_delight:gingerbread_cookie_flake",
+            "festive_delight:gingerbread_cookie_sword",
+            "festive_delight:gingerbread_man",
+            "festive_delight:gingerbread_man_creeper",
+            "festive_delight:sus_bread"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.17,
+          "selected": false
+        }
+      ],
+      "selected_tags": [
+        "c:foods/cookie"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Rope",
+      "slug": "rope",
+      "form": "item",
+      "namespaces": [
+        "beautify",
+        "farmersdelight",
+        "supplementaries",
+        "twilightforest"
+      ],
+      "members": [
+        "beautify:rope",
+        "farmersdelight:rope",
+        "supplementaries:rope",
+        "twilightforest:rope"
+      ],
+      "usable_members": [
+        "beautify:rope",
+        "farmersdelight:rope",
+        "supplementaries:rope",
+        "twilightforest:rope"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:ropes",
+          "covered": 3,
+          "total": 4,
+          "missing": [
+            "beautify:rope"
+          ],
+          "exact": true,
+          "head_match": true,
+          "ratio": 0.75,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:ropes"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut",
+      "slug": "coconut",
+      "form": "item",
+      "namespaces": [
+        "crabbersdelight",
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "crabbersdelight:coconut",
+        "ecologics:coconut",
+        "natures_spirit:coconut"
+      ],
+      "usable_members": [
+        "crabbersdelight:coconut",
+        "natures_spirit:coconut"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut",
+      "modifier_group": true
+    },
+    {
+      "name": "Crab",
+      "slug": "crab",
+      "form": "item",
+      "namespaces": [
+        "crabbersdelight",
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "crabbersdelight:crab",
+        "mystias_izakaya:pang_xie",
+        "youkaisfeasts:crab"
+      ],
+      "usable_members": [
+        "crabbersdelight:crab",
+        "mystias_izakaya:pang_xie",
+        "youkaisfeasts:crab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/crab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/crab",
+      "modifier_group": true
+    },
+    {
+      "name": "Cucumber",
+      "slug": "cucumber",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "culturaldelights:cucumber",
+        "mystias_izakaya:huang_gua",
+        "youkaisfeasts:cucumber"
+      ],
+      "usable_members": [
+        "culturaldelights:cucumber",
+        "mystias_izakaya:huang_gua",
+        "youkaisfeasts:cucumber"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/vegetable",
+          "covered": 2,
+          "total": 3,
+          "missing": [
+            "mystias_izakaya:huang_gua"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.67,
+          "selected": true
+        },
+        {
+          "tag": "c:crops/cucumber",
+          "covered": 2,
+          "total": 3,
+          "missing": [
+            "mystias_izakaya:huang_gua"
+          ],
+          "exact": true,
+          "head_match": true,
+          "ratio": 0.67,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/vegetable",
+        "c:crops/cucumber"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Fried Egg",
+      "slug": "fried_egg",
+      "form": "item",
+      "namespaces": [
+        "cuisinedelight",
+        "farmersdelight",
+        "kaleidoscope_cookery"
+      ],
+      "members": [
+        "cuisinedelight:fried_egg",
+        "farmersdelight:fried_egg",
+        "kaleidoscope_cookery:fried_egg"
+      ],
+      "usable_members": [
+        "farmersdelight:fried_egg",
+        "kaleidoscope_cookery:fried_egg"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/cooked_egg",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "cuisinedelight:fried_egg",
+            "kaleidoscope_cookery:fried_egg"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.33,
+          "selected": true
+        },
+        {
+          "tag": "c:cooked_eggs",
+          "covered": 2,
+          "total": 3,
+          "missing": [
+            "cuisinedelight:fried_egg"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.67,
+          "selected": true
+        },
+        {
+          "tag": "forge:cooked_eggs",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "cuisinedelight:fried_egg",
+            "kaleidoscope_cookery:fried_egg"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.33,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/cooked_egg",
+        "c:cooked_eggs",
+        "forge:cooked_eggs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Ginger",
+      "slug": "ginger",
+      "form": "item",
+      "namespaces": [
+        "snowyspirit",
+        "ubesdelight"
+      ],
+      "members": [
+        "snowyspirit:ginger",
+        "ubesdelight:ginger"
+      ],
+      "usable_members": [
+        "snowyspirit:ginger",
+        "ubesdelight:ginger"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/vegetable",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        },
+        {
+          "tag": "c:crops/ginger",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": true,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/vegetable",
+        "c:crops/ginger"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Iron Knife",
+      "slug": "iron_knife",
+      "form": "tool",
+      "namespaces": [
+        "farmersdelight",
+        "mystias_izakaya",
+        "weaponmod"
+      ],
+      "members": [
+        "farmersdelight:iron_knife",
+        "mystias_izakaya:iron_knife",
+        "weaponmod:knife.iron"
+      ],
+      "usable_members": [
+        "farmersdelight:iron_knife",
+        "mystias_izakaya:iron_knife",
+        "weaponmod:knife.iron"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:tools/knife",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "mystias_izakaya:iron_knife",
+            "weaponmod:knife.iron"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.33,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:tools/knife"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Lemon",
+      "slug": "lemon",
+      "form": "item",
+      "namespaces": [
+        "fruitsdelight",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "fruitsdelight:lemon",
+        "mystias_izakaya:ning_meng"
+      ],
+      "usable_members": [
+        "fruitsdelight:lemon",
+        "mystias_izakaya:ning_meng"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/fruit",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:ning_meng"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/fruit"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Mapo Tofu",
+      "slug": "mapo_tofu",
+      "form": "item",
+      "namespaces": [
+        "kaleidoscope_nether",
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "kaleidoscope_nether:mapo_tofu",
+        "mystias_izakaya:ma_po_dou_fu",
+        "youkaisfeasts:mapo_tofu"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Seafood Miso Soup",
+      "slug": "seafood_miso_soup",
+      "form": "item",
+      "namespaces": [
+        "kaleidoscope_cookery",
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "kaleidoscope_cookery:seafood_miso_soup",
+        "mystias_izakaya:hai_xian_wei_cheng_tang",
+        "youkaisfeasts:seafood_miso_soup"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Tofu",
+      "slug": "tofu",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "vegandelight",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:dou_fu",
+        "vegandelight:tofu",
+        "youkaisfeasts:tofu"
+      ],
+      "usable_members": [
+        "mystias_izakaya:dou_fu",
+        "vegandelight:tofu",
+        "youkaisfeasts:tofu"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/tofu"
+      ],
+      "synthetic_tag": "maidtweaks:unified/tofu",
+      "modifier_group": true
+    },
+    {
+      "name": "Tomato",
+      "slug": "tomato",
+      "form": "item",
+      "namespaces": [
+        "farmersdelight",
+        "kaleidoscope_cookery",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "farmersdelight:tomato",
+        "kaleidoscope_cookery:tomato",
+        "mystias_izakaya:xi_hong_shi"
+      ],
+      "usable_members": [
+        "farmersdelight:tomato",
+        "kaleidoscope_cookery:tomato",
+        "mystias_izakaya:xi_hong_shi"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/vegetable",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "kaleidoscope_cookery:tomato",
+            "mystias_izakaya:xi_hong_shi"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.33,
+          "selected": false
+        },
+        {
+          "tag": "c:foods/vegetables",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "kaleidoscope_cookery:tomato",
+            "mystias_izakaya:xi_hong_shi"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.33,
+          "selected": false
+        },
+        {
+          "tag": "c:salad_ingredients",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "kaleidoscope_cookery:tomato",
+            "mystias_izakaya:xi_hong_shi"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.33,
+          "selected": false
+        },
+        {
+          "tag": "forge:salad_ingredients",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "kaleidoscope_cookery:tomato",
+            "mystias_izakaya:xi_hong_shi"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.33,
+          "selected": false
+        },
+        {
+          "tag": "forge:vegetables",
+          "covered": 1,
+          "total": 3,
+          "missing": [
+            "kaleidoscope_cookery:tomato",
+            "mystias_izakaya:xi_hong_shi"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.33,
+          "selected": false
+        },
+        {
+          "tag": "c:crops/tomato",
+          "covered": 2,
+          "total": 3,
+          "missing": [
+            "mystias_izakaya:xi_hong_shi"
+          ],
+          "exact": true,
+          "head_match": true,
+          "ratio": 0.67,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:crops/tomato"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Apple Crate",
+      "slug": "apple_crate",
+      "form": "item",
+      "namespaces": [
+        "cratedelight",
+        "fruitsdelight"
+      ],
+      "members": [
+        "cratedelight:apple_crate",
+        "fruitsdelight:apple_crate"
+      ],
+      "usable_members": [
+        "cratedelight:apple_crate",
+        "fruitsdelight:apple_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/apple_crate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/apple_crate",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Boat",
+      "slug": "aspen_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_boat",
+        "natures_spirit:aspen_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_boat",
+        "natures_spirit:aspen_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Boat with Chest",
+      "slug": "aspen_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_chest_boat",
+        "natures_spirit:aspen_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:aspen_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Aspen Button",
+      "slug": "aspen_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_button",
+        "natures_spirit:aspen_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_button",
+        "natures_spirit:aspen_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Door",
+      "slug": "aspen_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_door",
+        "natures_spirit:aspen_door"
+      ],
+      "usable_members": [
+        "natures_spirit:aspen_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Aspen Fence",
+      "slug": "aspen_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_fence",
+        "natures_spirit:aspen_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_fence",
+        "natures_spirit:aspen_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:aspen_fence"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Fence Gate",
+      "slug": "aspen_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_fence_gate",
+        "natures_spirit:aspen_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:aspen_fence_gate"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:aspen_fence_gate"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Aspen Hanging Sign",
+      "slug": "aspen_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_hanging_sign",
+        "natures_spirit:aspen_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:aspen_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Aspen Log",
+      "slug": "aspen_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_log",
+        "natures_spirit:aspen_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_log",
+        "natures_spirit:aspen_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Planks",
+      "slug": "aspen_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_planks",
+        "natures_spirit:aspen_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_planks",
+        "natures_spirit:aspen_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Pressure Plate",
+      "slug": "aspen_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_pressure_plate",
+        "natures_spirit:aspen_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_pressure_plate",
+        "natures_spirit:aspen_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Sapling",
+      "slug": "aspen_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_sapling",
+        "natures_spirit:aspen_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_sapling",
+        "natures_spirit:aspen_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Sign",
+      "slug": "aspen_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_sign",
+        "natures_spirit:aspen_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_sign",
+        "natures_spirit:aspen_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Slab",
+      "slug": "aspen_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_slab",
+        "natures_spirit:aspen_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_slab",
+        "natures_spirit:aspen_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Trapdoor",
+      "slug": "aspen_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_trapdoor",
+        "natures_spirit:aspen_trapdoor"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_trapdoor",
+        "natures_spirit:aspen_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Aspen Wood",
+      "slug": "aspen_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:aspen_wood",
+        "natures_spirit:aspen_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:aspen_wood",
+        "natures_spirit:aspen_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/aspen_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/aspen_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Baked Sweet Potato",
+      "slug": "baked_sweet_potato",
+      "form": "item",
+      "namespaces": [
+        "expandeddelight",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "expandeddelight:baked_sweet_potato",
+        "mystias_izakaya:kao_di_gua"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Beef",
+      "slug": "beef",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "yuushya"
+      ],
+      "members": [
+        "mystias_izakaya:niu_rou",
+        "yuushya:beef"
+      ],
+      "usable_members": [
+        "mystias_izakaya:niu_rou"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Beetroot Crate",
+      "slug": "beetroot_crate",
+      "form": "item",
+      "namespaces": [
+        "cratedelight",
+        "farmersdelight"
+      ],
+      "members": [
+        "cratedelight:beetroot_crate",
+        "farmersdelight:beetroot_crate"
+      ],
+      "usable_members": [
+        "cratedelight:beetroot_crate",
+        "farmersdelight:beetroot_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/beetroot_crate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/beetroot_crate",
+      "modifier_group": true
+    },
+    {
+      "name": "Blueberry",
+      "slug": "blueberry",
+      "form": "item",
+      "namespaces": [
+        "fruitsdelight",
+        "twilightforest"
+      ],
+      "members": [
+        "fruitsdelight:blueberry",
+        "twilightforest:blueberry"
+      ],
+      "usable_members": [
+        "fruitsdelight:blueberry",
+        "twilightforest:blueberry"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/fruit",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/berry",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/fruit",
+        "c:foods/berry"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Blueberry Bush",
+      "slug": "blueberry_bush",
+      "form": "plant",
+      "namespaces": [
+        "fruitsdelight",
+        "twilightforest"
+      ],
+      "members": [
+        "fruitsdelight:blueberry_bush",
+        "twilightforest:blueberry_bush"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Blueberry Crate",
+      "slug": "blueberry_crate",
+      "form": "item",
+      "namespaces": [
+        "cratedelight",
+        "fruitsdelight"
+      ],
+      "members": [
+        "cratedelight:blueberry_crate",
+        "fruitsdelight:blueberry_crate"
+      ],
+      "usable_members": [
+        "fruitsdelight:blueberry_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Butter",
+      "slug": "butter",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:huang_you",
+        "youkaisfeasts:butter"
+      ],
+      "usable_members": [
+        "mystias_izakaya:huang_you",
+        "youkaisfeasts:butter"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/butter"
+      ],
+      "synthetic_tag": "maidtweaks:unified/butter",
+      "modifier_group": true
+    },
+    {
+      "name": "Calamari Roll",
+      "slug": "calamari_roll",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "rusticdelight"
+      ],
+      "members": [
+        "culturaldelights:calamari_roll",
+        "rusticdelight:calamari_roll"
+      ],
+      "usable_members": [
+        "rusticdelight:calamari_roll"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Candy Cane",
+      "slug": "candy_cane",
+      "form": "item",
+      "namespaces": [
+        "aether",
+        "snowyspirit"
+      ],
+      "members": [
+        "aether:candy_cane",
+        "snowyspirit:candy_cane"
+      ],
+      "usable_members": [
+        "aether:candy_cane",
+        "snowyspirit:candy_cane"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/candy",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/candy"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Carrot Crate",
+      "slug": "carrot_crate",
+      "form": "item",
+      "namespaces": [
+        "cratedelight",
+        "farmersdelight"
+      ],
+      "members": [
+        "cratedelight:carrot_crate",
+        "farmersdelight:carrot_crate"
+      ],
+      "usable_members": [
+        "cratedelight:carrot_crate",
+        "farmersdelight:carrot_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/carrot_crate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/carrot_crate",
+      "modifier_group": true
+    },
+    {
+      "name": "Champagne",
+      "slug": "champagne",
+      "form": "item",
+      "namespaces": [
+        "kaleidoscope_tavern",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "kaleidoscope_tavern:champagne",
+        "youkaisfeasts:champagne"
+      ],
+      "usable_members": [
+        "kaleidoscope_tavern:champagne",
+        "youkaisfeasts:champagne"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/champagne"
+      ],
+      "synthetic_tag": "maidtweaks:unified/champagne",
+      "modifier_group": true
+    },
+    {
+      "name": "Chiseled Pink Sandstone",
+      "slug": "chiseled_pink_sandstone",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:chiseled_pink_sandstone",
+        "natures_spirit:chiseled_pink_sandstone"
+      ],
+      "usable_members": [
+        "biomeswevegone:chiseled_pink_sandstone",
+        "natures_spirit:chiseled_pink_sandstone"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/chiseled_pink_sandstone"
+      ],
+      "synthetic_tag": "maidtweaks:unified/chiseled_pink_sandstone",
+      "modifier_group": true
+    },
+    {
+      "name": "Chorus Flower Tea",
+      "slug": "chorus_flower_tea",
+      "form": "item",
+      "namespaces": [
+        "ends_delight",
+        "kaleidoscope_end"
+      ],
+      "members": [
+        "ends_delight:chorus_flower_tea",
+        "kaleidoscope_end:chorus_flower_tea"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Clam",
+      "slug": "clam",
+      "form": "item",
+      "namespaces": [
+        "crabbersdelight",
+        "crittersandcompanions"
+      ],
+      "members": [
+        "crabbersdelight:clam",
+        "crittersandcompanions:clam"
+      ],
+      "usable_members": [
+        "crabbersdelight:clam",
+        "crittersandcompanions:clam"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/clam"
+      ],
+      "synthetic_tag": "maidtweaks:unified/clam",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Boat",
+      "slug": "coconut_boat",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_boat",
+        "natures_spirit:coconut_boat"
+      ],
+      "usable_members": [
+        "ecologics:coconut_boat",
+        "natures_spirit:coconut_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Boat with Chest",
+      "slug": "coconut_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_chest_boat",
+        "natures_spirit:coconut_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:coconut_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Coconut Button",
+      "slug": "coconut_button",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_button",
+        "natures_spirit:coconut_button"
+      ],
+      "usable_members": [
+        "ecologics:coconut_button",
+        "natures_spirit:coconut_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Door",
+      "slug": "coconut_door",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_door",
+        "natures_spirit:coconut_door"
+      ],
+      "usable_members": [
+        "natures_spirit:coconut_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Coconut Fence",
+      "slug": "coconut_fence",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_fence",
+        "natures_spirit:coconut_fence"
+      ],
+      "usable_members": [
+        "ecologics:coconut_fence",
+        "natures_spirit:coconut_fence"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_fence"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_fence",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Fence Gate",
+      "slug": "coconut_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_fence_gate",
+        "natures_spirit:coconut_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:coconut_fence_gate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Coconut Hanging Sign",
+      "slug": "coconut_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_hanging_sign",
+        "natures_spirit:coconut_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:coconut_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Coconut Leaves",
+      "slug": "coconut_leaves",
+      "form": "item",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_leaves",
+        "natures_spirit:coconut_leaves"
+      ],
+      "usable_members": [
+        "ecologics:coconut_leaves",
+        "natures_spirit:coconut_leaves"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_leaves"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_leaves",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Log",
+      "slug": "coconut_log",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_log",
+        "natures_spirit:coconut_log"
+      ],
+      "usable_members": [
+        "ecologics:coconut_log",
+        "natures_spirit:coconut_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Planks",
+      "slug": "coconut_planks",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_planks",
+        "natures_spirit:coconut_planks"
+      ],
+      "usable_members": [
+        "ecologics:coconut_planks",
+        "natures_spirit:coconut_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Pressure Plate",
+      "slug": "coconut_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_pressure_plate",
+        "natures_spirit:coconut_pressure_plate"
+      ],
+      "usable_members": [
+        "ecologics:coconut_pressure_plate",
+        "natures_spirit:coconut_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Sign",
+      "slug": "coconut_sign",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_sign",
+        "natures_spirit:coconut_sign"
+      ],
+      "usable_members": [
+        "ecologics:coconut_sign",
+        "natures_spirit:coconut_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Slab",
+      "slug": "coconut_slab",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_slab",
+        "natures_spirit:coconut_slab"
+      ],
+      "usable_members": [
+        "ecologics:coconut_slab",
+        "natures_spirit:coconut_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Stairs",
+      "slug": "coconut_stairs",
+      "form": "item",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_stairs",
+        "natures_spirit:coconut_stairs"
+      ],
+      "usable_members": [
+        "ecologics:coconut_stairs",
+        "natures_spirit:coconut_stairs"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_stairs"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_stairs",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Trapdoor",
+      "slug": "coconut_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_trapdoor",
+        "natures_spirit:coconut_trapdoor"
+      ],
+      "usable_members": [
+        "ecologics:coconut_trapdoor",
+        "natures_spirit:coconut_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Coconut Wood",
+      "slug": "coconut_wood",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:coconut_wood",
+        "natures_spirit:coconut_wood"
+      ],
+      "usable_members": [
+        "ecologics:coconut_wood",
+        "natures_spirit:coconut_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coconut_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coconut_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Coffee",
+      "slug": "coffee",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "rusticdelight"
+      ],
+      "members": [
+        "mystias_izakaya:ka_pei",
+        "rusticdelight:coffee"
+      ],
+      "usable_members": [
+        "rusticdelight:coffee"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Coffee Beans",
+      "slug": "coffee_beans",
+      "form": "item",
+      "namespaces": [
+        "coffee_delight",
+        "rusticdelight"
+      ],
+      "members": [
+        "coffee_delight:coffee_beans",
+        "rusticdelight:coffee_beans"
+      ],
+      "usable_members": [
+        "coffee_delight:coffee_beans",
+        "rusticdelight:coffee_beans"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/coffee_beans"
+      ],
+      "synthetic_tag": "maidtweaks:unified/coffee_beans",
+      "modifier_group": true
+    },
+    {
+      "name": "Cooked Calamari",
+      "slug": "cooked_calamari",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "rusticdelight"
+      ],
+      "members": [
+        "culturaldelights:cooked_calamari",
+        "rusticdelight:cooked_calamari"
+      ],
+      "usable_members": [
+        "rusticdelight:cooked_calamari"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/cooked_squid",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "culturaldelights:cooked_calamari"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/cooked_squid"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cooked Rice",
+      "slug": "cooked_rice",
+      "form": "item",
+      "namespaces": [
+        "farmersdelight",
+        "kaleidoscope_cookery"
+      ],
+      "members": [
+        "farmersdelight:cooked_rice",
+        "kaleidoscope_cookery:cooked_rice"
+      ],
+      "usable_members": [
+        "farmersdelight:cooked_rice",
+        "kaleidoscope_cookery:cooked_rice"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/cooked_rice",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": true,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/cooked_rice"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Crab Claw",
+      "slug": "crab_claw",
+      "form": "item",
+      "namespaces": [
+        "crabbersdelight",
+        "ecologics"
+      ],
+      "members": [
+        "crabbersdelight:crab_claw",
+        "ecologics:crab_claw"
+      ],
+      "usable_members": [
+        "ecologics:crab_claw"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Crab Meat",
+      "slug": "crab_meat",
+      "form": "item",
+      "namespaces": [
+        "ecologics",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "ecologics:crab_meat",
+        "youkaisfeasts:crab_meat"
+      ],
+      "usable_members": [
+        "ecologics:crab_meat",
+        "youkaisfeasts:crab_meat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/crab_meat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/crab_meat",
+      "modifier_group": true
+    },
+    {
+      "name": "Cracked Mud Brick Slab",
+      "slug": "cracked_mud_brick_slab",
+      "form": "woodset",
+      "namespaces": [
+        "betterarcheology",
+        "immortalers_delight"
+      ],
+      "members": [
+        "betterarcheology:cracked_mud_brick_slab",
+        "immortalers_delight:cracked_mud_brick_slab"
+      ],
+      "usable_members": [
+        "immortalers_delight:cracked_mud_brick_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Creamed Corn",
+      "slug": "creamed_corn",
+      "form": "item",
+      "namespaces": [
+        "corn_delight",
+        "culturaldelights"
+      ],
+      "members": [
+        "corn_delight:creamed_corn",
+        "culturaldelights:creamed_corn"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cucumber Crate",
+      "slug": "cucumber_crate",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "culturaldelights:cucumber_crate",
+        "youkaisfeasts:cucumber_crate"
+      ],
+      "usable_members": [
+        "culturaldelights:cucumber_crate",
+        "youkaisfeasts:cucumber_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cucumber_crate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cucumber_crate",
+      "modifier_group": true
+    },
+    {
+      "name": "Cucumber Seeds",
+      "slug": "cucumber_seeds",
+      "form": "plant",
+      "namespaces": [
+        "culturaldelights",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "culturaldelights:cucumber_seeds",
+        "youkaisfeasts:cucumber_seeds"
+      ],
+      "usable_members": [
+        "youkaisfeasts:cucumber_seeds"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cut Pink Sandstone",
+      "slug": "cut_pink_sandstone",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cut_pink_sandstone",
+        "natures_spirit:cut_pink_sandstone"
+      ],
+      "usable_members": [
+        "biomeswevegone:cut_pink_sandstone",
+        "natures_spirit:cut_pink_sandstone"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cut_pink_sandstone"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cut_pink_sandstone",
+      "modifier_group": true
+    },
+    {
+      "name": "Cut Pink Sandstone Slab",
+      "slug": "cut_pink_sandstone_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cut_pink_sandstone_slab",
+        "natures_spirit:cut_pink_sandstone_slab"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cypress Boat",
+      "slug": "cypress_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_boat",
+        "natures_spirit:cypress_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_boat",
+        "natures_spirit:cypress_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Boat with Chest",
+      "slug": "cypress_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_chest_boat",
+        "natures_spirit:cypress_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:cypress_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cypress Button",
+      "slug": "cypress_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_button",
+        "natures_spirit:cypress_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_button",
+        "natures_spirit:cypress_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Door",
+      "slug": "cypress_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_door",
+        "natures_spirit:cypress_door"
+      ],
+      "usable_members": [
+        "natures_spirit:cypress_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cypress Fence",
+      "slug": "cypress_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_fence",
+        "natures_spirit:cypress_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_fence",
+        "natures_spirit:cypress_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:cypress_fence"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Fence Gate",
+      "slug": "cypress_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_fence_gate",
+        "natures_spirit:cypress_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:cypress_fence_gate"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:cypress_fence_gate"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cypress Hanging Sign",
+      "slug": "cypress_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_hanging_sign",
+        "natures_spirit:cypress_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:cypress_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Cypress Log",
+      "slug": "cypress_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_log",
+        "natures_spirit:cypress_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_log",
+        "natures_spirit:cypress_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Planks",
+      "slug": "cypress_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_planks",
+        "natures_spirit:cypress_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_planks",
+        "natures_spirit:cypress_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Pressure Plate",
+      "slug": "cypress_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_pressure_plate",
+        "natures_spirit:cypress_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_pressure_plate",
+        "natures_spirit:cypress_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Sapling",
+      "slug": "cypress_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_sapling",
+        "natures_spirit:cypress_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_sapling",
+        "natures_spirit:cypress_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Sign",
+      "slug": "cypress_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_sign",
+        "natures_spirit:cypress_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_sign",
+        "natures_spirit:cypress_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Slab",
+      "slug": "cypress_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_slab",
+        "natures_spirit:cypress_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_slab",
+        "natures_spirit:cypress_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Trapdoor",
+      "slug": "cypress_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_trapdoor",
+        "natures_spirit:cypress_trapdoor"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_trapdoor",
+        "natures_spirit:cypress_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Cypress Wood",
+      "slug": "cypress_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:cypress_wood",
+        "natures_spirit:cypress_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:cypress_wood",
+        "natures_spirit:cypress_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/cypress_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/cypress_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Dense Fuel",
+      "slug": "dense_fuel",
+      "form": "item",
+      "namespaces": [
+        "densefuel",
+        "more_engines"
+      ],
+      "members": [
+        "densefuel:dense_fuel",
+        "more_engines:dense_fuel"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Diamond Knife",
+      "slug": "diamond_knife",
+      "form": "tool",
+      "namespaces": [
+        "farmersdelight",
+        "weaponmod"
+      ],
+      "members": [
+        "farmersdelight:diamond_knife",
+        "weaponmod:knife.diamond"
+      ],
+      "usable_members": [
+        "farmersdelight:diamond_knife",
+        "weaponmod:knife.diamond"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:tools/knife",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "weaponmod:knife.diamond"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:tools/knife"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Dragon Egg Shell",
+      "slug": "dragon_egg_shell",
+      "form": "item",
+      "namespaces": [
+        "ends_delight",
+        "kaleidoscope_end"
+      ],
+      "members": [
+        "ends_delight:half_dragon_egg_shell",
+        "kaleidoscope_end:dragon_egg_shell"
+      ],
+      "usable_members": [
+        "ends_delight:half_dragon_egg_shell",
+        "kaleidoscope_end:dragon_egg_shell"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/dragon_egg_shell"
+      ],
+      "synthetic_tag": "maidtweaks:unified/dragon_egg_shell",
+      "modifier_group": true
+    },
+    {
+      "name": "Dragon Tooth Knife",
+      "slug": "dragon_tooth_knife",
+      "form": "tool",
+      "namespaces": [
+        "ends_delight",
+        "kaleidoscope_end"
+      ],
+      "members": [
+        "ends_delight:dragon_tooth_knife",
+        "kaleidoscope_end:dragon_tooth_knife"
+      ],
+      "usable_members": [],
+      "candidate_tags": [
+        {
+          "tag": "c:tools/knife",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "kaleidoscope_end:dragon_tooth_knife"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:tools/knife"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Fir Boat",
+      "slug": "fir_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_boat",
+        "natures_spirit:fir_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_boat",
+        "natures_spirit:fir_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Boat with Chest",
+      "slug": "fir_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_chest_boat",
+        "natures_spirit:fir_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:fir_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Fir Button",
+      "slug": "fir_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_button",
+        "natures_spirit:fir_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_button",
+        "natures_spirit:fir_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Door",
+      "slug": "fir_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_door",
+        "natures_spirit:fir_door"
+      ],
+      "usable_members": [
+        "natures_spirit:fir_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Fir Fence",
+      "slug": "fir_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_fence",
+        "natures_spirit:fir_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_fence",
+        "natures_spirit:fir_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:fir_fence"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Fence Gate",
+      "slug": "fir_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_fence_gate",
+        "natures_spirit:fir_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:fir_fence_gate"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:fir_fence_gate"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Fir Hanging Sign",
+      "slug": "fir_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_hanging_sign",
+        "natures_spirit:fir_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:fir_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Fir Log",
+      "slug": "fir_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_log",
+        "natures_spirit:fir_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_log",
+        "natures_spirit:fir_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Planks",
+      "slug": "fir_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_planks",
+        "natures_spirit:fir_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_planks",
+        "natures_spirit:fir_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Pressure Plate",
+      "slug": "fir_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_pressure_plate",
+        "natures_spirit:fir_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_pressure_plate",
+        "natures_spirit:fir_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Sapling",
+      "slug": "fir_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_sapling",
+        "natures_spirit:fir_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_sapling",
+        "natures_spirit:fir_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Sign",
+      "slug": "fir_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_sign",
+        "natures_spirit:fir_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_sign",
+        "natures_spirit:fir_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Slab",
+      "slug": "fir_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_slab",
+        "natures_spirit:fir_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_slab",
+        "natures_spirit:fir_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Trapdoor",
+      "slug": "fir_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_trapdoor",
+        "natures_spirit:fir_trapdoor"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_trapdoor",
+        "natures_spirit:fir_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Fir Wood",
+      "slug": "fir_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:fir_wood",
+        "natures_spirit:fir_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:fir_wood",
+        "natures_spirit:fir_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/fir_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/fir_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Flour",
+      "slug": "flour",
+      "form": "item",
+      "namespaces": [
+        "kaleidoscope_cookery",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "kaleidoscope_cookery:flour",
+        "mystias_izakaya:mian_fen"
+      ],
+      "usable_members": [
+        "kaleidoscope_cookery:flour",
+        "mystias_izakaya:mian_fen"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/flour"
+      ],
+      "synthetic_tag": "maidtweaks:unified/flour",
+      "modifier_group": true
+    },
+    {
+      "name": "Fried Dragon Egg",
+      "slug": "fried_dragon_egg",
+      "form": "item",
+      "namespaces": [
+        "ends_delight",
+        "kaleidoscope_end"
+      ],
+      "members": [
+        "ends_delight:fried_dragon_egg",
+        "kaleidoscope_end:fried_dragon_egg"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Fried Fish",
+      "slug": "fried_fish",
+      "form": "item",
+      "namespaces": [
+        "crabbersdelight",
+        "rusticdelight"
+      ],
+      "members": [
+        "crabbersdelight:fried_fish",
+        "rusticdelight:fried_fish"
+      ],
+      "usable_members": [
+        "crabbersdelight:fried_fish"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Fried Rice",
+      "slug": "fried_rice",
+      "form": "item",
+      "namespaces": [
+        "cuisinedelight",
+        "farmersdelight"
+      ],
+      "members": [
+        "cuisinedelight:fried_rice",
+        "farmersdelight:fried_rice"
+      ],
+      "usable_members": [
+        "farmersdelight:fried_rice"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Ginger Crate",
+      "slug": "ginger_crate",
+      "form": "item",
+      "namespaces": [
+        "snowyspirit",
+        "ubesdelight"
+      ],
+      "members": [
+        "snowyspirit:ginger_crate",
+        "ubesdelight:ginger_crate"
+      ],
+      "usable_members": [
+        "snowyspirit:ginger_crate",
+        "ubesdelight:ginger_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/ginger_crate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/ginger_crate",
+      "modifier_group": true
+    },
+    {
+      "name": "Gingerbread Door",
+      "slug": "gingerbread_door",
+      "form": "woodset",
+      "namespaces": [
+        "festive_delight",
+        "snowyspirit"
+      ],
+      "members": [
+        "festive_delight:gingerbread_door",
+        "snowyspirit:gingerbread_door"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Gingerbread Trapdoor",
+      "slug": "gingerbread_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "festive_delight",
+        "snowyspirit"
+      ],
+      "members": [
+        "festive_delight:gingerbread_trapdoor",
+        "snowyspirit:gingerbread_trapdoor"
+      ],
+      "usable_members": [
+        "snowyspirit:gingerbread_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Glow Squid",
+      "slug": "glow_squid",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "minersdelight"
+      ],
+      "members": [
+        "culturaldelights:glow_squid",
+        "minersdelight:glow_squid"
+      ],
+      "usable_members": [
+        "culturaldelights:glow_squid",
+        "minersdelight:glow_squid"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/safe_raw_fish",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/raw_calamari",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "minersdelight:glow_squid"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/raw_squid",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "culturaldelights:glow_squid"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/safe_raw_fish",
+        "c:foods/raw_calamari",
+        "c:foods/raw_squid"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Golden Knife",
+      "slug": "golden_knife",
+      "form": "tool",
+      "namespaces": [
+        "farmersdelight",
+        "weaponmod"
+      ],
+      "members": [
+        "farmersdelight:golden_knife",
+        "weaponmod:knife.gold"
+      ],
+      "usable_members": [
+        "farmersdelight:golden_knife",
+        "weaponmod:knife.gold"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:tools/knife",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "weaponmod:knife.gold"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:tools/knife"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Green Apple",
+      "slug": "green_apple",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "yuushya"
+      ],
+      "members": [
+        "biomeswevegone:green_apple",
+        "yuushya:green_apple"
+      ],
+      "usable_members": [
+        "biomeswevegone:green_apple"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/fruit",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "yuushya:green_apple"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/fruit"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Green Tea",
+      "slug": "green_tea",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:lu_cha",
+        "youkaisfeasts:green_tea"
+      ],
+      "usable_members": [
+        "youkaisfeasts:green_tea"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Ham",
+      "slug": "ham",
+      "form": "item",
+      "namespaces": [
+        "farmersdelight",
+        "kaleidoscope_nether"
+      ],
+      "members": [
+        "farmersdelight:ham",
+        "kaleidoscope_nether:ham"
+      ],
+      "usable_members": [
+        "farmersdelight:ham",
+        "kaleidoscope_nether:ham"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/raw_pork",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "farmersdelight:ham"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "c:raw_pork",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "farmersdelight:ham"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/raw_pork",
+        "c:raw_pork"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Hoglin Hide",
+      "slug": "hoglin_hide",
+      "form": "item",
+      "namespaces": [
+        "kaleidoscope_nether",
+        "mynethersdelight"
+      ],
+      "members": [
+        "kaleidoscope_nether:hoglin_hide",
+        "mynethersdelight:hoglin_hide"
+      ],
+      "usable_members": [
+        "kaleidoscope_nether:hoglin_hide",
+        "mynethersdelight:hoglin_hide"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/hoglin_hide"
+      ],
+      "synthetic_tag": "maidtweaks:unified/hoglin_hide",
+      "modifier_group": true
+    },
+    {
+      "name": "Ice Cube",
+      "slug": "ice_cube",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:bing_kuai",
+        "youkaisfeasts:ice_cube"
+      ],
+      "usable_members": [
+        "mystias_izakaya:bing_kuai",
+        "youkaisfeasts:ice_cube"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:ice_cubes",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": true,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:ice_cubes"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Ironwood Log",
+      "slug": "ironwood_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "twilightdelight"
+      ],
+      "members": [
+        "biomeswevegone:ironwood_log",
+        "twilightdelight:ironwood_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:ironwood_log",
+        "twilightdelight:ironwood_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/ironwood_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/ironwood_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Ironwood Sapling",
+      "slug": "ironwood_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "twilightdelight"
+      ],
+      "members": [
+        "biomeswevegone:ironwood_sapling",
+        "twilightdelight:ironwood_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:ironwood_sapling",
+        "twilightdelight:ironwood_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/ironwood_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/ironwood_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Boat",
+      "slug": "mahogany_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_boat",
+        "natures_spirit:mahogany_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_boat",
+        "natures_spirit:mahogany_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Boat with Chest",
+      "slug": "mahogany_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_chest_boat",
+        "natures_spirit:mahogany_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:mahogany_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Mahogany Button",
+      "slug": "mahogany_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_button",
+        "natures_spirit:mahogany_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_button",
+        "natures_spirit:mahogany_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Door",
+      "slug": "mahogany_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_door",
+        "natures_spirit:mahogany_door"
+      ],
+      "usable_members": [
+        "natures_spirit:mahogany_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Mahogany Fence",
+      "slug": "mahogany_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_fence",
+        "natures_spirit:mahogany_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_fence",
+        "natures_spirit:mahogany_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:mahogany_fence"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Fence Gate",
+      "slug": "mahogany_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_fence_gate",
+        "natures_spirit:mahogany_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:mahogany_fence_gate"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:mahogany_fence_gate"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Mahogany Hanging Sign",
+      "slug": "mahogany_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_hanging_sign",
+        "natures_spirit:mahogany_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:mahogany_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Mahogany Log",
+      "slug": "mahogany_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_log",
+        "natures_spirit:mahogany_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_log",
+        "natures_spirit:mahogany_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Planks",
+      "slug": "mahogany_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_planks",
+        "natures_spirit:mahogany_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_planks",
+        "natures_spirit:mahogany_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Pressure Plate",
+      "slug": "mahogany_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_pressure_plate",
+        "natures_spirit:mahogany_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_pressure_plate",
+        "natures_spirit:mahogany_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Sapling",
+      "slug": "mahogany_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_sapling",
+        "natures_spirit:mahogany_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_sapling",
+        "natures_spirit:mahogany_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Sign",
+      "slug": "mahogany_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_sign",
+        "natures_spirit:mahogany_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_sign",
+        "natures_spirit:mahogany_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Slab",
+      "slug": "mahogany_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_slab",
+        "natures_spirit:mahogany_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_slab",
+        "natures_spirit:mahogany_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Trapdoor",
+      "slug": "mahogany_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_trapdoor",
+        "natures_spirit:mahogany_trapdoor"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_trapdoor",
+        "natures_spirit:mahogany_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Mahogany Wood",
+      "slug": "mahogany_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:mahogany_wood",
+        "natures_spirit:mahogany_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:mahogany_wood",
+        "natures_spirit:mahogany_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/mahogany_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/mahogany_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Boat",
+      "slug": "maple_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_boat",
+        "natures_spirit:maple_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_boat",
+        "natures_spirit:maple_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Boat with Chest",
+      "slug": "maple_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_chest_boat",
+        "natures_spirit:maple_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:maple_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Maple Button",
+      "slug": "maple_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_button",
+        "natures_spirit:maple_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_button",
+        "natures_spirit:maple_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Door",
+      "slug": "maple_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_door",
+        "natures_spirit:maple_door"
+      ],
+      "usable_members": [
+        "natures_spirit:maple_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Maple Fence",
+      "slug": "maple_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_fence",
+        "natures_spirit:maple_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_fence",
+        "natures_spirit:maple_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:maple_fence"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Fence Gate",
+      "slug": "maple_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_fence_gate",
+        "natures_spirit:maple_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:maple_fence_gate"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:maple_fence_gate"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Maple Hanging Sign",
+      "slug": "maple_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_hanging_sign",
+        "natures_spirit:maple_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:maple_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Maple Log",
+      "slug": "maple_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_log",
+        "natures_spirit:maple_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_log",
+        "natures_spirit:maple_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Planks",
+      "slug": "maple_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_planks",
+        "natures_spirit:maple_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_planks",
+        "natures_spirit:maple_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Pressure Plate",
+      "slug": "maple_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_pressure_plate",
+        "natures_spirit:maple_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_pressure_plate",
+        "natures_spirit:maple_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Sign",
+      "slug": "maple_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_sign",
+        "natures_spirit:maple_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_sign",
+        "natures_spirit:maple_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Slab",
+      "slug": "maple_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_slab",
+        "natures_spirit:maple_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_slab",
+        "natures_spirit:maple_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Trapdoor",
+      "slug": "maple_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_trapdoor",
+        "natures_spirit:maple_trapdoor"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_trapdoor",
+        "natures_spirit:maple_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Maple Wood",
+      "slug": "maple_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:maple_wood",
+        "natures_spirit:maple_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:maple_wood",
+        "natures_spirit:maple_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/maple_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/maple_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Mashed Potatoes",
+      "slug": "mashed_potatoes",
+      "form": "item",
+      "namespaces": [
+        "immortalers_delight",
+        "moredelight"
+      ],
+      "members": [
+        "immortalers_delight:mashed_potatoes",
+        "moredelight:mashed_potatoes"
+      ],
+      "usable_members": [
+        "immortalers_delight:mashed_potatoes"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Milk",
+      "slug": "milk",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "yuushya"
+      ],
+      "members": [
+        "mystias_izakaya:niu_nai",
+        "yuushya:milk"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Netherite Knife",
+      "slug": "netherite_knife",
+      "form": "tool",
+      "namespaces": [
+        "farmersdelight",
+        "weaponmod"
+      ],
+      "members": [
+        "farmersdelight:netherite_knife",
+        "weaponmod:knife.netherite"
+      ],
+      "usable_members": [
+        "weaponmod:knife.netherite"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:tools/knife",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "weaponmod:knife.netherite"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:tools/knife"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Oak Glass Door",
+      "slug": "oak_glass_door",
+      "form": "woodset",
+      "namespaces": [
+        "modern_glass_doors",
+        "yuushya"
+      ],
+      "members": [
+        "modern_glass_doors:oak_glass_door",
+        "yuushya:oak_windows_door"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Onion",
+      "slug": "onion",
+      "form": "item",
+      "namespaces": [
+        "farmersdelight",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "farmersdelight:onion",
+        "mystias_izakaya:yang_cong"
+      ],
+      "usable_members": [
+        "farmersdelight:onion",
+        "mystias_izakaya:yang_cong"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/vegetable",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:yang_cong"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/vegetables",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:yang_cong"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "c:salad_ingredients",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:yang_cong"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "forge:salad_ingredients",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:yang_cong"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "forge:vegetables",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:yang_cong"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/vegetable",
+        "c:foods/vegetables",
+        "c:salad_ingredients",
+        "forge:salad_ingredients",
+        "forge:vegetables"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Boat",
+      "slug": "palm_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_boat",
+        "crabbersdelight:palm_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_boat",
+        "crabbersdelight:palm_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Boat with Chest",
+      "slug": "palm_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_chest_boat",
+        "crabbersdelight:palm_chest_boat"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Palm Button",
+      "slug": "palm_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_button",
+        "crabbersdelight:palm_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_button",
+        "crabbersdelight:palm_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Door",
+      "slug": "palm_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_door",
+        "crabbersdelight:palm_door"
+      ],
+      "usable_members": [
+        "crabbersdelight:palm_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Palm Fence",
+      "slug": "palm_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_fence",
+        "crabbersdelight:palm_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_fence",
+        "crabbersdelight:palm_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Fence Gate",
+      "slug": "palm_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_fence_gate",
+        "crabbersdelight:palm_fence_gate"
+      ],
+      "usable_members": [],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Palm Hanging Sign",
+      "slug": "palm_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_hanging_sign",
+        "crabbersdelight:palm_hanging_sign"
+      ],
+      "usable_members": [
+        "crabbersdelight:palm_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Palm Log",
+      "slug": "palm_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_log",
+        "crabbersdelight:palm_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_log",
+        "crabbersdelight:palm_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Planks",
+      "slug": "palm_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_planks",
+        "crabbersdelight:palm_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_planks",
+        "crabbersdelight:palm_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Pressure Plate",
+      "slug": "palm_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_pressure_plate",
+        "crabbersdelight:palm_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_pressure_plate",
+        "crabbersdelight:palm_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Sapling",
+      "slug": "palm_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_sapling",
+        "crabbersdelight:palm_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_sapling",
+        "crabbersdelight:palm_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Sign",
+      "slug": "palm_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_sign",
+        "crabbersdelight:palm_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_sign",
+        "crabbersdelight:palm_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Slab",
+      "slug": "palm_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_slab",
+        "crabbersdelight:palm_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_slab",
+        "crabbersdelight:palm_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Palm Wood",
+      "slug": "palm_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:palm_wood",
+        "crabbersdelight:palm_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:palm_wood",
+        "crabbersdelight:palm_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palm_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palm_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Palo Verde Log",
+      "slug": "palo_verde_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:palo_verde_log",
+        "natures_spirit:palo_verde_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:palo_verde_log",
+        "natures_spirit:palo_verde_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palo_verde_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palo_verde_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Palo Verde Sapling",
+      "slug": "palo_verde_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:palo_verde_sapling",
+        "natures_spirit:palo_verde_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:palo_verde_sapling",
+        "natures_spirit:palo_verde_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palo_verde_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palo_verde_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Palo Verde Wood",
+      "slug": "palo_verde_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:palo_verde_wood",
+        "natures_spirit:palo_verde_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:palo_verde_wood",
+        "natures_spirit:palo_verde_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/palo_verde_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/palo_verde_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Peach",
+      "slug": "peach",
+      "form": "item",
+      "namespaces": [
+        "fruitsdelight",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "fruitsdelight:peach",
+        "mystias_izakaya:tao_zi"
+      ],
+      "usable_members": [
+        "fruitsdelight:peach",
+        "mystias_izakaya:tao_zi"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/fruit",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:tao_zi"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/fruit"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Peach Tapioca",
+      "slug": "peach_tapioca",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:tao_hua_geng",
+        "youkaisfeasts:peach_tapioca"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Peach Yatsuhashi",
+      "slug": "peach_yatsuhashi",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:bai_tao_sheng_ba_qiao",
+        "youkaisfeasts:peach_yatsuhashi"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Pineapple Fried Rice",
+      "slug": "pineapple_fried_rice",
+      "form": "item",
+      "namespaces": [
+        "fruitsdelight",
+        "pineapple_delight"
+      ],
+      "members": [
+        "fruitsdelight:pineapple_fried_rice",
+        "pineapple_delight:pineapple_fried_rice"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Pineapple Pie",
+      "slug": "pineapple_pie",
+      "form": "item",
+      "namespaces": [
+        "fruitsdelight",
+        "pineapple_delight"
+      ],
+      "members": [
+        "fruitsdelight:pineapple_pie",
+        "pineapple_delight:pineapple_pie"
+      ],
+      "usable_members": [
+        "pineapple_delight:pineapple_pie"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Pink Sand",
+      "slug": "pink_sand",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:pink_sand",
+        "natures_spirit:pink_sand"
+      ],
+      "usable_members": [
+        "biomeswevegone:pink_sand",
+        "natures_spirit:pink_sand"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:sands",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:pink_sand"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:sands"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Pink Sandstone",
+      "slug": "pink_sandstone",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:pink_sandstone",
+        "natures_spirit:pink_sandstone"
+      ],
+      "usable_members": [
+        "biomeswevegone:pink_sandstone",
+        "natures_spirit:pink_sandstone"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/pink_sandstone"
+      ],
+      "synthetic_tag": "maidtweaks:unified/pink_sandstone",
+      "modifier_group": true
+    },
+    {
+      "name": "Pink Sandstone Slab",
+      "slug": "pink_sandstone_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:pink_sandstone_slab",
+        "natures_spirit:pink_sandstone_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:pink_sandstone_slab",
+        "natures_spirit:pink_sandstone_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/pink_sandstone_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/pink_sandstone_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Pink Sandstone Stairs",
+      "slug": "pink_sandstone_stairs",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:pink_sandstone_stairs",
+        "natures_spirit:pink_sandstone_stairs"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Pink Sandstone Wall",
+      "slug": "pink_sandstone_wall",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:pink_sandstone_wall",
+        "natures_spirit:pink_sandstone_wall"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Plate",
+      "slug": "plate",
+      "form": "item",
+      "namespaces": [
+        "cuisinedelight",
+        "yuushya"
+      ],
+      "members": [
+        "cuisinedelight:plate",
+        "yuushya:plate"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Poisonous Potato Crate",
+      "slug": "poisonous_potato_crate",
+      "form": "item",
+      "namespaces": [
+        "cratedelight",
+        "frightsdelight"
+      ],
+      "members": [
+        "cratedelight:poisonous_potato_crate",
+        "frightsdelight:poisonous_potato_crate"
+      ],
+      "usable_members": [
+        "cratedelight:poisonous_potato_crate",
+        "frightsdelight:poisonous_potato_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/poisonous_potato_crate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/poisonous_potato_crate",
+      "modifier_group": true
+    },
+    {
+      "name": "Popcorn",
+      "slug": "popcorn",
+      "form": "item",
+      "namespaces": [
+        "corn_delight",
+        "culturaldelights"
+      ],
+      "members": [
+        "corn_delight:popcorn",
+        "culturaldelights:popcorn"
+      ],
+      "usable_members": [
+        "corn_delight:popcorn",
+        "culturaldelights:popcorn"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/popcorn",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": true,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/popcorn"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Pork Rice Ball",
+      "slug": "pork_rice_ball",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:zhi_zhu_rou_fan_tuan",
+        "youkaisfeasts:pork_rice_ball"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Potato Crate",
+      "slug": "potato_crate",
+      "form": "item",
+      "namespaces": [
+        "cratedelight",
+        "farmersdelight"
+      ],
+      "members": [
+        "cratedelight:potato_crate",
+        "farmersdelight:potato_crate"
+      ],
+      "usable_members": [
+        "cratedelight:potato_crate",
+        "farmersdelight:potato_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/potato_crate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/potato_crate",
+      "modifier_group": true
+    },
+    {
+      "name": "Potato Salad",
+      "slug": "potato_salad",
+      "form": "item",
+      "namespaces": [
+        "moredelight",
+        "rusticdelight"
+      ],
+      "members": [
+        "moredelight:potato_salad",
+        "rusticdelight:potato_salad"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Power Soup",
+      "slug": "power_soup",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:li_liang_tang",
+        "youkaisfeasts:power_soup"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Raw Calamari",
+      "slug": "raw_calamari",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "rusticdelight"
+      ],
+      "members": [
+        "culturaldelights:raw_calamari",
+        "rusticdelight:calamari"
+      ],
+      "usable_members": [
+        "culturaldelights:raw_calamari",
+        "rusticdelight:calamari"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/safe_raw_fish",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/raw_calamari",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": true,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/raw_squid",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "culturaldelights:raw_calamari"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/safe_raw_fish",
+        "c:foods/raw_calamari",
+        "c:foods/raw_squid"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Raw Endermite Meat",
+      "slug": "raw_endermite_meat",
+      "form": "item",
+      "namespaces": [
+        "ends_delight",
+        "kaleidoscope_end"
+      ],
+      "members": [
+        "ends_delight:raw_ender_mite_meat",
+        "kaleidoscope_end:raw_endermite_meat"
+      ],
+      "usable_members": [
+        "ends_delight:raw_ender_mite_meat",
+        "kaleidoscope_end:raw_endermite_meat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/raw_endermite_meat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/raw_endermite_meat",
+      "modifier_group": true
+    },
+    {
+      "name": "Red Maple Sapling",
+      "slug": "red_maple_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:red_maple_sapling",
+        "natures_spirit:red_maple_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:red_maple_sapling",
+        "natures_spirit:red_maple_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/red_maple_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/red_maple_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Boat",
+      "slug": "redwood_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_boat",
+        "natures_spirit:redwood_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_boat",
+        "natures_spirit:redwood_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Boat with Chest",
+      "slug": "redwood_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_chest_boat",
+        "natures_spirit:redwood_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:redwood_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Redwood Button",
+      "slug": "redwood_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_button",
+        "natures_spirit:redwood_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_button",
+        "natures_spirit:redwood_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Door",
+      "slug": "redwood_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_door",
+        "natures_spirit:redwood_door"
+      ],
+      "usable_members": [
+        "natures_spirit:redwood_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Redwood Fence",
+      "slug": "redwood_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_fence",
+        "natures_spirit:redwood_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_fence",
+        "natures_spirit:redwood_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:redwood_fence"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Fence Gate",
+      "slug": "redwood_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_fence_gate",
+        "natures_spirit:redwood_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:redwood_fence_gate"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:redwood_fence_gate"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Redwood Hanging Sign",
+      "slug": "redwood_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_hanging_sign",
+        "natures_spirit:redwood_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:redwood_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Redwood Log",
+      "slug": "redwood_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_log",
+        "natures_spirit:redwood_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_log",
+        "natures_spirit:redwood_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Planks",
+      "slug": "redwood_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_planks",
+        "natures_spirit:redwood_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_planks",
+        "natures_spirit:redwood_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Pressure Plate",
+      "slug": "redwood_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_pressure_plate",
+        "natures_spirit:redwood_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_pressure_plate",
+        "natures_spirit:redwood_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Sapling",
+      "slug": "redwood_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_sapling",
+        "natures_spirit:redwood_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_sapling",
+        "natures_spirit:redwood_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Sign",
+      "slug": "redwood_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_sign",
+        "natures_spirit:redwood_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_sign",
+        "natures_spirit:redwood_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Slab",
+      "slug": "redwood_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_slab",
+        "natures_spirit:redwood_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_slab",
+        "natures_spirit:redwood_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Trapdoor",
+      "slug": "redwood_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_trapdoor",
+        "natures_spirit:redwood_trapdoor"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_trapdoor",
+        "natures_spirit:redwood_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Redwood Wood",
+      "slug": "redwood_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:redwood_wood",
+        "natures_spirit:redwood_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:redwood_wood",
+        "natures_spirit:redwood_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/redwood_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/redwood_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Rice Ball",
+      "slug": "rice_ball",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "culturaldelights:rice_ball",
+        "mystias_izakaya:fan_tuan"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Rice Panicle",
+      "slug": "rice_panicle",
+      "form": "item",
+      "namespaces": [
+        "farmersdelight",
+        "kaleidoscope_cookery"
+      ],
+      "members": [
+        "farmersdelight:rice_panicle",
+        "kaleidoscope_cookery:rice_panicle"
+      ],
+      "usable_members": [
+        "farmersdelight:rice_panicle",
+        "kaleidoscope_cookery:rice_panicle"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:crops/rice",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "kaleidoscope_cookery:rice_panicle"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:crops/rice"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Roasted Coffee Beans",
+      "slug": "roasted_coffee_beans",
+      "form": "item",
+      "namespaces": [
+        "coffee_delight",
+        "rusticdelight"
+      ],
+      "members": [
+        "coffee_delight:coffee_beans_cooked",
+        "rusticdelight:roasted_coffee_beans"
+      ],
+      "usable_members": [
+        "coffee_delight:coffee_beans_cooked",
+        "rusticdelight:roasted_coffee_beans"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/roasted_coffee_beans"
+      ],
+      "synthetic_tag": "maidtweaks:unified/roasted_coffee_beans",
+      "modifier_group": true
+    },
+    {
+      "name": "Salt",
+      "slug": "salt",
+      "form": "item",
+      "namespaces": [
+        "expandeddelight",
+        "vegandelight"
+      ],
+      "members": [
+        "expandeddelight:salt",
+        "vegandelight:salt"
+      ],
+      "usable_members": [
+        "expandeddelight:salt",
+        "vegandelight:salt"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:dusts/salt",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": true,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        },
+        {
+          "tag": "c:salt",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": true,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:dusts/salt",
+        "c:salt"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Shrimp",
+      "slug": "shrimp",
+      "form": "item",
+      "namespaces": [
+        "crabbersdelight",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "crabbersdelight:shrimp",
+        "mystias_izakaya:xia"
+      ],
+      "usable_members": [
+        "crabbersdelight:shrimp",
+        "mystias_izakaya:xia"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/shrimp"
+      ],
+      "synthetic_tag": "maidtweaks:unified/shrimp",
+      "modifier_group": true
+    },
+    {
+      "name": "Shulker Meat",
+      "slug": "shulker_meat",
+      "form": "item",
+      "namespaces": [
+        "ends_delight",
+        "kaleidoscope_end"
+      ],
+      "members": [
+        "ends_delight:shulker_meat",
+        "kaleidoscope_end:shulker_shell_meat"
+      ],
+      "usable_members": [
+        "ends_delight:shulker_meat",
+        "kaleidoscope_end:shulker_shell_meat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/shulker_meat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/shulker_meat",
+      "modifier_group": true
+    },
+    {
+      "name": "Smooth Pink Sandstone",
+      "slug": "smooth_pink_sandstone",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:smooth_pink_sandstone",
+        "natures_spirit:smooth_pink_sandstone"
+      ],
+      "usable_members": [
+        "biomeswevegone:smooth_pink_sandstone",
+        "natures_spirit:smooth_pink_sandstone"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/smooth_pink_sandstone"
+      ],
+      "synthetic_tag": "maidtweaks:unified/smooth_pink_sandstone",
+      "modifier_group": true
+    },
+    {
+      "name": "Smooth Pink Sandstone Slab",
+      "slug": "smooth_pink_sandstone_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:smooth_pink_sandstone_slab",
+        "natures_spirit:smooth_pink_sandstone_slab"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Smooth Pink Sandstone Stairs",
+      "slug": "smooth_pink_sandstone_stairs",
+      "form": "item",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:smooth_pink_sandstone_stairs",
+        "natures_spirit:smooth_pink_sandstone_stairs"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Squid",
+      "slug": "squid",
+      "form": "item",
+      "namespaces": [
+        "culturaldelights",
+        "minersdelight"
+      ],
+      "members": [
+        "culturaldelights:squid",
+        "minersdelight:squid"
+      ],
+      "usable_members": [
+        "culturaldelights:squid",
+        "minersdelight:squid"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/safe_raw_fish",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": false,
+          "ratio": 1.0,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/raw_calamari",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "minersdelight:squid"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/raw_squid",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "culturaldelights:squid"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/safe_raw_fish",
+        "c:foods/raw_calamari",
+        "c:foods/raw_squid"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stinky Tofu",
+      "slug": "stinky_tofu",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:chou_dou_fu",
+        "youkaisfeasts:stinky_tofu"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Stone Knife",
+      "slug": "stone_knife",
+      "form": "tool",
+      "namespaces": [
+        "moredelight",
+        "weaponmod"
+      ],
+      "members": [
+        "moredelight:stone_knife",
+        "weaponmod:knife.stone"
+      ],
+      "usable_members": [
+        "weaponmod:knife.stone"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:tools/knife",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "weaponmod:knife.stone"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:tools/knife"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Stripped Aspen Log",
+      "slug": "stripped_aspen_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_aspen_log",
+        "natures_spirit:stripped_aspen_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_aspen_log",
+        "natures_spirit:stripped_aspen_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Aspen Wood",
+      "slug": "stripped_aspen_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_aspen_wood",
+        "natures_spirit:stripped_aspen_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_aspen_wood",
+        "natures_spirit:stripped_aspen_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_aspen_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Coconut Log",
+      "slug": "stripped_coconut_log",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:stripped_coconut_log",
+        "natures_spirit:stripped_coconut_log"
+      ],
+      "usable_members": [
+        "ecologics:stripped_coconut_log",
+        "natures_spirit:stripped_coconut_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Coconut Wood",
+      "slug": "stripped_coconut_wood",
+      "form": "woodset",
+      "namespaces": [
+        "ecologics",
+        "natures_spirit"
+      ],
+      "members": [
+        "ecologics:stripped_coconut_wood",
+        "natures_spirit:stripped_coconut_wood"
+      ],
+      "usable_members": [
+        "ecologics:stripped_coconut_wood",
+        "natures_spirit:stripped_coconut_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_coconut_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Cypress Log",
+      "slug": "stripped_cypress_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_cypress_log",
+        "natures_spirit:stripped_cypress_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_cypress_log",
+        "natures_spirit:stripped_cypress_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Cypress Wood",
+      "slug": "stripped_cypress_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_cypress_wood",
+        "natures_spirit:stripped_cypress_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_cypress_wood",
+        "natures_spirit:stripped_cypress_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_cypress_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Fir Log",
+      "slug": "stripped_fir_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_fir_log",
+        "natures_spirit:stripped_fir_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_fir_log",
+        "natures_spirit:stripped_fir_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Fir Wood",
+      "slug": "stripped_fir_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_fir_wood",
+        "natures_spirit:stripped_fir_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_fir_wood",
+        "natures_spirit:stripped_fir_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_fir_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Mahogany Log",
+      "slug": "stripped_mahogany_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_mahogany_log",
+        "natures_spirit:stripped_mahogany_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_mahogany_log",
+        "natures_spirit:stripped_mahogany_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Mahogany Wood",
+      "slug": "stripped_mahogany_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_mahogany_wood",
+        "natures_spirit:stripped_mahogany_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_mahogany_wood",
+        "natures_spirit:stripped_mahogany_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_mahogany_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Maple Log",
+      "slug": "stripped_maple_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_maple_log",
+        "natures_spirit:stripped_maple_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_maple_log",
+        "natures_spirit:stripped_maple_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Maple Wood",
+      "slug": "stripped_maple_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_maple_wood",
+        "natures_spirit:stripped_maple_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_maple_wood",
+        "natures_spirit:stripped_maple_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_maple_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Palm Log",
+      "slug": "stripped_palm_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:stripped_palm_log",
+        "crabbersdelight:stripped_palm_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_palm_log",
+        "crabbersdelight:stripped_palm_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Palm Wood",
+      "slug": "stripped_palm_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "crabbersdelight"
+      ],
+      "members": [
+        "biomeswevegone:stripped_palm_wood",
+        "crabbersdelight:stripped_palm_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_palm_wood",
+        "crabbersdelight:stripped_palm_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Palo Verde Log",
+      "slug": "stripped_palo_verde_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_palo_verde_log",
+        "natures_spirit:stripped_palo_verde_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_palo_verde_log",
+        "natures_spirit:stripped_palo_verde_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "biomeswevegone:stripped_palo_verde_log"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Palo Verde Wood",
+      "slug": "stripped_palo_verde_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_palo_verde_wood",
+        "natures_spirit:stripped_palo_verde_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_palo_verde_wood",
+        "natures_spirit:stripped_palo_verde_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/stripped_palo_verde_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/stripped_palo_verde_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Redwood Log",
+      "slug": "stripped_redwood_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_redwood_log",
+        "natures_spirit:stripped_redwood_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_redwood_log",
+        "natures_spirit:stripped_redwood_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Redwood Wood",
+      "slug": "stripped_redwood_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_redwood_wood",
+        "natures_spirit:stripped_redwood_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_redwood_wood",
+        "natures_spirit:stripped_redwood_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_redwood_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Willow Log",
+      "slug": "stripped_willow_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_willow_log",
+        "natures_spirit:stripped_willow_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_willow_log",
+        "natures_spirit:stripped_willow_log"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_logs",
+          "covered": 2,
+          "total": 2,
+          "missing": [],
+          "exact": false,
+          "head_match": true,
+          "ratio": 1.0,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_logs"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stripped Willow Wood",
+      "slug": "stripped_willow_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:stripped_willow_wood",
+        "natures_spirit:stripped_willow_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:stripped_willow_wood",
+        "natures_spirit:stripped_willow_wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:stripped_woods",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:stripped_willow_wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:stripped_woods"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Stuffed Squid",
+      "slug": "stuffed_squid",
+      "form": "item",
+      "namespaces": [
+        "minersdelight",
+        "oceansdelight"
+      ],
+      "members": [
+        "minersdelight:stuffed_squid",
+        "oceansdelight:stuffed_squid"
+      ],
+      "usable_members": [
+        "oceansdelight:stuffed_squid"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Sweet Potato",
+      "slug": "sweet_potato",
+      "form": "item",
+      "namespaces": [
+        "expandeddelight",
+        "mystias_izakaya"
+      ],
+      "members": [
+        "expandeddelight:sweet_potato",
+        "mystias_izakaya:di_gua"
+      ],
+      "usable_members": [
+        "expandeddelight:sweet_potato",
+        "mystias_izakaya:di_gua"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/vegetable",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "mystias_izakaya:di_gua"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/vegetable"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Tentacles",
+      "slug": "tentacles",
+      "form": "item",
+      "namespaces": [
+        "minersdelight",
+        "oceansdelight"
+      ],
+      "members": [
+        "minersdelight:tentacles",
+        "oceansdelight:tentacles"
+      ],
+      "usable_members": [
+        "minersdelight:tentacles",
+        "oceansdelight:tentacles"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:foods/safe_raw_fish",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "oceansdelight:tentacles"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        },
+        {
+          "tag": "c:foods/raw_squid",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "oceansdelight:tentacles"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:foods/safe_raw_fish",
+        "c:foods/raw_squid"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Tofu Burger",
+      "slug": "tofu_burger",
+      "form": "item",
+      "namespaces": [
+        "vegandelight",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "vegandelight:tofu_burger",
+        "youkaisfeasts:tofu_burger"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Torchberry Cookie",
+      "slug": "torchberry_cookie",
+      "form": "item",
+      "namespaces": [
+        "kaleidoscope_twilight",
+        "twilightdelight"
+      ],
+      "members": [
+        "kaleidoscope_twilight:torchberry_cookie",
+        "twilightdelight:torchberry_cookie"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Torchberry Venison Sandwich",
+      "slug": "torchberry_venison_sandwich",
+      "form": "item",
+      "namespaces": [
+        "kaleidoscope_twilight",
+        "twilightdelight"
+      ],
+      "members": [
+        "kaleidoscope_twilight:torchberry_deer_sandwich",
+        "twilightdelight:torchberry_venison_sandwich"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Udumbara Cake",
+      "slug": "udumbara_cake",
+      "form": "item",
+      "namespaces": [
+        "mystias_izakaya",
+        "youkaisfeasts"
+      ],
+      "members": [
+        "mystias_izakaya:huan_tan_hua_gao",
+        "youkaisfeasts:udumbara_cake"
+      ],
+      "usable_members": [],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Wild Corn",
+      "slug": "wild_corn",
+      "form": "item",
+      "namespaces": [
+        "corn_delight",
+        "culturaldelights"
+      ],
+      "members": [
+        "corn_delight:wild_corn",
+        "culturaldelights:wild_corn"
+      ],
+      "usable_members": [
+        "corn_delight:wild_corn",
+        "culturaldelights:wild_corn"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/wild_corn"
+      ],
+      "synthetic_tag": "maidtweaks:unified/wild_corn",
+      "modifier_group": true
+    },
+    {
+      "name": "Wild Ginger",
+      "slug": "wild_ginger",
+      "form": "item",
+      "namespaces": [
+        "snowyspirit",
+        "ubesdelight"
+      ],
+      "members": [
+        "snowyspirit:wild_ginger",
+        "ubesdelight:wild_ginger"
+      ],
+      "usable_members": [
+        "ubesdelight:wild_ginger"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Willow Boat",
+      "slug": "willow_boat",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_boat",
+        "natures_spirit:willow_boat"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_boat",
+        "natures_spirit:willow_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_boat"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_boat",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Boat with Chest",
+      "slug": "willow_boat_with_chest",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_chest_boat",
+        "natures_spirit:willow_chest_boat"
+      ],
+      "usable_members": [
+        "natures_spirit:willow_chest_boat"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Willow Button",
+      "slug": "willow_button",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_button",
+        "natures_spirit:willow_button"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_button",
+        "natures_spirit:willow_button"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_button"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_button",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Door",
+      "slug": "willow_door",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_door",
+        "natures_spirit:willow_door"
+      ],
+      "usable_members": [
+        "natures_spirit:willow_door"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Willow Fence",
+      "slug": "willow_fence",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_fence",
+        "natures_spirit:willow_fence"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_fence",
+        "natures_spirit:willow_fence"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fences/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:willow_fence"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fences/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Fence Gate",
+      "slug": "willow_fence_gate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_fence_gate",
+        "natures_spirit:willow_fence_gate"
+      ],
+      "usable_members": [
+        "natures_spirit:willow_fence_gate"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:fence_gates/wooden",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "natures_spirit:willow_fence_gate"
+          ],
+          "exact": false,
+          "head_match": false,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:fence_gates/wooden"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Willow Hanging Sign",
+      "slug": "willow_hanging_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_hanging_sign",
+        "natures_spirit:willow_hanging_sign"
+      ],
+      "usable_members": [
+        "natures_spirit:willow_hanging_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Willow Log",
+      "slug": "willow_log",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_log",
+        "natures_spirit:willow_log"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_log",
+        "natures_spirit:willow_log"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_log"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_log",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Planks",
+      "slug": "willow_planks",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_planks",
+        "natures_spirit:willow_planks"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_planks",
+        "natures_spirit:willow_planks"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_planks"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_planks",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Pressure Plate",
+      "slug": "willow_pressure_plate",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_pressure_plate",
+        "natures_spirit:willow_pressure_plate"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_pressure_plate",
+        "natures_spirit:willow_pressure_plate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_pressure_plate"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_pressure_plate",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Sapling",
+      "slug": "willow_sapling",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_sapling",
+        "natures_spirit:willow_sapling"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_sapling",
+        "natures_spirit:willow_sapling"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_sapling"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_sapling",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Sign",
+      "slug": "willow_sign",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_sign",
+        "natures_spirit:willow_sign"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_sign",
+        "natures_spirit:willow_sign"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_sign"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_sign",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Slab",
+      "slug": "willow_slab",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_slab",
+        "natures_spirit:willow_slab"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_slab",
+        "natures_spirit:willow_slab"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_slab"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_slab",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Trapdoor",
+      "slug": "willow_trapdoor",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_trapdoor",
+        "natures_spirit:willow_trapdoor"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_trapdoor",
+        "natures_spirit:willow_trapdoor"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_trapdoor"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_trapdoor",
+      "modifier_group": true
+    },
+    {
+      "name": "Willow Wood",
+      "slug": "willow_wood",
+      "form": "woodset",
+      "namespaces": [
+        "biomeswevegone",
+        "natures_spirit"
+      ],
+      "members": [
+        "biomeswevegone:willow_wood",
+        "natures_spirit:willow_wood"
+      ],
+      "usable_members": [
+        "biomeswevegone:willow_wood",
+        "natures_spirit:willow_wood"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [
+        "maidtweaks:unified/willow_wood"
+      ],
+      "synthetic_tag": "maidtweaks:unified/willow_wood",
+      "modifier_group": true
+    },
+    {
+      "name": "Wooden Crate",
+      "slug": "wooden_crate",
+      "form": "item",
+      "namespaces": [
+        "prefab",
+        "yuushya"
+      ],
+      "members": [
+        "prefab:item_wooden_crate",
+        "yuushya:crate"
+      ],
+      "usable_members": [
+        "prefab:item_wooden_crate"
+      ],
+      "candidate_tags": [],
+      "selected_tags": [],
+      "synthetic_tag": null,
+      "modifier_group": false
+    },
+    {
+      "name": "Wooden Knife",
+      "slug": "wooden_knife",
+      "form": "tool",
+      "namespaces": [
+        "moredelight",
+        "weaponmod"
+      ],
+      "members": [
+        "moredelight:wooden_knife",
+        "weaponmod:knife.wood"
+      ],
+      "usable_members": [
+        "weaponmod:knife.wood"
+      ],
+      "candidate_tags": [
+        {
+          "tag": "c:tools/knife",
+          "covered": 1,
+          "total": 2,
+          "missing": [
+            "weaponmod:knife.wood"
+          ],
+          "exact": false,
+          "head_match": true,
+          "ratio": 0.5,
+          "selected": true
+        }
+      ],
+      "selected_tags": [
+        "c:tools/knife"
+      ],
+      "synthetic_tag": null,
+      "modifier_group": false
+    }
+  ],
+  "skipped": [
+    {
+      "name": "Music Disc",
+      "reason": "generic/placeholder display name"
+    },
+    {
+      "name": "Banner Pattern",
+      "reason": "generic/placeholder display name"
+    },
+    {
+      "name": "Smithing Template",
+      "reason": "generic/placeholder display name"
+    },
+    {
+      "name": "Note",
+      "reason": "generic/placeholder display name"
+    },
+    {
+      "name": "Ancient Vase",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Acacia Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Birch Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Bomb",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cannon",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cutting Board",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Dark Oak Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Example Item",
+      "reason": "generic/placeholder display name"
+    },
+    {
+      "name": "Freezer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Frying Pan",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Jungle Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Oak Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Pancake",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Steamer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Acacia Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Acacia Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Album",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Aspen Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Aspen Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Bamboo Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Bamboo Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Bamboo Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Beach Grass",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Begonia",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Birch Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Birch Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Blackboard",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Bleeding Heart",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Blowgun",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Boar Spawn Egg",
+      "reason": "spawn egg display class"
+    },
+    {
+      "name": "Bomb Bay",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Borscht",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Buddha Jumps Over the Wall",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Camera",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Candelabra",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cannonball",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cherry Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cherry Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cherry Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Chopping Board",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Clover Patch",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Compressed Fuel",
+      "reason": "fewer than 2 valid cross-namespace members",
+      "members": [
+        "densefuel:compressed_fuel",
+        "more_engines:compressed_fuel"
+      ]
+    },
+    {
+      "name": "Computer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Crab Spawn Egg",
+      "reason": "spawn egg display class"
+    },
+    {
+      "name": "Cracked Mud Brick Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Crimson Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Crimson Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Crimson Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cypress Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Cypress Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Dark Oak Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Dark Oak Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Dassai",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Deer Spawn Egg",
+      "reason": "spawn egg display class"
+    },
+    {
+      "name": "Diamond Halberd",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Diamond Katana",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Diamond Spear",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Dragon Tooth",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Dumplings",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "End Stove",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Ender Lead",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Fern",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Fir Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Fir Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Foxglove",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Globe",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Godfather",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Heavy Crossbow",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Imitation Bear Paw",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Iron Halberd",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Iron Katana",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Iron Ladder",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Iron Spear",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Ironwood Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Jungle Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Jungle Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Kettle",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mahogany Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mahogany Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mangrove Cabinet",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mangrove Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mangrove Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mangrove Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mantou",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Maple Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mimic Spawn Egg",
+      "reason": "spawn egg display class"
+    },
+    {
+      "name": "Mio",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mochi",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Moon Rocket",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Mug",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Netherite Halberd",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Netherite Katana",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Netherite Spear",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Oak Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Oak Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Palm Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Palm Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Palo Verde Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Paper Lantern",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Pearl",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Penguin Spawn Egg",
+      "reason": "spawn egg display class"
+    },
+    {
+      "name": "Pineapple",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Pizza",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Present",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Pufferfish Roll",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Radish",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Raw Venison",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Red Maple Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Redwood Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Redwood Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Safe",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Shirayuki",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Slingshot",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Soybean",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Spicy Curry",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Spring Rolls",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Spruce Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Spruce Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Spruce Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Squirrel Spawn Egg",
+      "reason": "spawn egg display class"
+    },
+    {
+      "name": "Stockpot",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Stove",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Straw Bale",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Stuffed Shulker",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Takoyaki",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Tall Beach Grass",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Tengu Tango",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Tortilla",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Warp Scroll",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Warped Chair",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Warped Drawer",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Warped Table",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Wild Soybean",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Willow Leaves",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Willow Stairs",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Wreath",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    },
+    {
+      "name": "Yashouma Dango",
+      "reason": "not an ingredient/material/tool-like class (generic policy)"
+    }
+  ]
+}

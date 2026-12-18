@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:coconut_fence",
+      "alternative": {
+        "item": "natures_spirit:coconut_fence"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:coconut_fence",
+      "alternative": {
+        "item": "ecologics:coconut_fence"
+      }
+    }
+  ]
+}

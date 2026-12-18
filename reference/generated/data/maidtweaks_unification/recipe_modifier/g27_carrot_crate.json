@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "cratedelight:carrot_crate",
+      "alternative": {
+        "item": "farmersdelight:carrot_crate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:carrot_crate",
+      "alternative": {
+        "item": "cratedelight:carrot_crate"
+      }
+    }
+  ]
+}

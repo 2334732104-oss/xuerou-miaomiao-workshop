@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:mahogany_slab",
+      "alternative": {
+        "item": "natures_spirit:mahogany_slab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:mahogany_slab",
+      "alternative": {
+        "item": "biomeswevegone:mahogany_slab"
+      }
+    }
+  ]
+}

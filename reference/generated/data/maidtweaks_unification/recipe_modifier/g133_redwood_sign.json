@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:redwood_sign",
+      "alternative": {
+        "item": "natures_spirit:redwood_sign"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:redwood_sign",
+      "alternative": {
+        "item": "biomeswevegone:redwood_sign"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "minersdelight:tentacles",
+      "alternative": {
+        "item": "oceansdelight:tentacles"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "oceansdelight:tentacles",
+      "alternative": {
+        "item": "minersdelight:tentacles"
+      }
+    }
+  ]
+}

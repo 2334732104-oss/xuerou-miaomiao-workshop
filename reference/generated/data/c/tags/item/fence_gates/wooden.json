@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "natures_spirit:aspen_fence_gate",
+    "natures_spirit:cypress_fence_gate",
+    "natures_spirit:fir_fence_gate",
+    "natures_spirit:mahogany_fence_gate",
+    "natures_spirit:maple_fence_gate",
+    "natures_spirit:redwood_fence_gate",
+    "natures_spirit:willow_fence_gate"
+  ]
+}

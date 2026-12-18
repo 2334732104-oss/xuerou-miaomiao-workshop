@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:redwood_sapling",
+      "alternative": {
+        "item": "natures_spirit:redwood_sapling"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:redwood_sapling",
+      "alternative": {
+        "item": "biomeswevegone:redwood_sapling"
+      }
+    }
+  ]
+}

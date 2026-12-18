@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:cypress_pressure_plate",
+      "alternative": {
+        "item": "natures_spirit:cypress_pressure_plate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:cypress_pressure_plate",
+      "alternative": {
+        "item": "biomeswevegone:cypress_pressure_plate"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:fir_sign",
+      "alternative": {
+        "item": "natures_spirit:fir_sign"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:fir_sign",
+      "alternative": {
+        "item": "biomeswevegone:fir_sign"
+      }
+    }
+  ]
+}

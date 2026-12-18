@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "snowyspirit:ginger_crate",
+      "alternative": {
+        "item": "ubesdelight:ginger_crate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "ubesdelight:ginger_crate",
+      "alternative": {
+        "item": "snowyspirit:ginger_crate"
+      }
+    }
+  ]
+}

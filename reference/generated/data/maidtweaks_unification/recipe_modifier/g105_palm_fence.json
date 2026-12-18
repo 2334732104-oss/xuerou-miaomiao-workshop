@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:palm_fence",
+      "alternative": {
+        "item": "crabbersdelight:palm_fence"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:palm_fence",
+      "alternative": {
+        "item": "biomeswevegone:palm_fence"
+      }
+    }
+  ]
+}

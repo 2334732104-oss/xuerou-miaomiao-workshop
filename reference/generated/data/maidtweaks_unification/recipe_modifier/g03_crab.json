@@ -1,0 +1,47 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:crab",
+      "alternative": {
+        "item": "mystias_izakaya:pang_xie"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:crab",
+      "alternative": {
+        "item": "youkaisfeasts:crab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:pang_xie",
+      "alternative": {
+        "item": "crabbersdelight:crab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:pang_xie",
+      "alternative": {
+        "item": "youkaisfeasts:crab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:crab",
+      "alternative": {
+        "item": "crabbersdelight:crab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:crab",
+      "alternative": {
+        "item": "mystias_izakaya:pang_xie"
+      }
+    }
+  ]
+}

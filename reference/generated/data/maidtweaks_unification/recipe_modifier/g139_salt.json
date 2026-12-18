@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "expandeddelight:salt",
+      "alternative": {
+        "item": "vegandelight:salt"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "vegandelight:salt",
+      "alternative": {
+        "item": "expandeddelight:salt"
+      }
+    }
+  ]
+}

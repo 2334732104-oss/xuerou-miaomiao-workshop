@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:coconut_planks",
+      "alternative": {
+        "item": "natures_spirit:coconut_planks"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:coconut_planks",
+      "alternative": {
+        "item": "ecologics:coconut_planks"
+      }
+    }
+  ]
+}

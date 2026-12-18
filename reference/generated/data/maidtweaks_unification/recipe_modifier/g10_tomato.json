@@ -1,0 +1,47 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:tomato",
+      "alternative": {
+        "item": "kaleidoscope_cookery:tomato"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:tomato",
+      "alternative": {
+        "item": "mystias_izakaya:xi_hong_shi"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_cookery:tomato",
+      "alternative": {
+        "item": "farmersdelight:tomato"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_cookery:tomato",
+      "alternative": {
+        "item": "mystias_izakaya:xi_hong_shi"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:xi_hong_shi",
+      "alternative": {
+        "item": "farmersdelight:tomato"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:xi_hong_shi",
+      "alternative": {
+        "item": "kaleidoscope_cookery:tomato"
+      }
+    }
+  ]
+}

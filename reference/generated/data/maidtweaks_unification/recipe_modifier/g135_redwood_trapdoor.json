@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:redwood_trapdoor",
+      "alternative": {
+        "item": "natures_spirit:redwood_trapdoor"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:redwood_trapdoor",
+      "alternative": {
+        "item": "biomeswevegone:redwood_trapdoor"
+      }
+    }
+  ]
+}

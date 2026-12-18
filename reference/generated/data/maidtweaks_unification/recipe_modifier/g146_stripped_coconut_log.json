@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:stripped_coconut_log",
+      "alternative": {
+        "item": "natures_spirit:stripped_coconut_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:stripped_coconut_log",
+      "alternative": {
+        "item": "ecologics:stripped_coconut_log"
+      }
+    }
+  ]
+}

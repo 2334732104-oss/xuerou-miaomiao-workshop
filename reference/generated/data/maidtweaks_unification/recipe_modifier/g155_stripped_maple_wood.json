@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:stripped_maple_wood",
+      "alternative": {
+        "item": "natures_spirit:stripped_maple_wood"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:stripped_maple_wood",
+      "alternative": {
+        "item": "biomeswevegone:stripped_maple_wood"
+      }
+    }
+  ]
+}

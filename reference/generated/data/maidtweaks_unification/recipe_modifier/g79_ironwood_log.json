@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:ironwood_log",
+      "alternative": {
+        "item": "twilightdelight:ironwood_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "twilightdelight:ironwood_log",
+      "alternative": {
+        "item": "biomeswevegone:ironwood_log"
+      }
+    }
+  ]
+}

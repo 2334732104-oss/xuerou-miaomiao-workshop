@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ends_delight:half_dragon_egg_shell",
+      "alternative": {
+        "item": "kaleidoscope_end:dragon_egg_shell"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_end:dragon_egg_shell",
+      "alternative": {
+        "item": "ends_delight:half_dragon_egg_shell"
+      }
+    }
+  ]
+}

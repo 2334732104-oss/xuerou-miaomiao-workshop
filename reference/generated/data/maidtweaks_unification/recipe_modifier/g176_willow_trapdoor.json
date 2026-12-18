@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:willow_trapdoor",
+      "alternative": {
+        "item": "natures_spirit:willow_trapdoor"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:willow_trapdoor",
+      "alternative": {
+        "item": "biomeswevegone:willow_trapdoor"
+      }
+    }
+  ]
+}

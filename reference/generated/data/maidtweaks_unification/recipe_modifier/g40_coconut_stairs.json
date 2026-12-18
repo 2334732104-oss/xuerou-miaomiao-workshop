@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:coconut_stairs",
+      "alternative": {
+        "item": "natures_spirit:coconut_stairs"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:coconut_stairs",
+      "alternative": {
+        "item": "ecologics:coconut_stairs"
+      }
+    }
+  ]
+}

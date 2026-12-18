@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "fruitsdelight:lemon",
+      "alternative": {
+        "item": "mystias_izakaya:ning_meng"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:ning_meng",
+      "alternative": {
+        "item": "fruitsdelight:lemon"
+      }
+    }
+  ]
+}

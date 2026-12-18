@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:glow_squid",
+      "alternative": {
+        "item": "minersdelight:glow_squid"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "minersdelight:glow_squid",
+      "alternative": {
+        "item": "culturaldelights:glow_squid"
+      }
+    }
+  ]
+}

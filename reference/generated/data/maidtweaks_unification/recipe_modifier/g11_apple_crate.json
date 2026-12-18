@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "cratedelight:apple_crate",
+      "alternative": {
+        "item": "fruitsdelight:apple_crate"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "fruitsdelight:apple_crate",
+      "alternative": {
+        "item": "cratedelight:apple_crate"
+      }
+    }
+  ]
+}

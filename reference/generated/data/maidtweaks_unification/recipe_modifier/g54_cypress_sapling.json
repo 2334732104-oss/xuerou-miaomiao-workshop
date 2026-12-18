@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:cypress_sapling",
+      "alternative": {
+        "item": "natures_spirit:cypress_sapling"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:cypress_sapling",
+      "alternative": {
+        "item": "biomeswevegone:cypress_sapling"
+      }
+    }
+  ]
+}

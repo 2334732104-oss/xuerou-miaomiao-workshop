@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "coffee_delight:coffee_beans_cooked",
+      "alternative": {
+        "item": "rusticdelight:roasted_coffee_beans"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "rusticdelight:roasted_coffee_beans",
+      "alternative": {
+        "item": "coffee_delight:coffee_beans_cooked"
+      }
+    }
+  ]
+}

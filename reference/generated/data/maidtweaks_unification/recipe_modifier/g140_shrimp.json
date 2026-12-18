@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "crabbersdelight:shrimp",
+      "alternative": {
+        "item": "mystias_izakaya:xia"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:xia",
+      "alternative": {
+        "item": "crabbersdelight:shrimp"
+      }
+    }
+  ]
+}

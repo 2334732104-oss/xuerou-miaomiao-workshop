@@ -1,0 +1,89 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "beautify:rope",
+      "alternative": {
+        "item": "farmersdelight:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "beautify:rope",
+      "alternative": {
+        "item": "supplementaries:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "beautify:rope",
+      "alternative": {
+        "item": "twilightforest:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:rope",
+      "alternative": {
+        "item": "beautify:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:rope",
+      "alternative": {
+        "item": "supplementaries:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:rope",
+      "alternative": {
+        "item": "twilightforest:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "supplementaries:rope",
+      "alternative": {
+        "item": "beautify:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "supplementaries:rope",
+      "alternative": {
+        "item": "farmersdelight:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "supplementaries:rope",
+      "alternative": {
+        "item": "twilightforest:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "twilightforest:rope",
+      "alternative": {
+        "item": "beautify:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "twilightforest:rope",
+      "alternative": {
+        "item": "farmersdelight:rope"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "twilightforest:rope",
+      "alternative": {
+        "item": "supplementaries:rope"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:willow_log",
+      "alternative": {
+        "item": "natures_spirit:willow_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:willow_log",
+      "alternative": {
+        "item": "biomeswevegone:willow_log"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "fruitsdelight:peach",
+      "alternative": {
+        "item": "mystias_izakaya:tao_zi"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:tao_zi",
+      "alternative": {
+        "item": "fruitsdelight:peach"
+      }
+    }
+  ]
+}

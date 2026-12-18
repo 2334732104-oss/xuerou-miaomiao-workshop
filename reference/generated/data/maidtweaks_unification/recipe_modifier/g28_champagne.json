@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_tavern:champagne",
+      "alternative": {
+        "item": "youkaisfeasts:champagne"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:champagne",
+      "alternative": {
+        "item": "kaleidoscope_tavern:champagne"
+      }
+    }
+  ]
+}

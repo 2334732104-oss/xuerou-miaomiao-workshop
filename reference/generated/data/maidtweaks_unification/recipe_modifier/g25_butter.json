@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:huang_you",
+      "alternative": {
+        "item": "youkaisfeasts:butter"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:butter",
+      "alternative": {
+        "item": "mystias_izakaya:huang_you"
+      }
+    }
+  ]
+}

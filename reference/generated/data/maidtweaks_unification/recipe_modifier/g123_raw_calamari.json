@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:raw_calamari",
+      "alternative": {
+        "item": "rusticdelight:calamari"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "rusticdelight:calamari",
+      "alternative": {
+        "item": "culturaldelights:raw_calamari"
+      }
+    }
+  ]
+}

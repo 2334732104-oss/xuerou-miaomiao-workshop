@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:stripped_redwood_log",
+      "alternative": {
+        "item": "natures_spirit:stripped_redwood_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:stripped_redwood_log",
+      "alternative": {
+        "item": "biomeswevegone:stripped_redwood_log"
+      }
+    }
+  ]
+}

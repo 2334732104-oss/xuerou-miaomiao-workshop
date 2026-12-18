@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:cypress_trapdoor",
+      "alternative": {
+        "item": "natures_spirit:cypress_trapdoor"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:cypress_trapdoor",
+      "alternative": {
+        "item": "biomeswevegone:cypress_trapdoor"
+      }
+    }
+  ]
+}

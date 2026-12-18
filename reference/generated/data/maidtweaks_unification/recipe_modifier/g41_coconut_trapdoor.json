@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:coconut_trapdoor",
+      "alternative": {
+        "item": "natures_spirit:coconut_trapdoor"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:coconut_trapdoor",
+      "alternative": {
+        "item": "ecologics:coconut_trapdoor"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:maple_log",
+      "alternative": {
+        "item": "natures_spirit:maple_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:maple_log",
+      "alternative": {
+        "item": "biomeswevegone:maple_log"
+      }
+    }
+  ]
+}

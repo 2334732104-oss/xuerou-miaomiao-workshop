@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:cooked_rice",
+      "alternative": {
+        "item": "kaleidoscope_cookery:cooked_rice"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_cookery:cooked_rice",
+      "alternative": {
+        "item": "farmersdelight:cooked_rice"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:fried_egg",
+      "alternative": {
+        "item": "kaleidoscope_cookery:fried_egg"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_cookery:fried_egg",
+      "alternative": {
+        "item": "farmersdelight:fried_egg"
+      }
+    }
+  ]
+}

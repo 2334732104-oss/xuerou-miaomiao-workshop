@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:pink_sand",
+      "alternative": {
+        "item": "natures_spirit:pink_sand"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:pink_sand",
+      "alternative": {
+        "item": "biomeswevegone:pink_sand"
+      }
+    }
+  ]
+}

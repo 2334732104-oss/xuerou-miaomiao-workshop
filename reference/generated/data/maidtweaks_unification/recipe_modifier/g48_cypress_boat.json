@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:cypress_boat",
+      "alternative": {
+        "item": "natures_spirit:cypress_boat"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:cypress_boat",
+      "alternative": {
+        "item": "biomeswevegone:cypress_boat"
+      }
+    }
+  ]
+}

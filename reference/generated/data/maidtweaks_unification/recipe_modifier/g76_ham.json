@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:ham",
+      "alternative": {
+        "item": "kaleidoscope_nether:ham"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_nether:ham",
+      "alternative": {
+        "item": "farmersdelight:ham"
+      }
+    }
+  ]
+}

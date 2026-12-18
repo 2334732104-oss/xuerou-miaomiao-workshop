@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:redwood_boat",
+      "alternative": {
+        "item": "natures_spirit:redwood_boat"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:redwood_boat",
+      "alternative": {
+        "item": "biomeswevegone:redwood_boat"
+      }
+    }
+  ]
+}

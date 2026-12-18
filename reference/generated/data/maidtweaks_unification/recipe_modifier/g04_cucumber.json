@@ -1,0 +1,47 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:cucumber",
+      "alternative": {
+        "item": "mystias_izakaya:huang_gua"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "culturaldelights:cucumber",
+      "alternative": {
+        "item": "youkaisfeasts:cucumber"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:huang_gua",
+      "alternative": {
+        "item": "culturaldelights:cucumber"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:huang_gua",
+      "alternative": {
+        "item": "youkaisfeasts:cucumber"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:cucumber",
+      "alternative": {
+        "item": "culturaldelights:cucumber"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "youkaisfeasts:cucumber",
+      "alternative": {
+        "item": "mystias_izakaya:huang_gua"
+      }
+    }
+  ]
+}

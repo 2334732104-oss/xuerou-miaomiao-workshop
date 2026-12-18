@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "expandeddelight:sweet_potato",
+      "alternative": {
+        "item": "mystias_izakaya:di_gua"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:di_gua",
+      "alternative": {
+        "item": "expandeddelight:sweet_potato"
+      }
+    }
+  ]
+}

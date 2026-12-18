@@ -1,0 +1,47 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:iron_knife",
+      "alternative": {
+        "item": "mystias_izakaya:iron_knife"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:iron_knife",
+      "alternative": {
+        "item": "weaponmod:knife.iron"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:iron_knife",
+      "alternative": {
+        "item": "farmersdelight:iron_knife"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "mystias_izakaya:iron_knife",
+      "alternative": {
+        "item": "weaponmod:knife.iron"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "weaponmod:knife.iron",
+      "alternative": {
+        "item": "farmersdelight:iron_knife"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "weaponmod:knife.iron",
+      "alternative": {
+        "item": "mystias_izakaya:iron_knife"
+      }
+    }
+  ]
+}

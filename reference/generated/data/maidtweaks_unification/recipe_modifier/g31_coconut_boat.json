@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ecologics:coconut_boat",
+      "alternative": {
+        "item": "natures_spirit:coconut_boat"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:coconut_boat",
+      "alternative": {
+        "item": "ecologics:coconut_boat"
+      }
+    }
+  ]
+}

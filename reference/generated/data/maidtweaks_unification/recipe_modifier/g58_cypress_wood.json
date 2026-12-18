@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:cypress_wood",
+      "alternative": {
+        "item": "natures_spirit:cypress_wood"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:cypress_wood",
+      "alternative": {
+        "item": "biomeswevegone:cypress_wood"
+      }
+    }
+  ]
+}

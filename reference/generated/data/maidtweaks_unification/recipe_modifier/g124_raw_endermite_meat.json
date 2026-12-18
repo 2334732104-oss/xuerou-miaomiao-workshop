@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "ends_delight:raw_ender_mite_meat",
+      "alternative": {
+        "item": "kaleidoscope_end:raw_endermite_meat"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "kaleidoscope_end:raw_endermite_meat",
+      "alternative": {
+        "item": "ends_delight:raw_ender_mite_meat"
+      }
+    }
+  ]
+}

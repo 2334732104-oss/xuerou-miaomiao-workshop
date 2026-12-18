@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:maple_slab",
+      "alternative": {
+        "item": "natures_spirit:maple_slab"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:maple_slab",
+      "alternative": {
+        "item": "biomeswevegone:maple_slab"
+      }
+    }
+  ]
+}

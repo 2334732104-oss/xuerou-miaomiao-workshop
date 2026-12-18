@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:palo_verde_log",
+      "alternative": {
+        "item": "natures_spirit:palo_verde_log"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:palo_verde_log",
+      "alternative": {
+        "item": "biomeswevegone:palo_verde_log"
+      }
+    }
+  ]
+}

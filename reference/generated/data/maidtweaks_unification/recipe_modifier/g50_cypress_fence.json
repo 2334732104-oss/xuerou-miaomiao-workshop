@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "biomeswevegone:cypress_fence",
+      "alternative": {
+        "item": "natures_spirit:cypress_fence"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "natures_spirit:cypress_fence",
+      "alternative": {
+        "item": "biomeswevegone:cypress_fence"
+      }
+    }
+  ]
+}

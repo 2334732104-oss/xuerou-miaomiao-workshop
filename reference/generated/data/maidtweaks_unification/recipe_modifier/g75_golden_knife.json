@@ -1,0 +1,19 @@
+{
+  "target_recipes": "*",
+  "modifiers": [
+    {
+      "type": "add_alternative",
+      "ingredients": "farmersdelight:golden_knife",
+      "alternative": {
+        "item": "weaponmod:knife.gold"
+      }
+    },
+    {
+      "type": "add_alternative",
+      "ingredients": "weaponmod:knife.gold",
+      "alternative": {
+        "item": "farmersdelight:golden_knife"
+      }
+    }
+  ]
+}
