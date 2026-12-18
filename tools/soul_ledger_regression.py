@@ -257,6 +257,24 @@ class Regression:
             self.check(after_ring.get("item") == "touhou_little_maid:film" and after_ring.get("count") == 1, "duplicate film is NOT consumed while maid authoritative ACTIVE", report)
             self.check(self.log_has(f"film revival refused: maid={mid} reason=already_alive"), "preflight guard logged already_alive refusal", report)
             self.save(); self.check(self.archive_records()[mid]["Gen"] == 6, "refused duplicate film leaves archive generation unchanged", report)
+            # Stale-generation guard: kill the revived Gen6 incarnation again so
+            # archive is DEAD Gen6, while the still-held film came from the older
+            # Gen4 death tombstone. It must be refused as stale and not consumed.
+            self.cmd('damage @e[type=touhou_little_maid:maid,x=240,y=120,z=300,distance=..20,tag=!hina,limit=1] 1000 minecraft:generic', wait=3)
+            self.save(); rec = self.archive_records()[mid]
+            self.check(rec["State"] == 1 and rec["Gen"] == 6, "second death records DEAD Gen6 while old Gen4 film remains", report)
+            held = self.state(radius=2)["mainHand"]
+            self.check(held.get("item") == "touhou_little_maid:film" and held.get("count") == 1, "old-generation film still held after second death", report)
+            ub3 = self.agent({"action": "use_block", "x": self.x, "y": self.y, "z": self.z, "hand": "main", "face": "up"})
+            time.sleep(0.8)
+            self.check(ub3["ok"], "stale film bed interaction handled without crash", report)
+            after_stale = self.state(radius=2)["mainHand"]
+            self.check(after_stale.get("item") == "touhou_little_maid:film" and after_stale.get("count") == 1, "stale Gen4 film is NOT consumed when archive DEAD Gen6", report)
+            self.check(self.log_has(f"film revival refused: maid={mid} reason=stale_film_gen=4 authority=6"), "preflight guard logged stale generation refusal", report)
+            st_after = self.state(radius=8, type="touhou_little_maid:maid")
+            self.check(len([e for e in st_after["entities"] if e["uuid"] == mid]) == 0, "stale film did not resurrect old-generation body", report)
+            self.save(); rec = self.archive_records()[mid]
+            self.check(rec["State"] == 1 and rec["Gen"] == 6, "archive stays DEAD Gen6 after stale film refused", report)
         else:
             report.append((False, "duplicate film guard test skipped: source tombstone not found"))
             print("SKIP duplicate film guard: no tombstone")
