@@ -60,9 +60,8 @@ public final class MaidConfig {
     public static final ModConfigSpec.IntValue CLIFF_DEPTH;
     public static final ModConfigSpec.BooleanValue AVOID_DEEP_WATER;
 
-    // 女仆重生（独立分支 maidtweaks-maid-respawn）
-    public static final ModConfigSpec.BooleanValue MAID_RESPAWN_ENABLED;
-    public static final ModConfigSpec.BooleanValue MAID_RESPAWN_FALLBACK_WORLD_SPAWN;
+    // 胶片右键床免费复活（独立分支 maidtweaks-maid-respawn）
+    public static final ModConfigSpec.BooleanValue MAID_BED_REVIVE_ENABLED;
 
     // 游泳
     public static final ModConfigSpec.BooleanValue SWIM_BUFF_ENABLED;
@@ -219,12 +218,10 @@ public final class MaidConfig {
                 .define("loadUnloadedChunk", true);
         b.pop();
 
-        b.comment("女仆重生：女仆死亡后在上一次真正睡过的床上重生（同 UUID/背包/养成数据，不产生复制体）")
+        b.comment("胶片床边复活：保留 TLM 原版死亡/墓碑/胶片逻辑，只新增拿着死亡女仆胶片右键床即可免费复活")
                 .push("maidRespawn");
-        MAID_RESPAWN_ENABLED = b.comment("女仆床上重生功能开关（true/false，默认 true）；从未睡过床的女仆仍按 TLM 原版死亡处理")
+        MAID_BED_REVIVE_ENABLED = b.comment("拿着死亡女仆的胶片右键床（含女仆床）直接复活开关（true/false，默认 true）；不消耗额外素材、不扣血、不需要祭坛/神龛；原版祭坛与神龛复活保持原样")
                 .define("enabled", true);
-        MAID_RESPAWN_FALLBACK_WORLD_SPAWN = b.comment("上次睡过的床被破坏/堵住或维度不存在时，是否像玩家一样退回主世界出生点重生（true/false，默认 true）；false 则按原版死亡处理")
-                .define("fallbackToWorldSpawn", true);
         b.pop();
 
         b.comment("客户端附加功能")
