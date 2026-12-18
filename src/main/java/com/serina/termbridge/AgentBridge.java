@@ -463,7 +463,18 @@ final class AgentBridge {
             Path target = dir.resolve("agent-response.json");
             Path tmp = dir.resolve("agent-response.json.tmp");
             Files.writeString(tmp, GSON.toJson(out), StandardCharsets.UTF_8);
-            Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            // Windows: a client polling the response can briefly hold it open,
+            // making the atomic rename fail with AccessDeniedException. Retry
+            // instead of losing the completed action's response.
+            for (int attempt = 0; ; attempt++) {
+                try {
+                    Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+                    break;
+                } catch (java.nio.file.FileSystemException busy) {
+                    if (attempt >= 24) throw busy;
+                    Thread.sleep(10);
+                }
+            }
         } catch (Throwable t) {
             LOGGER.warn("[termbridge] agent response write failed", t);
         }

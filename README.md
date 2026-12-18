@@ -80,3 +80,5 @@ python tools/agent_client.py use_block --x 248 --y 121 --z 305 --hand main
 ## 许可
 
 MIT。
+
+**并发轮询稳健性（2026-12-19 Round17）**：任务矩阵连续轮询时实测 Windows 上客户端短时持有 `agent-response.json` 导致服务端 `Files.move(tmp,target,ATOMIC_MOVE)` 抛 `AccessDeniedException`，原实现直接丢失响应使 `state` 超时。现已对 FileSystemException 进行最多25次×10ms重试；动作本身仍只执行一次，仅重试响应文件发布。新构建20,447 bytes SHA256 `FE25B4B6799AF6BA87A9D554157B8D829BC02E3AE9B28A07BDE8007FDC62BB8E`，已部署live；原失败日志归档ROADTEST-EVIDENCE-20261219/RT-SWEEP-001-agent-response-race-latest.log。
