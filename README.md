@@ -61,7 +61,9 @@
 | `save` | 无 | `server.saveEverything(false,true,true)`，用于把账本等 SavedData 落盘后离线核对。 |
 
 
-**回归证据（2026-12-19 02:00）**：通过下述客户端实际执行 `use_item`（手持有 UUID 组件 `touhou_little_maid:sakuya_bell_uuid` 的仆人铃）完成已加载召回、传送到 4200 格卸载后召回、传送到下界后跨维召回；死亡后对同一铃铛 `use_item` 没有生成实体且日志记录 `bell refused: maid ... is DEAD; revival hint shown to owner`；把 tombstone 内胶片放入空快捷栏后 `use_block` 右键测试红床成功，日志记录 `bed revive` 且同一 UUID 从 `DEAD Gen=4 → ACTIVE Gen=5`，手持钻石剑/铁胸甲/钻石头盔恢复。所有测试实体/平台/临时物品/TLM 自动备份/临时账本记录随后清理，干净重启后账本仅 4 只真实女仆。`attack`/`use_entity`/`look_at` 及完整回归脚本仍待下一步验证/沉淀；当前是开发版，不应在用户主存档随意运行破坏性动作。
+**回归证据（2026-12-19 02:00）**：通过下述客户端实际执行 `use_item`（手持有 UUID 组件 `touhou_little_maid:sakuya_bell_uuid` 的仆人铃）完成已加载召回、传送到 4200 格卸载后召回、传送到下界后跨维召回；死亡后对同一铃铛 `use_item` 没有生成实体且日志记录 `bell refused: maid ... is DEAD; revival hint shown to owner`；把 tombstone 内胶片放入空快捷栏后 `use_block` 右键测试红床成功，日志记录 `bed revive` 且同一 UUID 从 `DEAD Gen=4 → ACTIVE Gen=5`，手持钻石剑/铁胸甲/钻石头盔恢复。所有测试实体/平台/临时物品/TLM 自动备份/临时账本记录随后清理，干净重启后账本仅 4 只真实女仆。
+
+**其余动作验证（2026-12-19 02:46，Round 8）**：临时猪（tag mt_agent_pig，Health10）作为无害夹具，Agent `look_at (243.5,74.8,303.5)` 后 `state` 朝向从 yaw0/pitch0 变为 yaw -81.19/pitch10.03；空快捷栏8放胡萝卜选择后 `use_entity` 返回 `consumesAction=true/SUCCESS`（创造模式不消耗胡萝卜）；`attack` 返回 `attacked=true/targetHealthAfter=9.0`，随后状态读到猪 Health9.0。测试猪已 kill、胡萝卜槽清空、玩家恢复 `(238.92,74,302.79)` yaw0/pitch0。至此 state/select_slot/look_at/use_block/use_item/use_entity/attack/save 全部至少各有一次真实验证；完整自动化回归脚本见 maidtweaks-soul-ledger `tools/soul_ledger_regression.py`（48断言）。当前仍是测试开发工具，不应在用户主存档随意运行破坏性动作。
 
 标准库 Python 客户端位于 `tools/agent_client.py`（无第三方依赖）：
 
