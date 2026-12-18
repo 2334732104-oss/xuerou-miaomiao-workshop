@@ -1,38 +1,40 @@
 package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidDeathEvent;
-import com.github.tartaricacid.touhoulittlemaid.api.event.MaidTickEvent;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import java.io.IOException;
 import java.lang.ref.WeakReference;
-import java.nio.file.AtomicMoveNotSupportedException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtIo;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** Event glue for {@link MaidSoulArchive}; server side only, never cancels death. */
+/**
+ * Performance-first event glue for {@link MaidSoulArchive}.
+ *
+ * No per-maid per-tick listener. Lifecycle events (join/leave/death/recall)
+ * update the archive immediately; a single cheap server tick gate runs at
+ * most once per second and only refreshes maids whose low-frequency heartbeat
+ * is due. Identical serialized states are not recommitted.
+ */
 @EventBusSubscriber(modid = MaidTweaksMod.MODID)
 public final class MaidSoulArchiveEvents {
-    private static final int MIRROR_INTERVAL_TICKS = 20;
+    /** Global gate, checked once per second rather than doing work every tick. */
+    private static final int SCHEDULER_GATE_TICKS = 20;
+    /** Online heartbeat for the immediate snapshot: at most once per 10 seconds per maid. */
+    public static final int IMMEDIATE_REFRESH_TICKS = 200;
     private static final Map<UUID, WeakReference<EntityMaid>> LIVE = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> LAST_REFRESH_TICK = new ConcurrentHashMap<>();
     private static final Set<UUID> IN_TRANSFER = ConcurrentHashMap.newKeySet();
+
     private MaidSoulArchiveEvents() {
     }
 
@@ -61,7 +63,7 @@ public final class MaidSoulArchiveEvents {
 
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && MaidConfig.ENABLED.get()) {
             MaidSoulArchive.get(player.server).accountIdFor(player.getUUID());
         }
     }
@@ -76,6 +78,7 @@ public final class MaidSoulArchiveEvents {
                 event.setCanceled(true);
             } else {
                 track(maid);
+                LAST_REFRESH_TICK.put(maid.getUUID(), (long) server.getTickCount());
             }
         } catch (Throwable t) {
             MaidTweaksMod.LOGGER.warn("[maidtweaks] soul archive join handling failed: {}", t.toString());
@@ -88,10 +91,12 @@ public final class MaidSoulArchiveEvents {
         if (!MaidConfig.ENABLED.get()) return;
         UUID id = maid.getUUID();
         LIVE.remove(id);
+        LAST_REFRESH_TICK.remove(id);
         if (IN_TRANSFER.contains(id)) return;
         try {
             MinecraftServer server = level.getServer();
-            if (server != null && maid.isAlive() && !maid.isRemoved()) {
+            // isRemoved() may already be true during chunk unload; saveWithoutId still works on this object.
+            if (server != null && maid.isAlive()) {
                 MaidSoulArchive.get(server).mirrorLive(maid, server.getTickCount());
             }
         } catch (Throwable t) {
@@ -99,27 +104,33 @@ public final class MaidSoulArchiveEvents {
         }
     }
 
+    /** One global, throttled maintenance pass. No per-maid tick hooks. */
     @SubscribeEvent
-    public static void onMaidTick(MaidTickEvent event) {
-        EntityMaid maid = event.getMaid();
-        if (!MaidConfig.ENABLED.get() || !(maid.level() instanceof ServerLevel level)) return;
-        UUID id = maid.getUUID();
-        if (IN_TRANSFER.contains(id)) return;
+    public static void onServerTick(ServerTickEvent.Post event) {
+        MinecraftServer server = event.getServer();
+        int now = server.getTickCount();
+        if (now % SCHEDULER_GATE_TICKS != 0) return;
+        if (!MaidConfig.ENABLED.get() || LIVE.isEmpty()) return;
         try {
-            MinecraftServer server = level.getServer();
             MaidSoulArchive archive = MaidSoulArchive.get(server);
-            if (!archive.validateLive(maid)) {
-                LIVE.remove(id);
-                event.setCanceled(true);
-                return;
-            }
-            LIVE.put(id, new WeakReference<>(maid));
-            if (maid.tickCount % MIRROR_INTERVAL_TICKS == 0) {
+            for (Map.Entry<UUID, WeakReference<EntityMaid>> entry : LIVE.entrySet()) {
+                UUID id = entry.getKey();
+                EntityMaid maid = entry.getValue().get();
+                if (maid == null || maid.isRemoved() || !maid.isAlive() || IN_TRANSFER.contains(id)) {
+                    if (maid == null || maid.isRemoved() || !maid.isAlive()) {
+                        LIVE.remove(id, entry.getValue());
+                        LAST_REFRESH_TICK.remove(id);
+                    }
+                    continue;
+                }
+                long last = LAST_REFRESH_TICK.getOrDefault(id, Long.MIN_VALUE / 2);
+                if ((long) now - last < IMMEDIATE_REFRESH_TICKS) continue;
+                LAST_REFRESH_TICK.put(id, (long) now);
                 archive.mirrorLive(maid, server.getTickCount());
             }
         } catch (Throwable t) {
-            if ((maid.tickCount & 255) == 0) {
-                MaidTweaksMod.LOGGER.warn("[maidtweaks] soul archive mirror failed: {}", t.toString());
+            if (now % 1200 == 0) {
+                MaidTweaksMod.LOGGER.warn("[maidtweaks] soul archive maintenance failed: {}", t.toString());
             }
         }
     }
@@ -134,6 +145,7 @@ public final class MaidSoulArchiveEvents {
             MinecraftServer server = level.getServer();
             MaidSoulArchive.get(server).recordDeath(maid, server.getTickCount());
             LIVE.remove(maid.getUUID());
+            LAST_REFRESH_TICK.remove(maid.getUUID());
             MaidTweaksMod.LOGGER.info("[maidtweaks] soul archive stored death rollback snapshot for {}", maid.getUUID());
         } catch (Throwable t) {
             MaidTweaksMod.LOGGER.warn("[maidtweaks] soul archive death snapshot failed: {}", t.toString());

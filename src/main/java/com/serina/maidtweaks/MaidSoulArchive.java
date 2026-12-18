@@ -184,10 +184,21 @@ public final class MaidSoulArchive extends SavedData {
 
     /** Periodic or event-driven mirror of a loaded, alive, owned maid. */
     public boolean mirrorLive(EntityMaid maid, long serverTick) {
-        if (maid == null || !maid.isAlive() || maid.isRemoved() || maid.level().isClientSide()) return false;
+        // isRemoved() may already be true in EntityLeaveLevelEvent during chunk unload.
+        if (maid == null || !maid.isAlive() || maid.level().isClientSide()) return false;
+        UUID id = maid.getUUID();
+        CompoundTag existing = maids.get(id);
         CompoundTag rec = activeRecord(maid, serverTick);
         if (rec == null) return false;
-        maids.put(maid.getUUID(), rec);
+        // Deduplicate identical states: heartbeat serialization alone must not dirty SavedData.
+        if (existing != null
+                && existing.getLong("Gen") == rec.getLong("Gen")
+                && existing.getInt("State") == rec.getInt("State")
+                && existing.getLong("LastPeriodic") == rec.getLong("LastPeriodic")
+                && existing.getCompound("Snapshot").equals(rec.getCompound("Snapshot"))) {
+            return false;
+        }
+        maids.put(id, rec);
         setDirty();
         return true;
     }
