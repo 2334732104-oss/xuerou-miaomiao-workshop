@@ -1,9 +1,12 @@
 # 苦力怕微调 (Creeper Tweaks)
 
-> ## ⚠️ 未完成 / 未测试（WIP）
+> ## 🧪 未经实机验证（WIP 骨架，仅供 ideas 参考与留档）
 >
-> 本项目仍是开发中的早期版本。**不要直接用于正常存档。**
-> 实机测试通过后会把这里改成 ✅ 可用，并在 GitHub 发布可下载 jar。
+> 本项目仍是开发中的早期版本：代码已写出初版骨架并可通过仓库 CI 构建检查，但**未在游戏内实机验证**，不发布 Release jar，也不建议直接用于正常存档。这里先公开归档思路与源码，等实机测试通过后才改标可用。
+>
+> - **分支来源**：2026-12-06 从当时仓库早期主页索引（`main` 的 `605e76c`）切出的独立 WIP 分支，与新女仆/船分支源码无继承关系。
+> - **计划改进**：让原版苦力怕不主动锁敌、被攻击后再报仇；雪原变体和平化与右键喂食；通过实体注册名与事件兼容 Creeper Overhaul，不复制其代码。
+> - **潜在问题**：全部行为尚未实机验证，事件拦截可能被其他模组绕过或与其他 AI 模组冲突；喂食/冷却/整组喂食可能吞物品或误触交互；未与 Maid Guard 联动；上游改实体名会失效。详见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md)。
 
 Creeper Overhaul（苦力怕革新）联动扩展，同时调整原版苦力怕行为：
 
@@ -62,6 +65,6 @@ snowyFeedCooldownTicks = 10
 - 本项目：MIT，见 [LICENSE](LICENSE)
 - 第三方声明：见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 - 上游参考：[Creeper Overhaul](https://modrinth.com/mod/creeper-overhaul)
-- 相关项目：[Maid Guard](https://github.com/2334732104-oss/xuerou-miaomiao-mod-junkyard/releases/tag/maidguard-v1.0.2)
+- 相关项目：[Maid Guard](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/tree/maidguard)
 
 本项目不复制 Creeper Overhaul 的源代码，仅通过实体注册名与事件进行兼容。
