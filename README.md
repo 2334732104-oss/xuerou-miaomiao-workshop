@@ -82,3 +82,5 @@ python tools/agent_client.py use_block --x 248 --y 121 --z 305 --hand main
 MIT。
 
 **并发轮询稳健性（2026-12-19 Round17）**：任务矩阵连续轮询时实测 Windows 上客户端短时持有 `agent-response.json` 导致服务端 `Files.move(tmp,target,ATOMIC_MOVE)` 抛 `AccessDeniedException`，原实现直接丢失响应使 `state` 超时。现已对 FileSystemException 进行最多25次×10ms重试；动作本身仍只执行一次，仅重试响应文件发布。新构建20,447 bytes SHA256 `FE25B4B6799AF6BA87A9D554157B8D829BC02E3AE9B28A07BDE8007FDC62BB8E`，已部署live；原失败日志归档ROADTEST-EVIDENCE-20261219/RT-SWEEP-001-agent-response-race-latest.log。
+
+**完整已加载实体枚举（2026-12-19 Round25）**：RT-TASK-009观察到 `state` 半径查询偶发只返回三只真实女仆中的两只，而 vanilla selector/离线账本证明全部 ACTIVE。原实现用 `player.level().getEntities(player,box)` 的玩家附近即时集合，现 `ServerLevel#getAllEntities()` 枚举当前维度所有已加载实体并按AABB/type/tag过滤，跳过removed；客户端fallback保留。新构建20,593 bytes SHA256 `482D8D081052D681650B33BF03B537F968E8DF78E25807C6246255F1E3FC8A56`，部署live重启。连续20次 `state radius=1000 type=touhou_little_maid:maid` 每次均返回3只真实女仆（e34a/c3b1/0cdf），0次缺失；之前旧实现会随移动每采样缺不同一只。完整UUID采样证据notes ROADTEST-EVIDENCE-20261219/AGENT-STATE-FULLLEVEL-validation.json。仅提升已加载实体观测完整性，不宣称可枚举未加载区块。

@@ -180,12 +180,17 @@ final class AgentBridge {
         AABB box = p.getBoundingBox().inflate(radius);
         JsonArray entities = new JsonArray();
         int count = 0;
-        for (Entity e : p.level().getEntities(p, box, candidate -> {
-            if (!typeFilter.isEmpty() && !BuiltInRegistries.ENTITY_TYPE.getKey(candidate.getType()).toString().equals(typeFilter)) return false;
-            return tagFilter.isEmpty() || candidate.getTags().contains(tagFilter);
-        })) {
+        // ServerLevel#getAllEntities enumerates the whole loaded level. The old
+        // player-AABB getEntities path intermittently omitted an alive real maid
+        // that was moving/following (vanilla selector and ledger still had her).
+        Iterable<Entity> candidates = p.level() instanceof ServerLevel sl
+                ? sl.getAllEntities() : p.level().getEntities(p, box, e -> true);
+        for (Entity candidate : candidates) {
+            if (candidate.isRemoved() || !box.intersects(candidate.getBoundingBox())) continue;
+            if (!typeFilter.isEmpty() && !BuiltInRegistries.ENTITY_TYPE.getKey(candidate.getType()).toString().equals(typeFilter)) continue;
+            if (!tagFilter.isEmpty() && !candidate.getTags().contains(tagFilter)) continue;
             if (count++ >= 100) break;
-            entities.add(entity(e));
+            entities.add(entity(candidate));
         }
         out.add("entities", entities);
         out.addProperty("entityCount", entities.size());
