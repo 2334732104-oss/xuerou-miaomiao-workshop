@@ -50,6 +50,8 @@ public final class MaidSoulArchive extends SavedData {
     private final Map<UUID, UUID> accounts = new HashMap<>();
     /** maid UUID -> serialized archive record */
     private final Map<UUID, CompoundTag> maids = new HashMap<>();
+    /** Runtime-only flag: archive changed since the last local rotating backup. */
+    private boolean backupPending;
 
     private MaidSoulArchive() {
     }
@@ -74,6 +76,29 @@ public final class MaidSoulArchive extends SavedData {
         return archive;
     }
 
+    /** Marks both the vanilla SavedData dirty flag and our local backup rotation queue. */
+    private void markChanged() {
+        setDirty();
+        backupPending = true;
+    }
+
+    public boolean isBackupPending() {
+        return backupPending;
+    }
+
+    public void clearBackupPending() {
+        backupPending = false;
+    }
+
+    public void markBackupPending() {
+        backupPending = true;
+    }
+
+    /** Serializes the complete authoritative archive for a local rotating backup file. */
+    public CompoundTag exportSnapshot(HolderLookup.Provider registries) {
+        return save(new CompoundTag(), registries);
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag accountList = new ListTag();
@@ -95,7 +120,7 @@ public final class MaidSoulArchive extends SavedData {
         if (id == null) {
             id = UUID.randomUUID();
             accounts.put(playerId, id);
-            setDirty();
+            markChanged();
         }
         return id;
     }
@@ -150,7 +175,7 @@ public final class MaidSoulArchive extends SavedData {
         CompoundTag rec = activeRecord(maid, serverTick);
         if (rec == null) return false;
         maids.put(maid.getUUID(), rec);
-        setDirty();
+        markChanged();
         return true;
     }
 
@@ -168,7 +193,7 @@ public final class MaidSoulArchive extends SavedData {
         data.putUUID(KEY_ACCOUNT, account);
         CompoundTag rec = newRecord(id, owner, account, gen, STATE_DEAD, maid, serverTick);
         maids.put(id, rec);
-        setDirty();
+        markChanged();
     }
 
     /**
@@ -263,7 +288,7 @@ public final class MaidSoulArchive extends SavedData {
             MaidSummonUtil.arrive(copy, player);
             CompoundTag stored = newRecord(maidId, rec.getUUID("Owner"), account, newGen, STATE_ACTIVE, copy, player.server.getTickCount());
             maids.put(maidId, stored);
-            setDirty();
+            markChanged();
             MaidSoulArchiveEvents.track(copy);
             return copy;
         } catch (Throwable t) {
