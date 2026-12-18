@@ -61,6 +61,17 @@
 | `save` | 无 | `server.saveEverything(false,true,true)`，用于把账本等 SavedData 落盘后离线核对。 |
 
 
+**回归证据（2026-12-19 02:00）**：通过下述客户端实际执行 `use_item`（手持有 UUID 组件 `touhou_little_maid:sakuya_bell_uuid` 的仆人铃）完成已加载召回、传送到 4200 格卸载后召回、传送到下界后跨维召回；死亡后对同一铃铛 `use_item` 没有生成实体且日志记录 `bell refused: maid ... is DEAD; revival hint shown to owner`；把 tombstone 内胶片放入空快捷栏后 `use_block` 右键测试红床成功，日志记录 `bed revive` 且同一 UUID 从 `DEAD Gen=4 → ACTIVE Gen=5`，手持钻石剑/铁胸甲/钻石头盔恢复。所有测试实体/平台/临时物品/TLM 自动备份/临时账本记录随后清理，干净重启后账本仅 4 只真实女仆。`attack`/`use_entity`/`look_at` 及完整回归脚本仍待下一步验证/沉淀；当前是开发版，不应在用户主存档随意运行破坏性动作。
+
+标准库 Python 客户端位于 `tools/agent_client.py`（无第三方依赖）：
+
+```text
+set TERMBRIDGE_DIR=<实例>\config\termbridge
+python tools/agent_client.py state --radius 8 --type touhou_little_maid:maid
+python tools/agent_client.py use_item --hand main
+python tools/agent_client.py use_block --x 248 --y 121 --z 305 --hand main
+```
+
 ## 许可
 
 MIT。
