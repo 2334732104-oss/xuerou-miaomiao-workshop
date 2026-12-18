@@ -1,6 +1,7 @@
 package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidDeathEvent;
+import com.github.tartaricacid.touhoulittlemaid.api.event.MaidAndItemTransformEvent;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.world.backups.MaidBackupsManager;
 import java.lang.ref.WeakReference;
@@ -20,6 +21,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.living.AnimalTameEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -38,9 +40,29 @@ public final class MaidSoulArchiveEvents {
     /** Online heartbeat for the immediate snapshot: at most once per 10 seconds per maid. */
     public static final int IMMEDIATE_REFRESH_TICKS = 200;
     private static final Map<UUID, WeakReference<EntityMaid>> LIVE = new ConcurrentHashMap<>();
+    /** Maid objects that left visibility/chunk but may still hold a UUID reservation in the level entity manager. */
+    private static final Map<UUID, WeakReference<EntityMaid>> DORMANT = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> LAST_REFRESH_TICK = new ConcurrentHashMap<>();
     private static final Set<UUID> IN_TRANSFER = ConcurrentHashMap.newKeySet();
     private static final Queue<LegacyCandidate> LEGACY_QUEUE = new ConcurrentLinkedQueue<>();
+
+    /**
+     * TLM's film/altar revival creates EntityMaid with a fresh random UUID and
+     * only calls readAdditionalSaveData (not Entity.load), so the UUID stored
+     * in the film is otherwise ignored. Restore that original UUID before the
+     * entity joins; the soul ledger can then promote the same UUID record
+     * instead of accidentally enrolling a brand-new maid identity.
+     */
+    @SubscribeEvent
+    public static void onMaidFromItem(MaidAndItemTransformEvent.ToMaid event) {
+        EntityMaid maid = event.getMaid();
+        CompoundTag data = event.getData();
+        if (!data.hasUUID("UUID")) return;
+        UUID original = data.getUUID("UUID");
+        if (!original.equals(maid.getUUID())) {
+            maid.setUUID(original);
+        }
+    }
 
     private MaidSoulArchiveEvents() {
     }
@@ -55,6 +77,19 @@ public final class MaidSoulArchiveEvents {
 
     static void track(EntityMaid maid) {
         LIVE.put(maid.getUUID(), new WeakReference<>(maid));
+        DORMANT.remove(maid.getUUID());
+    }
+
+    /** Weak lookup of an entity that left visibility but may not be GC'd yet. Never scans levels. */
+    public static EntityMaid dormant(UUID id) {
+        WeakReference<EntityMaid> ref = DORMANT.get(id);
+        if (ref == null) return null;
+        EntityMaid maid = ref.get();
+        if (maid == null) {
+            DORMANT.remove(id, ref);
+            return null;
+        }
+        return maid;
     }
 
     public static EntityMaid live(UUID id) {
@@ -109,6 +144,25 @@ public final class MaidSoulArchiveEvents {
         }
     }
 
+    /**
+     * A wild maid may join the level before being tamed. When taming happens,
+     * enroll immediately and add her to the live index instead of waiting for
+     * an unrelated chunk reload.
+     */
+    @SubscribeEvent
+    public static void onAnimalTamed(AnimalTameEvent event) {
+        if (!(event.getEntity() instanceof EntityMaid maid) || !(maid.level() instanceof ServerLevel level)) return;
+        if (!MaidConfig.ENABLED.get() || maid.getOwnerUUID() == null) return;
+        try {
+            MinecraftServer server = level.getServer();
+            MaidSoulArchive.get(server).mirrorLive(maid, server.getTickCount());
+            track(maid);
+            LAST_REFRESH_TICK.put(maid.getUUID(), (long) server.getTickCount());
+        } catch (Throwable t) {
+            MaidTweaksMod.LOGGER.warn("[maidtweaks] soul archive taming enrollment failed: {}", t.toString());
+        }
+    }
+
     @SubscribeEvent
     public static void onEntityLeave(EntityLeaveLevelEvent event) {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof EntityMaid maid)) return;
@@ -117,6 +171,7 @@ public final class MaidSoulArchiveEvents {
         LIVE.remove(id);
         LAST_REFRESH_TICK.remove(id);
         if (IN_TRANSFER.contains(id)) return;
+        if (maid.isAlive()) DORMANT.put(id, new WeakReference<>(maid));
         try {
             MinecraftServer server = level.getServer();
             // isRemoved() may already be true during chunk unload; saveWithoutId still works on this object.
@@ -186,6 +241,7 @@ public final class MaidSoulArchiveEvents {
             MinecraftServer server = level.getServer();
             MaidSoulArchive.get(server).recordDeath(maid, server.getTickCount());
             LIVE.remove(maid.getUUID());
+            DORMANT.remove(maid.getUUID());
             LAST_REFRESH_TICK.remove(maid.getUUID());
             MaidTweaksMod.LOGGER.info("[maidtweaks] soul archive stored death rollback snapshot for {}", maid.getUUID());
         } catch (Throwable t) {

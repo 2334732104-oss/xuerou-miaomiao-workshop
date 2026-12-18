@@ -351,7 +351,10 @@ public final class MaidSoulArchive extends SavedData {
             live = null;
             snapshot = rec.getCompound("Snapshot").copy();
         }
-        if (snapshot.isEmpty()) return null;
+        if (snapshot.isEmpty()) {
+            MaidTweaksMod.LOGGER.warn("[maidtweaks] soul recall precheck: empty snapshot id={}", maidId);
+            return null;
+        }
         long newGen = recGen + 1L;
         CompoundTag forgeData = snapshot.contains("NeoForgeData", Tag.TAG_COMPOUND)
                 ? snapshot.getCompound("NeoForgeData") : new CompoundTag();
@@ -361,8 +364,23 @@ public final class MaidSoulArchive extends SavedData {
         snapshot.putString("id", BuiltInRegistries.ENTITY_TYPE.getKey(EntityMaid.TYPE).toString());
 
         ServerLevel destination = player.serverLevel();
+        // Same-session unloaded entities can remain reserved in the level's
+        // entity manager even though they no longer tick or show up in queries.
+        // Evict that dormant old projection via our weak handle before adding
+        // the new authoritative copy with the same UUID.
+        EntityMaid dormant = MaidSoulArchiveEvents.dormant(maidId);
+        if (dormant != null && dormant != live) {
+            try {
+                if (!dormant.isRemoved()) dormant.discard();
+            } catch (Throwable ignored) {
+            }
+        }
         Optional<Entity> created = EntityType.create(snapshot, destination);
-        if (created.isEmpty() || !(created.get() instanceof EntityMaid copy)) return null;
+        if (created.isEmpty() || !(created.get() instanceof EntityMaid copy)) {
+            MaidTweaksMod.LOGGER.warn("[maidtweaks] soul recall precheck: EntityType.create empty/invalid id={} usableLive={} snapKeys={} snapId={} uuid={}",
+                    maidId, usableLive, snapshot.getAllKeys(), snapshot.getString("id"), snapshot.hasUUID("UUID") ? snapshot.getUUID("UUID") : "none");
+            return null;
+        }
         copy.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
         MaidSoulArchiveEvents.beginTransfer(maidId);
         try {
@@ -370,6 +388,8 @@ public final class MaidSoulArchive extends SavedData {
                 live.discard();
             }
             if (!destination.addFreshEntity(copy)) {
+                MaidTweaksMod.LOGGER.warn("[maidtweaks] soul recall precheck: addFreshEntity rejected id={} usableLive={} dormant={}",
+                        maidId, usableLive, dormant != null);
                 copy.discard();
                 return null;
             }

@@ -60,6 +60,10 @@ public final class MaidConfig {
     public static final ModConfigSpec.IntValue CLIFF_DEPTH;
     public static final ModConfigSpec.BooleanValue AVOID_DEEP_WATER;
 
+    // 胶片右键床免费复活（独立分支 maidtweaks-maid-respawn）
+    public static final ModConfigSpec.BooleanValue MAID_BED_REVIVE_ENABLED;
+    public static final ModConfigSpec.BooleanValue MAID_KEEP_INVENTORY;
+
     // 游泳
     public static final ModConfigSpec.BooleanValue SWIM_BUFF_ENABLED;
     public static final ModConfigSpec.IntValue SWIM_RADIUS;
@@ -213,6 +217,18 @@ public final class MaidConfig {
                 .define("instantSummon", true);
         BELL_LOAD_UNLOADED_CHUNK = b.comment("女仆所在区块未加载时，临时加载区块再传送（true/false，默认 true）")
                 .define("loadUnloadedChunk", true);
+        b.pop();
+
+        b.comment("胶片床边复活：保留 TLM 原版死亡/墓碑/胶片逻辑，只新增拿着死亡女仆胶片右键床即可免费复活")
+                .push("maidRespawn");
+        MAID_BED_REVIVE_ENABLED = b.comment("拿着死亡女仆的胶片右键床（含女仆床）直接复活开关（true/false，默认 true）；不消耗额外素材、不扣血、不需要祭坛/神龛；原版祭坛与神龛复活保持原样")
+                .define("enabled", true);
+        b.pop();
+
+        b.comment("女仆死亡不掉落：默认开启。死亡时把女仆背包/装备/饰品/经验/背包内物品随胶片保存，胶片的任何复活方式都会把东西一起带回来；墓碑只留胶片，不重复掉物")
+                .push("maidKeepInventory");
+        MAID_KEEP_INVENTORY = b.comment("女仆死亡不掉落开关（true/false，默认 true）；关闭后恢复 TLM 原版：物品散放在死亡墓碑里，胶片复活只带回女仆本人")
+                .define("enabled", true);
         b.pop();
 
         b.comment("客户端附加功能")
