@@ -8,6 +8,7 @@ import com.serina.maidtweaks.MaidSoulArchiveEvents;
 import com.serina.maidtweaks.MaidSummonUtil;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -68,6 +69,13 @@ public abstract class ServantBellMixin {
         // source: persistent NBT archive. Destination is always the owner's
         // current level. Cross-dimension/unloaded are handled uniformly.
         MaidSoulArchive archive = MaidSoulArchive.get(player.server);
+        // Death is final for the bell: a dead maid cannot answer. Do not fall
+        // through to TLM's own bell search either; explain the next step once.
+        if (archive.isRecordedDead(player.getUUID(), id)) {
+            player.displayClientMessage(Component.translatable("maidtweaks.bell.maid_dead"), true);
+            player.getCooldowns().addCooldown((Item) (Object) this, 10);
+            return true;
+        }
         EntityMaid live = MaidSoulArchiveEvents.live(id);
         if (!MaidConfig.BELL_CROSS_DIMENSION.get() && live != null && live.level() != player.level()) {
             return false;

@@ -124,6 +124,12 @@ public final class MaidSoulArchive extends SavedData {
         return rec == null ? null : rec.copy();
     }
 
+    /** True only when this owner's maid is recorded as actually dead in the ledger. */
+    public boolean isRecordedDead(UUID ownerId, UUID maidId) {
+        CompoundTag rec = maids.get(maidId);
+        return rec != null && rec.getInt("State") == STATE_DEAD && ownerId.equals(rec.getUUID("Owner"));
+    }
+
     private CompoundTag activeRecord(EntityMaid maid, long serverTick) {
         UUID owner = maid.getOwnerUUID();
         if (owner == null) return null;
