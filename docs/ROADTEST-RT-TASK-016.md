@@ -38,3 +38,9 @@ TLM 原版 `touhou_little_maid:feed` 在当前完整环境能把熟牛排喂给�
 - Agent设`task=touhou_little_maid:feed`后30帧约15秒：wall0.52即 `maidTask=feed, nonCore=work, mainCount=7, Food=1, Health=20`，hunger全程false；至wall15.02始终 count7、Food1、Health20，女仆在平台漫游，任务feed/work无变化。也就是**初置8→开启feed后首帧已7，且持续15秒未把Food从1提高**；单块消失的具体时刻未能确定（可能pre-feed阶段），但并非观察到的成功喂养，也不再测试满血低饱食时继续消耗。
 - 随后将任务切回idle，24帧约12秒：main始终cooked_beef count7，Food1/Health20不变，说明该阶段idle没有继续消耗，也没有发生成功喂食。此前Round37只在Health降到10（约半血）后才看到7→6→4、Food0→8→20、Health回升；结合TLM `MaidFeedOwnerTask`源码中`dying = health/max <0.5`仅影响LOWEST优先级、一般LOW仍应可喂，实际行为与源码意图存在差异/或另有消耗路径，本轮不把它定成我方缺陷；归为上游TLM/集成待查行为。对真实玩家而言：**半血以下确能喂起来，但满血低饱食是否应自动喂食及那1块消失原因需后续隔离/向upstream报告**。
 - 清理：立即creative+instant_health/saturation恢复，Agent确认Health20/Food20/creative/手空/effects仅water_breathing200原基线；杀ee4…/墓碑、clear81、tp回基地。hotbar原始7件完整slot7/8空；三真实hina idle/guardfalse Health40/104/40无墓碑。停服备份ee4…移到artifacts，archive污染归档删；重启clean。证据`RT-TASK-016B-*`及`RT-TASK-016B-followup-latest.log`。
+
+## Round39 追因修正：消失的单块熟牛排很可能是TLM女仆自己的“工作餐”，不是feed主人丢失
+
+- 进一步检查 decompiled TLM 发现 `MaidWorkMealTask`：在不睡眠、`maid.getTask().enableEating(maid)` 为真且 `FavorabilityManager.canAdd("work_meal")` 可加分时，会从主手/背包找 `DefaultMaidWorkMeal.isWorkMeal(stack)` 的食物并由女仆自己吃掉，`DefaultMaidWorkMeal.onMaidEat` 给女仆好感度加WORK_MEAL点数。该类存在于原版TLM，并非我们的 MaidTweaks/Maidguard 添加。
+- 这正好解释Round37/38：测试给女仆主手放的是可食用熟牛排；当她处于可eating的WORK/idle任务时，会自行消耗1块作为工作餐/好感度奖励，因此 **mainCount 8→7 与主人Food无变化可以同时发生，并非喂主人耗材未生效，也不是物品被吞**。Round38 idle-watch/count7不再减少，符合TLM工作餐加分冷却/上限（未逐项读取其内部CD数值）。我们在Round38把该单块列为“去向待查”是诚实当时信息；Round39按TLM源码路径更新为**自治工作餐解释（high confidence，未直接读好感度数值）**，撤回把它暗示成feed主人异常的因果，仅保留满血低饱食下feed未继续的实际行为观察。
+- 真正主人喂食证据仍是Round37后段：Health10(<半血)、Food0、main7时，→main6/Food8→main4/Food20，3块喂养到饱并回血。早期first beef是女仆自己工作餐的可能与后续source一致。后续验证feed主人时应在喂食前临时将食物放非主手/背包且了解TLM仍可找背包，或先让WORK_MEAL加分达上限，或改用一个不可自行食用的对照，避免把女仆工作餐算成主人消耗。
