@@ -1,5 +1,6 @@
 package com.serina.maidtweaks;
 
+import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -107,6 +108,11 @@ public final class ShipRiderStability {
                 compartment.getX() + rotated.x,
                 compartment.getY() - SEAT_BASE_Y + localY,
                 compartment.getZ() + rotated.z);
+        // Client presentation: track how far the maid actually moved in the
+        // compartment frame so a moving ship does not drive her walk cycle.
+        if (compartment.level().isClientSide() && passenger instanceof EntityMaid maid) {
+            ShipMaidAnimation.recordPositioned(maid, localX, localZ, compartment.level().getGameTime());
+        }
 
         if (passenger instanceof LivingEntity living) {
             float hullYaw = compartment.getYRot();

@@ -370,3 +370,10 @@
   - `tp` 船体到 990.5 / 992.5：牛、鸡随船同步平移且 Y 不变，证明由 compartment 链统一驱动。`tp` 船体 yaw 0→90：牛、鸡按旋转后的座位偏移重新落位，Y 不变，生物 yRot 被夹在船体 ±105° 内（牛相对角 −90 合法，故世界 yaw 保持 0）。
   - 清理：`kill` 测试牛/鸡/船 → 掉落物 3 个已清、scoreboard `mt_test` 已删；恢复游戏 tick 后复查测试点 30 格内 `alekiships:compartment_empty`、`vehicle_part`、`minecraft:item`、非玩家实体均为 0；世界回 screen=none。
 - 验证边界：以上为同进程集成服务端的数值验证；客户端远程插值路径在两次传送包与整段运行中无异常，但“肉眼不抖/不粘滞”的连续帧观感、真实海上长航、本地玩家驾驶/乘客两种视角、多人远程客户端、女仆本人上座与旧修正对比仍属**未完整实机验证**，等待 sensei 验收。
+
+### 2026-12-18 19:42–19:49 - 拼装船：第二项 女仆相对甲板动画 + 落水兜底
+
+- 代码（基于 ec1f170）：新增 `ShipMaidAnimation`、`EntityMaidShipAnimationMixin`（mixins.json 注册；仅客户端对乘船 `EntityMaid` 注入 `LivingEntity#updateWalkAnimation`，以 compartment 局部水平位移驱动原版 `WalkAnimationState`）；`ShipRiderStability.positionRider` 摆放女仆后记录局部样本；`MaidShipHandler` 新增 `LAST_ABOARD(shipId,gameTime)`、100 tick 宽限、32 格水平召回、绕过普通跟随过滤的 `overboard-recovery`，正常下船/换船/死亡清记忆。
+- 构建：`gradle compileJava --offline` BUILD SUCCESSFUL；`jar` 产物 228,058 bytes，SHA256 `A52ECB86AC4BFFEA2C5DFC14C9A935238A7F899454CE263FAE123A5027563B90`。
+- 部署：termbridge `quit` 正常退出；上一测试 live jar（223,153 bytes，SHA256 C50F7A65…）备份留档；覆盖 live 重启并 `open 12138`，19:48:39 `status screen=none level=minecraft:overworld … world=12138`，启动/进入世界无本项目 mixin/类加载异常。
+- 验证边界：**仅编译与启动冒烟**。行走周期改由局部样本驱动、女仆动画在真实移动船上是否完全不抖不滑步、停步过渡、上下船清理、TLM 各模型（Bedrock/Jecko/YSM 女仆）表现、以及真实把女仆从移动船甩落/落水后的 overboard-recovery 日志与恢复效果，都还需 sensei 在有女仆上船的实机场景验收；本轮未改存档、未召唤测试实体。

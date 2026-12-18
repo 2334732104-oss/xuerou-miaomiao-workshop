@@ -35,7 +35,16 @@ public final class MaidShipHandler {
     private static final int OWNER_AWAY_GRACE_TICKS = 20;
     private static final double BOARD_RADIUS = 12.0;
     private static final double RESCUE_RADIUS = 24.0;
+    /** How long a maid who was just aboard still qualifies for fall-out/overboard recovery. */
+    private static final int OVERBOARD_GRACE_TICKS = 100;
+    /** Horizontal recall radius for a maid who was thrown off the deck while the owner stays aboard. */
+    private static final double OVERBOARD_RECALL_RADIUS = 32.0;
     private static final Map<UUID, Integer> OWNER_AWAY_TICKS = new ConcurrentHashMap<>();
+    /** Last tick a maid was safely seated on the owner's current ship (server side, this handler only). */
+    private static final Map<UUID, AboardState> LAST_ABOARD = new ConcurrentHashMap<>();
+
+    private record AboardState(int shipEntityId, long gameTime) {
+    }
 
     private MaidShipHandler() {
     }
@@ -55,9 +64,11 @@ public final class MaidShipHandler {
 
     private static void handleMaid(EntityMaid maid, ServerLevel level) {
         UUID id = maid.getUUID();
+        long now = level.getGameTime();
         LivingEntity owner = maid.getOwner();
         if (owner == null || owner.level() != level || owner.isSpectator() || owner.isDeadOrDying()) {
             OWNER_AWAY_TICKS.remove(id);
+            LAST_ABOARD.remove(id);
             return;
         }
 
@@ -71,8 +82,11 @@ public final class MaidShipHandler {
             lockPassenger(maid);
             if (ownerOnShip && maidRoot == ownerRoot) {
                 OWNER_AWAY_TICKS.remove(id);
+                LAST_ABOARD.put(id, new AboardState(maidRoot.getId(), now));
                 return;
             }
+            // If she is on another ship than the owner, the owner's fallback no longer applies to her.
+            LAST_ABOARD.remove(id);
             int away = OWNER_AWAY_TICKS.getOrDefault(id, 0) + CHECK_INTERVAL_TICKS;
             OWNER_AWAY_TICKS.put(id, away);
             if (away >= OWNER_AWAY_GRACE_TICKS) {
@@ -83,33 +97,56 @@ public final class MaidShipHandler {
         }
 
         OWNER_AWAY_TICKS.remove(id);
+        AboardState memory = LAST_ABOARD.get(id);
+        boolean recentOverboard = memory != null
+                && ownerOnShip
+                && memory.shipEntityId == ownerRoot.getId()
+                && now - memory.gameTime <= OVERBOARD_GRACE_TICKS;
+        if (memory != null && !recentOverboard) {
+            LAST_ABOARD.remove(id);
+        }
         if (!ownerOnShip) return;
         if (maid.isPassenger()) return;
-        if (!maid.isAlive() || maid.isSleeping() || !maid.canBrainMoving() || maid.isHomeModeEnable()) return;
-        if (!maid.isRideable()) return;
-        if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) return;
-        if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) return;
+        if (!maid.isAlive()) {
+            LAST_ABOARD.remove(id);
+            return;
+        }
+        if (!recentOverboard) {
+            // Normal voluntary boarding still respects the maid's own behaviour.
+            if (maid.isSleeping() || !maid.canBrainMoving() || maid.isHomeModeEnable()) return;
+            if (!maid.isRideable()) return;
+            if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) return;
+            if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) return;
+        }
 
         Entity seat = AlekiShipsCompat.findFreePassengerSeat(ownerRoot, maid.position());
         if (seat == null) return;
 
         double seatDist2 = maid.distanceToSqr(seat);
         boolean onShipFootprint = isInsideShipFootprint(maid, ownerRoot);
-        boolean inWaterNearShip = maid.isInWater()
-                && maid.distanceToSqr(ownerRoot) <= RESCUE_RADIUS * RESCUE_RADIUS;
+        double shipDist2 = maid.distanceToSqr(ownerRoot);
+        boolean inWaterNearShip = maid.isInWater() && shipDist2 <= RESCUE_RADIUS * RESCUE_RADIUS;
+        // She was safely aboard this very ship moments ago but is no longer a
+        // passenger: she was thrown off / fell overboard / slipped through the
+        // deck while the owner stayed aboard. Catch her before she sinks or
+        // walks away on her own; this bypasses follow-mode filters on purpose.
+        boolean overboardNear = recentOverboard && shipDist2 <= OVERBOARD_RECALL_RADIUS * OVERBOARD_RECALL_RADIUS;
 
         // Never send her on a long walk toward a moving deck-edge seat.
         // Board directly when close, already on the ship's footprint, or when
         // rescuing her from water beside the ship.
-        if (seatDist2 <= BOARD_RADIUS * BOARD_RADIUS || onShipFootprint || inWaterNearShip) {
-            String reason = onShipFootprint ? "on-ship-footprint"
+        if (seatDist2 <= BOARD_RADIUS * BOARD_RADIUS || onShipFootprint || inWaterNearShip || overboardNear) {
+            String reason = overboardNear ? "overboard-recovery"
+                    : onShipFootprint ? "on-ship-footprint"
                     : inWaterNearShip ? "water-rescue" : "near-seat";
             boolean boarded = maid.startRiding(seat, true);
             if (boarded) {
                 lockPassenger(maid);
-                if (inWaterNearShip) {
+                if (inWaterNearShip || overboardNear) {
                     maid.fallDistance = 0.0F;
+                    maid.setDeltaMovement(Vec3.ZERO);
                 }
+                LAST_ABOARD.put(id, new AboardState(ownerRoot.getId(), now));
                 MaidTweaksMod.LOGGER.info("[maidtweaks] ship board maid={} seat={} ship={} dist={} reason={}",
                         id, seat.getId(), ownerRoot.getId(),
                         String.format("%.1f", Math.sqrt(seatDist2)), reason);
@@ -140,6 +177,7 @@ public final class MaidShipHandler {
     }
 
     private static void dismountFromShip(EntityMaid maid, Entity ship, String reason) {
+        LAST_ABOARD.remove(maid.getUUID());
         Entity compartment = maid.getVehicle();
         Vec3 target = AlekiShipsCompat.dismountLocation(compartment, maid);
         if (target == null) {

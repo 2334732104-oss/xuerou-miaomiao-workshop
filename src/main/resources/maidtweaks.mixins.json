@@ -28,6 +28,7 @@
     "BuzzardBoardFixMixin",
     "CivilianAnyPlayerControlMixin",
     "AlekiShipPassengerSeatMixin",
+    "EntityMaidShipAnimationMixin",
     "AlekiShipHullStabilityMixin",
     "AlekiShipRemoteTickMixin",
     "AlekiShipCompartmentLerpMixin"
