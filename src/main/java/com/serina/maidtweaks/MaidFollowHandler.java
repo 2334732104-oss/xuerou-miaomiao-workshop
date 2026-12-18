@@ -1,6 +1,7 @@
 package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.github.tartaricacid.touhoulittlemaid.api.task.IMaidTask;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -76,6 +77,11 @@ public final class MaidFollowHandler {
                 if (maid.getPersistentData().getBoolean("maidtweaks_going_to_bed")) continue;
                 if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) continue;
                 if (maid.getTarget() != null || maid.getPersistentData().getBoolean("maidguard_active")) continue;
+                // Road test RT-TASK-005: follow/recall is for the idle escort
+                // task only. Teleporting a working maid (e.g. addon furnace)
+                // yanks her away from her workstation when the owner moves.
+                IMaidTask currentTask = maid.getTask();
+                if (currentTask == null || !"idle".equals(currentTask.getUid().getPath())) continue;
                 LivingEntity owner = maid.getOwner();
                 if (owner == null || owner.level() != level || owner.isSpectator() || owner.isDeadOrDying()) continue;
                 MaidFollowHandler.tickFollow(maid, owner);
@@ -348,6 +354,8 @@ public final class MaidFollowHandler {
     public static boolean tryTeleport(EntityMaid maid, LivingEntity owner) {
         if (!MaidFollowHandler.followConditionsMet(maid, owner)) return false;
         if (maid.isHomeModeEnable()) return false;
+        IMaidTask currentTask = maid.getTask();
+        if (currentTask == null || !"idle".equals(currentTask.getUid().getPath())) return false;
         if (MaidSleepHandler.isSleepingOrGoingToBed(maid)) return false;
         double distSqr = maid.distanceToSqr(owner);
         double recall = MaidFollowHandler.recallRadiusBlocks(owner);
