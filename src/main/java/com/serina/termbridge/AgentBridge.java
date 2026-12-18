@@ -28,6 +28,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.Holder;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -132,6 +135,7 @@ final class AgentBridge {
         out.addProperty("pitch", p.getXRot());
         out.addProperty("health", p.getHealth());
         out.addProperty("food", p.getFoodData().getFoodLevel());
+        out.add("effects", effects(p));
         out.addProperty("gameMode", p.gameMode.getGameModeForPlayer().getName());
         out.addProperty("selectedSlot", p.getInventory().selected);
         out.add("mainHand", stack(p.getMainHandItem()));
@@ -202,6 +206,7 @@ final class AgentBridge {
         if (e instanceof LivingEntity living) {
             o.addProperty("health", living.getHealth());
             o.addProperty("maxHealth", living.getMaxHealth());
+            o.add("effects", effects(living));
             o.add("mainHand", stack(living.getMainHandItem()));
             o.add("offHand", stack(living.getOffhandItem()));
             JsonArray armor = new JsonArray();
@@ -213,6 +218,19 @@ final class AgentBridge {
             if (owner != null) o.addProperty("owner", owner.toString());
         }
         return o;
+    }
+
+    private static JsonArray effects(LivingEntity living) {
+        JsonArray out = new JsonArray();
+        for (MobEffectInstance effect : living.getActiveEffects()) {
+            Holder<MobEffect> holder = effect.getEffect();
+            JsonObject o = new JsonObject();
+            o.addProperty("effect", BuiltInRegistries.MOB_EFFECT.getKey(holder.value()).toString());
+            o.addProperty("duration", effect.getDuration());
+            o.addProperty("amplifier", effect.getAmplifier());
+            out.add(o);
+        }
+        return out;
     }
 
     private static ServerPlayer player(MinecraftServer server) {
