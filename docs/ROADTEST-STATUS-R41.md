@@ -16,7 +16,7 @@
 | trident_attack | **真实输出（Round43）** | 普通三叉戟真实将20血僵尸多段打到0并击杀，主手/任务保持、账本trident1；观察TLM每次复制CREATIVE_ONLY投射本并不shrink原物，临时投影1→4（vanilla selector确认4不同UUID），后自然despawn；未验附魔/护卫/创造拾取/耐久耗尽 |
 | gun_attack | 部分运行观察 | 真实三只TACZ女仆多次在护卫日志进入并击杀测试敌；未隔离弹药消耗/枪种全矩阵 |
 | farm | owner-move状态扫描 + farm护卫恢复 | 进入work、移动保持、剑恢复后回farm；未做真实收割/翻地/播种 |
-| sugar_cane | state-only | 未做甘蔗收割产出 |
+| sugar_cane | state-only（Round49试跑失格，未计入） | 两次夹具因无支撑/无水自然破坏；第三次有效3列6块仅世界6→5，且背包9根被先前自然掉落污染，无法归因产出；详见ROADTEST-RT-TASK-023-ABORTED.md |
 | melon | **真实世界/库存效果（Round47）** | 人工attached_melon_stem旁4个melon，约20秒收完3个：女仆主手melon_slice12、背包melon_seeds7、task melon/work/Health20；第4个未收完由清理移除(result1，不计产出)；未测生长循环/长时间/种植 |
 | cocoa | **真实世界农业效果（Round48）** | 人工jungle_log+初始3个成熟cocoa[age=2]，女仆无携带豆；约20s后主手/背包空、task cocoa/work、地面无掉落，但独立世界计数清理得到9个cocoa。仅本身3株掉落才能扩种→真实采收/再种植；无中间帧，未声称精确收获量/长期产能 |
 | honey | state-only | 未做蜂巢/蜜脾等 |
