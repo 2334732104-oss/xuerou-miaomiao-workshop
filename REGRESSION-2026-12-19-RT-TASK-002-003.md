@@ -28,3 +28,12 @@
 ## 清理
 
 - RT-TASK-003 后玩家 gamemode creative、杀临时女仆/墓碑/测试僵尸、单层90方块平台 fill air、回 `(238.92,74,302.79)`、Health20 Food20 主手空；真实三只 hina 女仆均 idle/DAY/guardfalse Health40/104/40。停服确认 TLM 备份只四真实目录；污染账本归档删除、干净重启已发起。完整日志与JSON证据保存在本地 notes `ROADTEST-EVIDENCE-20261219`（RT-TASK-002-FIX-*、RT-TASK-003-*、*-PASS-latest.log）。
+
+## RT-TASK-004（2026-12-19 03:55–03:57）：睡眠女仆被护卫唤醒并恢复回床
+
+- 临时 owned无名默认女仆 `1c14c391-6a2c-4eb6-958a-7b04f9e1e0ec`，主手钻石剑，homeMode=true、task=fishing。`time set midnight`（18000）时 `schedule=NIGHT` 仍 WORK——NIGHT 是夜班日程而非睡觉，属正确行为；改 `schedule=DAY` 后数秒自动回主人基地床 `(228.5,79.5625,308.5)`，Agent poll `sleeping=true`、`activities=[core,rest]`、`nonCore=rest`、task fishing、schedule DAY、homeMode true、Health20。测试前白天 daytime=3427，结束后恢复。
+- 玩家 survival 位于临时高台 `(248.5,121,308.5)`，与睡着的女仆距离约46<警戒半径48。生成 NoAI/Invulnerable 测试僵尸 tag mt_rt4_mob，对玩家 `mob_attack` 1点。触发后采样 `sleeping=false`、task=attack、schedule=ALL、homeMode=true、guardActive=true、主手钻石剑、Health20；日志 `enters guard (task=attack, weapon=diamond_sword, null/ammo=null, dist=3)`。唤醒实际发生。
+- 护卫结束后立即：`task=touhou_little_maid:fishing`、`schedule=DAY`、`homeMode=true`、`activities=[core,rest]`、`nonCore=rest`、guardActive=false、target=null、主手/副手空、Health20、sleeping=false，位置离床约 `(224.74,79,303.56)`；日志 `leaves guard -> touhou_little_maid:fishing, mainhand=minecraft:air`。
+- 随后数秒内再次回床：最终 Agent `sleeping=true`、task fishing、schedule DAY、homeMode true、rest、Health20、位置 `(228.5,79.5625,308.5)`；原始日志 `[maidtweaks] maid 1c14… goes to sleep at BlockPos{x=228,y=79,z=308}`。证明一次夜间护卫不会让女仆永久失眠/卡在 attack 或消耗原工种。
+- 说明：Agent采样文件 `RT-TASK-004-sleeping-before.json` 实为触发后的第一帧，已更名 `RT-TASK-004-after-trigger.json`；`RT-TASK-004-before-sleep-observed.json` 是从触发前终端轮询重建的摘要，非原始落盘。原始通过日志 `RT-TASK-004-night-latest.log`、`observed.txt`、`sleep-logs.txt` 为准。
+- 清理：恢复 daytime3427、玩家 creative 回基地、杀测试 maid/tombstone/zombie、真实女仆天亮醒来并安全回到基地、清临时床与平台。最终玩家 Health20/Food20/main空，三只真实 hina 女仆 idle/DAY/无护卫/未睡、Health40/104/40。停服备份仅四真实，污染账本归档删除。此条仅覆盖单只睡眠女仆+近战护卫唤醒，不代表白天睡觉、无法到达床位、持续多威胁或其它工种恢复边界均已验收。
