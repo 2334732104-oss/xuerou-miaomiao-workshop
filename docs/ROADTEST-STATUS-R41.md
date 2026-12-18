@@ -1,4 +1,4 @@
-# 女仆微调 / Maidguard 路试覆盖总账（Round41建立，截至Round44更新）
+# 女仆微调 / Maidguard 路试覆盖总账（Round41建立，截至Round46更新）
 
 > 本表是**证据分级账本**，不是“通过率”。任何 `state-only` 只说明任务被选中后进入WORK/移动测试未把任务改掉；不等于真实生产、寻路、伤害、耗材或视觉通过。没有 `Stable Release`；以下未验项保持开放。
 
@@ -21,7 +21,7 @@
 | cocoa | state-only | 未做可可收获 |
 | honey | state-only | 未做蜂巢/蜜脾等 |
 | grass | **真实世界效果** | 16株short_grass全被清除(放置16→审计残留0)，任务保持grass/work；未验花/高草/双格/掉落入女仆包 |
-| snow | state-only | 未在积雪群系真实铲雪/铺雪 |
+| snow | **真实世界效果（Round46）** | 预置16层snow[layers=1]经约20秒全部清除，初始fill result16→独立残留审计result0；任务snow/work/Health20，空手无掉落/女仆库存空；仅开放石台，未测自然积雪群系/多层/铲子耐久/雪球收益 |
 | feed | **部分真实互动** | Health10半血时熟牛排7→4、玩家Food0→8→20、Health回升至10..20；原版女仆工作餐会自治吃样品已隔离；满血低饱食窗口未证明，不再列为疑似缺陷 |
 | shears | **真实世界/库存效果** | 白羊Sheared=1、女仆背包新增white_wool1；标准主手剪刀；raw NBT塞背包未自动换主手只记夹具限制 |
 | milk | **真实库存转换** | 成年牛未伤，bucket4→3、milk_bucket0→1，任务milk/work |
@@ -48,14 +48,14 @@
 
 ### 覆盖数量（仅为证据等级计数，不是通过率）
 
-- **有真实世界/库存/互动效果实证：10项**（ranged_attack、crossbow_attack、trident_attack、danmaku_attack、grass、shears、milk、torch、feed_animal、extinguishing）＝注册工种约22.2%。ranged_attack的护卫/多威胁/睡眠/跟随等为额外深链，不重复计任务数。
+- **有真实世界/库存/互动效果实证：11项**（ranged_attack、crossbow_attack、trident_attack、danmaku_attack、grass、snow、shears、milk、torch、feed_animal、extinguishing）＝注册工种约24.4%。ranged_attack的护卫/多威胁/睡眠/跟随等为额外深链，不重复计任务数。
 - **部分真实互动：2项**（feed 半血后成功；gun_attack 真实TACZ参战但未隔离耗材）。
 - **同工种跨逻辑深链但非完整生产：4项**（attack/farm/fishing/maidsoulkitchen:furnace；含护卫恢复、工位隔离、睡眠唤醒等）。
-- **仅状态级选中/WORK/移动保持：23项**（原版6 + 附属17）。
+- **仅状态级选中/WORK/移动保持：22项**（原版5 + 附属17）。
 - **仅idle游荡正向烟测：1项**。
 - **仅战斗任务接管选择观测：1项**（spell_combat_far）。
 - **尚无直接实跑证据：4项**（全部来自附属：spell_melee 1 + lost3 3）；TLM原版22项均至少有直接实跑记录，但证据等级不同。
-- 合计10+2+4+23+1+1+4=45。任何计数都不能解释为“稳定通过率”；restart后日志证据与本次live状态均已保留，历史旧版本结果须按当时记录。
+- 合计11+2+4+22+1+1+4=45。任何计数都不能解释为“稳定通过率”；restart后日志证据与本次live状态均已保留，历史旧版本结果须按当时记录。
 
 ## 二、跨任务逻辑/基础设施验收摘要
 
@@ -82,4 +82,4 @@
 
 ## 三、出门条结论
 
-截至Round44：没有发布Stable GitHub Release。Maidguard beta.5与MaidTweaks soul-ledger修复构建已经过上述多轮实机；45工种有10项真实效果/互动实证，TLM原版22项均至少有直接实跑，但多项附属及高级战斗/载具/多人/长期性能/视觉未覆盖，且RT10单帧观测等透明边界仍在。稳定发布需继续补关键真实产出/附属/误伤/性能并逐项签核，不以状态扫描或正向烟测替代。
+截至Round46：没有发布Stable GitHub Release。Maidguard beta.5与MaidTweaks soul-ledger修复构建已经过上述多轮实机；45工种有11项真实效果/互动实证，TLM原版22项均至少有直接实跑，但多项附属及高级战斗/载具/多人/长期性能/视觉未覆盖，且RT10单帧观测等透明边界仍在。稳定发布需继续补关键真实产出/附属/误伤/性能并逐项签核，不以状态扫描或正向烟测替代。
