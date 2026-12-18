@@ -124,6 +124,48 @@ public final class MaidSoulArchive extends SavedData {
         return rec == null ? null : rec.copy();
     }
 
+    public boolean hasRecord(UUID maidId) {
+        return maids.containsKey(maidId);
+    }
+
+    /**
+     * One-time legacy enrollment from a TLM automatic backup. This is a
+     * provisional generation-1 snapshot for an old maid never seen by the
+     * archive; once her real live entity loads it immediately supersedes it.
+     */
+    public boolean seedLegacyBackup(UUID ownerId, UUID maidId, CompoundTag backup, long serverTick) {
+        if (backup == null || backup.isEmpty() || maids.containsKey(maidId)) return false;
+        if (!backup.hasUUID("Owner") || !ownerId.equals(backup.getUUID("Owner"))) return false;
+        String typeId = backup.getString("id");
+        if (!typeId.isEmpty() && !"touhou_little_maid:maid".equals(typeId)) return false;
+        UUID account = accountIdFor(ownerId);
+        CompoundTag snapshot = backup.copy();
+        snapshot.putUUID("UUID", maidId);
+        CompoundTag forgeData = snapshot.contains("NeoForgeData", Tag.TAG_COMPOUND)
+                ? snapshot.getCompound("NeoForgeData") : new CompoundTag();
+        forgeData.putLong(KEY_GEN, 1L);
+        forgeData.putUUID(KEY_ACCOUNT, account);
+        snapshot.put("NeoForgeData", forgeData);
+        CompoundTag rec = new CompoundTag();
+        rec.putUUID("Maid", maidId);
+        rec.putUUID("Owner", ownerId);
+        rec.putUUID("Account", account);
+        rec.putLong("Gen", 1L);
+        rec.putInt("State", STATE_ACTIVE);
+        rec.putLong("Updated", serverTick);
+        rec.putString("Source", "TLM_BACKUP");
+        rec.putString("Dim", "");
+        rec.putDouble("X", 0.0D);
+        rec.putDouble("Y", 0.0D);
+        rec.putDouble("Z", 0.0D);
+        rec.put("Snapshot", snapshot);
+        rec.put("Periodic", new ListTag());
+        rec.putLong("LastPeriodic", 0L);
+        maids.put(maidId, rec);
+        setDirty();
+        return true;
+    }
+
     /** True only when this owner's maid is recorded as actually dead in the ledger. */
     public boolean isRecordedDead(UUID ownerId, UUID maidId) {
         CompoundTag rec = maids.get(maidId);
@@ -242,6 +284,14 @@ public final class MaidSoulArchive extends SavedData {
         long recGen = existing.getLong("Gen");
         int state = existing.getInt("State");
         long entityGen = new CompoundData(maid).getLong(KEY_GEN);
+        // Untagged old entity is only accepted for a virgin/provisional generation 1.
+        // After a recall advanced a seeded legacy record to gen 2+, that old chunk
+        // copy must be rejected even though it never carried our NeoForgeData keys.
+        if (entityGen == 0 && state == STATE_ACTIVE && recGen > 1) {
+            maid.discard();
+            MaidTweaksMod.LOGGER.info("[maidtweaks] soul archive rejected untagged legacy maid {} (authority gen={})", id, recGen);
+            return false;
+        }
         if (entityGen > 0 && entityGen < recGen) {
             maid.discard();
             MaidTweaksMod.LOGGER.info("[maidtweaks] soul archive rejected stale maid {} gen={} (authority gen={})", id, entityGen, recGen);

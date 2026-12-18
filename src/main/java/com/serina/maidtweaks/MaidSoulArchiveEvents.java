@@ -2,11 +2,16 @@ package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidDeathEvent;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.github.tartaricacid.touhoulittlemaid.world.backups.MaidBackupsManager;
 import java.lang.ref.WeakReference;
+import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.EventPriority;
@@ -16,6 +21,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.minecraft.server.level.ServerPlayer;
 
 /**
  * Performance-first event glue for {@link MaidSoulArchive}.
@@ -34,6 +40,7 @@ public final class MaidSoulArchiveEvents {
     private static final Map<UUID, WeakReference<EntityMaid>> LIVE = new ConcurrentHashMap<>();
     private static final Map<UUID, Long> LAST_REFRESH_TICK = new ConcurrentHashMap<>();
     private static final Set<UUID> IN_TRANSFER = ConcurrentHashMap.newKeySet();
+    private static final Queue<LegacyCandidate> LEGACY_QUEUE = new ConcurrentLinkedQueue<>();
 
     private MaidSoulArchiveEvents() {
     }
@@ -63,9 +70,26 @@ public final class MaidSoulArchiveEvents {
 
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player && MaidConfig.ENABLED.get()) {
-            MaidSoulArchive.get(player.server).accountIdFor(player.getUUID());
+        if (event.getEntity() instanceof ServerPlayer player && MaidConfig.ENABLED.get()) {
+            MaidSoulArchive archive = MaidSoulArchive.get(player.server);
+            archive.accountIdFor(player.getUUID());
+            try {
+                // Cheap index scan only. Actual backup-file reads are paced one maid per second.
+                Map<UUID, MaidBackupsManager.IndexData> index = MaidBackupsManager.getMaidIndexMap(player);
+                for (UUID maidId : index.keySet()) {
+                    if (archive.hasRecord(maidId)) continue;
+                    List<String> files = MaidBackupsManager.getMaidBackupFiles(player, maidId);
+                    if (!files.isEmpty()) {
+                        LEGACY_QUEUE.offer(new LegacyCandidate(player.getUUID(), maidId, files.get(0)));
+                    }
+                }
+            } catch (Throwable t) {
+                MaidTweaksMod.LOGGER.warn("[maidtweaks] legacy maid migration index scan failed: {}", t.toString());
+            }
         }
+    }
+
+    private record LegacyCandidate(UUID playerId, UUID maidId, String fileName) {
     }
 
     @SubscribeEvent
@@ -110,9 +134,26 @@ public final class MaidSoulArchiveEvents {
         MinecraftServer server = event.getServer();
         int now = server.getTickCount();
         if (now % SCHEDULER_GATE_TICKS != 0) return;
-        if (!MaidConfig.ENABLED.get() || LIVE.isEmpty()) return;
+        if (!MaidConfig.ENABLED.get() || (LIVE.isEmpty() && LEGACY_QUEUE.isEmpty())) return;
         try {
             MaidSoulArchive archive = MaidSoulArchive.get(server);
+            // One-time legacy enrollment: at most one old backup file per second,
+            // only while online and only for maids missing from the ledger.
+            LegacyCandidate legacy = LEGACY_QUEUE.peek();
+            if (legacy != null) {
+                ServerPlayer owner = server.getPlayerList().getPlayer(legacy.playerId());
+                if (owner == null) {
+                    LEGACY_QUEUE.poll();
+                } else {
+                    LEGACY_QUEUE.poll();
+                    if (!archive.hasRecord(legacy.maidId())) {
+                        CompoundTag backup = MaidBackupsManager.getMaidBackFile(owner, legacy.maidId(), legacy.fileName());
+                        if (archive.seedLegacyBackup(legacy.playerId(), legacy.maidId(), backup, now)) {
+                            MaidTweaksMod.LOGGER.info("[maidtweaks] soul ledger enrolled legacy maid {} from TLM backup", legacy.maidId());
+                        }
+                    }
+                }
+            }
             for (Map.Entry<UUID, WeakReference<EntityMaid>> entry : LIVE.entrySet()) {
                 UUID id = entry.getKey();
                 EntityMaid maid = entry.getValue().get();
