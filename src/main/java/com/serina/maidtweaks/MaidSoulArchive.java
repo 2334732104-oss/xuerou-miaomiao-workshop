@@ -278,6 +278,9 @@ public final class MaidSoulArchive extends SavedData {
      * Returns false when the instance was a stale generation and has been discarded.
      */
     public boolean acceptJoin(EntityMaid maid, long serverTick) {
+        // Only tamed/owned maids belong to the soul ledger. Wild maids are not
+        // enrolled, not tracked, and must always be allowed to join untouched.
+        if (maid.getOwnerUUID() == null) return true;
         UUID id = maid.getUUID();
         CompoundTag existing = maids.get(id);
         if (existing == null) return mirrorLive(maid, serverTick);

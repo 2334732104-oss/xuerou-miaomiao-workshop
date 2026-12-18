@@ -2,6 +2,8 @@
 
 > 女仆微调的独立研发分支 `maidtweaks-soul-ledger`（Beta 开发中，从 `maidtweaks` `08358f0` 切出；不混入主线直到验收）。目标：像联网游戏的隐藏账号 + 角色存档一样，以持久化 NBT 为权威副本，让摇铃召回不依赖区块加载/实体检索。
 
+> **接入范围硬规则**：灵魂账本只管理**已被驯服、有主人（`maid.getOwnerUUID() != null`）的女仆**。野生/无主女仆不分配隐藏账号、不抓快照、不写代号、不进在线弱索引、不成为摇铃召回对象，也绝不被 Join 校验取消或拦截；`acceptJoin` 对无主女仆直接放行。旧女仆备份迁移同样只接受备份 `Owner` 等于已登录主人 UUID 的记录，TLM 备份索引按玩家隔离只是第一道筛选。
+
 ## 数据模型
 
 `MaidSoulArchive extends SavedData` 存于主世界 `data/maidtweaks_soul_archive.dat`，跨维度可读：

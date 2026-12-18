@@ -100,7 +100,7 @@ public final class MaidSoulArchiveEvents {
         try {
             if (!MaidSoulArchive.get(server).acceptJoin(maid, server.getTickCount())) {
                 event.setCanceled(true);
-            } else {
+            } else if (maid.getOwnerUUID() != null) {
                 track(maid);
                 LAST_REFRESH_TICK.put(maid.getUUID(), (long) server.getTickCount());
             }
