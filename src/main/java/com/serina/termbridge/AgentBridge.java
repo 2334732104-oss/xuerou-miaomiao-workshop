@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.Locale;
+import java.util.Collection;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -111,6 +112,12 @@ final class AgentBridge {
                 JsonObject saved = new JsonObject();
                 saved.addProperty("saved", ok);
                 return saved;
+            case "maid_tasks":
+                try {
+                    return maidTasks();
+                } catch (Throwable t) {
+                    throw new IllegalStateException("maid_tasks unavailable: " + t);
+                }
             default:
                 throw new IllegalArgumentException("unknown agent action: " + action);
         }
@@ -217,7 +224,68 @@ final class AgentBridge {
             UUID owner = tame.getOwnerUUID();
             if (owner != null) o.addProperty("owner", owner.toString());
         }
+        addMaidState(e, o);
         return o;
+    }
+
+    /** Optional soft reflection for TLM maids; TermBridge has no compile-time TLM dependency. */
+    private static void addMaidState(Entity e, JsonObject o) {
+        try {
+            Class<?> maidClass = Class.forName("com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid");
+            if (!maidClass.isInstance(e)) return;
+            Object task = maidClass.getMethod("getTask").invoke(e);
+            if (task != null) {
+                Object uid = task.getClass().getMethod("getUid").invoke(task);
+                o.addProperty("maidTask", String.valueOf(uid));
+                o.addProperty("maidTaskClass", task.getClass().getName());
+            }
+            Object schedule = maidClass.getMethod("getSchedule").invoke(e);
+            if (schedule != null) o.addProperty("maidSchedule", String.valueOf(schedule));
+            o.addProperty("maidHomeMode", (Boolean) maidClass.getMethod("isHomeModeEnable").invoke(e));
+            o.addProperty("maidPickup", (Boolean) maidClass.getMethod("isPickup").invoke(e));
+            Object brain = maidClass.getMethod("getBrain").invoke(e);
+            if (brain != null) {
+                Object active = brain.getClass().getMethod("getActiveActivities").invoke(brain);
+                if (active instanceof Collection<?> col) {
+                    JsonArray arr = new JsonArray();
+                    for (Object a : col) arr.add(String.valueOf(a));
+                    o.add("brainActivities", arr);
+                }
+                Object nonCore = brain.getClass().getMethod("getActiveNonCoreActivity").invoke(brain);
+                if (nonCore instanceof java.util.Optional<?> opt && opt.isPresent()) {
+                    o.addProperty("nonCoreActivity", String.valueOf(opt.get()));
+                }
+            }
+            o.addProperty("sleeping", Boolean.TRUE.equals(maidClass.getMethod("isSleeping").invoke(e)));
+            o.addProperty("passenger", e.isPassenger());
+            o.addProperty("guardActive", e.getPersistentData().getBoolean("maidguard_active"));
+            Object target = maidClass.getMethod("getTarget").invoke(e);
+            if (target instanceof Entity te) {
+                o.addProperty("targetUuid", te.getUUID().toString());
+                o.addProperty("targetType", BuiltInRegistries.ENTITY_TYPE.getKey(te.getType()).toString());
+            }
+        } catch (Throwable ignored) {
+            // Not a TLM maid on this runtime, or an API moved: generic state still returned.
+        }
+    }
+
+    /** Enumerates registered TLM IMaidTask instances (including addon-provided tasks). */
+    private static JsonObject maidTasks() throws Exception {
+        Class<?> tm = Class.forName("com.github.tartaricacid.touhoulittlemaid.entity.task.TaskManager");
+        Object result = tm.getMethod("getTaskIndex").invoke(null);
+        if (!(result instanceof Collection<?> list)) throw new IllegalStateException("TaskManager.getTaskIndex did not return collection");
+        JsonArray tasks = new JsonArray();
+        for (Object task : list) {
+            JsonObject t = new JsonObject();
+            Object uid = task.getClass().getMethod("getUid").invoke(task);
+            t.addProperty("uid", String.valueOf(uid));
+            t.addProperty("class", task.getClass().getName());
+            tasks.add(t);
+        }
+        JsonObject out = new JsonObject();
+        out.addProperty("count", tasks.size());
+        out.add("tasks", tasks);
+        return out;
     }
 
     private static JsonArray effects(LivingEntity living) {

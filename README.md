@@ -59,6 +59,9 @@
 | `use_entity` | `uuid`,可选 `hand` | 调用 `ServerPlayer.interactOn(entity, hand)`，走实体交互入口。 |
 | `attack` | `uuid` | 调用玩家真实攻击。 |
 | `save` | 无 | `server.saveEverything(false,true,true)`，用于把账本等 SavedData 落盘后离线核对。 |
+| `maid_tasks` | 无 | 通过软反射调用当前运行环境 TLM `TaskManager.getTaskIndex()`，列出原版及所有附属注册的 `IMaidTask` UID 与实现类。0.2 路试扩展；TLM 变更时返回错误而非使 TermBridge 崩溃。 |
+
+**路试可观测扩展（2026-12-19 03:04）**：对 TLM `EntityMaid`，`state` 的每个 maid 额外软反射输出 `maidTask`、`maidTaskClass`、`maidSchedule`、`maidHomeMode`、`maidPickup`、`brainActivities`、`nonCoreActivity`、`sleeping`、`passenger`、`guardActive`、可用时 `targetUuid/targetType`；玩家与所有 LivingEntity 输出 `effects:[{effect,duration,amplifier}]`。真实环境实测 `maid_tasks` 返回45项（22个TLM内置 + maid_restaurant2、maidsoulkitchen9、maid_useful_task3、maid_storage_manager1、maidspell2、kaleidoscope_compat3、touhou_lost_maid3）；基线三只真实女仆均 task=idle、schedule=DAY、activities=[core,rest]、nonCore=rest、sleeping=true（当时游戏时间深夜），e34a/0cdf homeMode=true、c3b1 homeMode=false/pickup=false。完整枚举留档于 maidtweaks notes `ROADTEST-EVIDENCE-20261219/task-registry.json`。这些是可观测性验证结果，尚无任务×逻辑冲突矩阵通过结论。
 
 
 **回归证据（2026-12-19 02:00）**：通过下述客户端实际执行 `use_item`（手持有 UUID 组件 `touhou_little_maid:sakuya_bell_uuid` 的仆人铃）完成已加载召回、传送到 4200 格卸载后召回、传送到下界后跨维召回；死亡后对同一铃铛 `use_item` 没有生成实体且日志记录 `bell refused: maid ... is DEAD; revival hint shown to owner`；把 tombstone 内胶片放入空快捷栏后 `use_block` 右键测试红床成功，日志记录 `bed revive` 且同一 UUID 从 `DEAD Gen=4 → ACTIVE Gen=5`，手持钻石剑/铁胸甲/钻石头盔恢复。所有测试实体/平台/临时物品/TLM 自动备份/临时账本记录随后清理，干净重启后账本仅 4 只真实女仆。
