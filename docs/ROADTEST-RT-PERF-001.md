@@ -33,3 +33,11 @@
 - 新增stdlib脚本，复用`agent_client.py`：`state`读取筛选状态；`tasks`枚举TLM/附属注册任务；`bench`短窗采样tick/RTT并输出JSON（失败也落盘并返回非0）；`sweep`对已存在的唯一tag临时女仆逐项切换UID，在显式`--allow-owner-teleport`许可下于两个给定主人坐标间切换并记录before/after。脚本不创建/删除夹具，明确标注state-level非真实产出/伤害/视觉签核，不自动清TLM备份/账本。
 - py_compile通过；在干净live(termbridge已加载但世界尚未open时)bench正确记录ok=false无integrated server并exit1，证明不虚报；随后open世界05:31:26 ready：`tasks` ok=true count45首idle末touhou_lost_maid:gun_attack；`bench --samples 6` 6/6 ok、每count3真实女仆、tick率20.25、平均RTT0.094s。此为脚本烟测，不替代RT-PERF-001先前对照数据，也不把20.25当性能提升。
 - 脚本提交见git log；无游戏数据变更/无测试夹具。
+
+## Round34：`roadtest_harness.py sweep --allow-owner-teleport` 首次实机验证
+
+- clean世界05:48:38ready；临时owned无名默认女仆`47b157ab-f722-4476-afce-b20c3e204c3c`于单层stone81平台，先Agent设homeMode=false/schedule=ALL。工具实际CLI运行，不是仅py_compile。
+- 命令：`sweep --maid-tag mt_harness_live --tasks touhou_little_maid:torch touhou_little_maid:milk touhou_little_maid:feed_animal maid_restaurant:chef maid_storage_manager:storage_manage maidsoulkitchen:fd_skillet kaleidoscope_compat:millstone --owner-pos 238.92 74 302.79 --alt-pos 245.92 74 302.79 --settle 1.3 --after 1.7 --out … --allow-owner-teleport`。
+- 结果：7/7 `setOk=true`、`taskRetained=true`、before/after nonCore=work、afterY=121.0、Health20；ownerTpResult含返回码1与对应坐标。工具在每次任务间正确交替238.92↔245.92；JSON summary `kind=state-level-only; not production/damage/visual sign-off`, count7 retained7。输出`RT-HARNESS-LIVE-sweep.json/.txt`与原始log归档。
+- 这是工具实机可用性与状态保持验证，不是这七种的真实产出/耗材/战斗/视觉验收；脚本仍无自动搭建/清理功能。
+- 清理：杀mt_harness_live/墓碑、fill air81、玩家tp回238.92,74,302.79 creative Health20/Food20主手空，hotbar原7件完整slot7/8空；fulllevel只三真实hina idle/guardfalse Health104/40/40无墓碑。停服TLM备份无新增测试目录，污染账本归档删除并重启clean。证据`RT-HARNESS-LIVE-*`。
