@@ -22,11 +22,15 @@
     "VehicleSeatRotationMixin",
     "WarshipSeatRotationMixin",
     "EntitySeatAttachmentMixin",
+    "EntityShipHullNetworkMixin",
     "VehiclePassengerDismountMixin",
     "AircraftWaterDismountMixin",
     "BuzzardBoardFixMixin",
     "CivilianAnyPlayerControlMixin",
-    "AlekiShipSeatPositionMixin"
+    "AlekiShipPassengerSeatMixin",
+    "AlekiShipHullStabilityMixin",
+    "AlekiShipRemoteTickMixin",
+    "AlekiShipCompartmentLerpMixin"
   ],
   "client": [
     "PauseScreenSaveMixin",

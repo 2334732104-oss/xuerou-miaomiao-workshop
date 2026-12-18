@@ -22,6 +22,10 @@ public final class AlekiShipsCompat {
     private static final String SHIP_CLASS = "com.alekiponi.alekiships.common.entity.vehicle.AbstractVehicle";
     private static final String EMPTY_COMPARTMENT_CLASS =
             "com.alekiponi.alekiships.common.entity.compartment.EmptyCompartmentEntity";
+    private static final String ROWBOAT_CLASS = "com.alekiponi.alekiships.common.entity.vehicle.RowboatEntity";
+    private static final String CANNON_CLASS = "com.alekiponi.alekiships.common.entity.CannonEntity";
+    private static final String VEHICLE_PART_CLASS =
+            "com.alekiponi.alekiships.common.entity.vehiclehelper.VehiclePart";
 
     private static volatile boolean resolved;
     private static Class<?> shipClass;
@@ -30,6 +34,10 @@ public final class AlekiShipsCompat {
     private static Method getPilotCompartmentMethod;
     private static Method canAddNonPlayersMethod;
     private static Method getDismountLocationMethod;
+    private static Method getPilotVehiclePartMethod;
+    private static Class<?> rowboatClass;
+    private static Class<?> cannonClass;
+    private static Class<?> vehiclePartClass;
 
     private AlekiShipsCompat() {
     }
@@ -41,6 +49,36 @@ public final class AlekiShipsCompat {
     public static boolean isShip(Entity entity) {
         if (entity == null || !resolve()) return false;
         return shipClass.isInstance(entity);
+    }
+
+    /** True for a hull-level VehiclePart (the entity a compartment rides on). */
+    public static boolean isVehiclePart(Entity entity) {
+        return entity != null && resolve() && vehiclePartClass != null && vehiclePartClass.isInstance(entity);
+    }
+
+    public static boolean isRowboat(Entity entity) {
+        return entity != null && resolve() && rowboatClass != null && rowboatClass.isInstance(entity);
+    }
+
+    public static boolean isCannon(Entity entity) {
+        return entity != null && resolve() && cannonClass != null && cannonClass.isInstance(entity);
+    }
+
+    /**
+     * True when this compartment is riding the pilot VehiclePart of a rowboat.
+     * Mirrors RowboatEntity#getPilotVehiclePartAsEntity() != ridingThisPart,
+     * where ridingThisPart is the compartment's own vehicle.
+     */
+    public static boolean isPilotVehiclePart(Entity compartment) {
+        if (compartment == null || !resolve() || getPilotVehiclePartMethod == null) return false;
+        Entity root = compartment.getRootVehicle();
+        if (!isShip(root)) return false;
+        try {
+            Object pilotPart = getPilotVehiclePartMethod.invoke(root);
+            return pilotPart == compartment.getVehicle();
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     /**
@@ -115,6 +153,7 @@ public final class AlekiShipsCompat {
             canAddNonPlayersMethod = emptyCompartmentClass.getMethod("canAddNonPlayers");
             getDismountLocationMethod = emptyCompartmentClass.getMethod(
                     "getDismountLocationForPassenger", LivingEntity.class);
+            getPilotVehiclePartMethod = shipClass.getMethod("getPilotVehiclePartAsEntity");
         } catch (Throwable ignored) {
             shipClass = null;
             emptyCompartmentClass = null;
@@ -122,6 +161,19 @@ public final class AlekiShipsCompat {
             getPilotCompartmentMethod = null;
             canAddNonPlayersMethod = null;
             getDismountLocationMethod = null;
+            getPilotVehiclePartMethod = null;
+            return false;
+        }
+        // Optional shapes: a missing one must never disable the core bridge.
+        try {
+            ClassLoader loader = AlekiShipsCompat.class.getClassLoader();
+            rowboatClass = Class.forName(ROWBOAT_CLASS, false, loader);
+            cannonClass = Class.forName(CANNON_CLASS, false, loader);
+            vehiclePartClass = Class.forName(VEHICLE_PART_CLASS, false, loader);
+        } catch (Throwable ignored) {
+            rowboatClass = null;
+            cannonClass = null;
+            vehiclePartClass = null;
         }
         return shipClass != null;
     }

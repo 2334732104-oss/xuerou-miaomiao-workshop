@@ -357,3 +357,16 @@
 - 加入 AlekiShipSeatPositionMixin 后重启：Hina Pos=[294.985,65.98,314.689]（甲板 Y=66），位置正常；玩家下车后 handler 日志 ship dismount target=(294.26,66.625,315.52)；重新 ride 上车后 0.7s 日志 ship board maid=c3b1a7a2 seat=18 ship=7 dist=6.4，Hina Pos=[295.735,65.98,315.54]。
 - 清理：测试 Oak Rowboat 已 kill，vehicle_part 无残留；Hina 回地面 [292.73,66,317.47] 跟随玩家；世界 save-all flush。
 - 未验证项：真正海上航行中的长时间跟随、客户端视觉/背包 GUI 实机点击（右键链路沿用飞机同款）；需用户实机验收。
+
+### 2026-12-18 17:07–17:19 - 拼装船：统一乘员稳定层（第一项）
+
+- 代码（maidtweaks-ships worktree，未提交/未 push）：新增 `ShipHullLerpAccess`、`ShipRiderStability`、`EntityShipHullNetworkMixin`、`AlekiShipHullStabilityMixin`、`AlekiShipRemoteTickMixin`、`AlekiShipCompartmentLerpMixin`、`AlekiShipPassengerSeatMixin`；删除仅限女仆的旧 `AlekiShipSeatPositionMixin`。
+- 构建：`gradle.bat compileJava --offline` BUILD SUCCESSFUL；`jar` 产物 `build/libs/maidtweaks-1.0.3-beta.jar` 223,153 bytes，SHA256 `C50F7A65750B904F71254FD428067869373A14159BF00F60581882858C0EB7B9`。
+- 部署：先 termbridge `quit` 正常保存退出（日志 Saving chunks 完整）；旧 live jar 已在本地 notes 备份（214,141 bytes，SHA256 FFCEBA82…）；覆盖 live 后重启并 `open 12138`，17:12:42 世界进入 screen=none；mod 列表含 Maid Tweaks 1.0.3-beta。启动及运行日志无本项目混入类/mixin 注入失败；已有其它模组（vss/voxy 等）的无关 mixin 警告不计入。
+- 实机命令验证（termbridge `cmd` + scoreboard `execute store result score` 读取 `data get entity … Pos[1] 1000000`，测试实体全部带 `mt_test_*` 标签，位于空中测试点，未动存档建造）：
+  - `summon alekiships:rowboat 987.5 110.0 -470.5 {NoGravity:1b,Tags:["mt_test_ship"]}` → 1 tick 后自动生成 6 VehiclePart/6 compartment（compartment 实体 `alekiships:compartment_empty`）。
+  - 牛（bb 0.9×1.4，座位宽限内）自动被空舱吸收：所在 compartment Pos[1]=110.100000，牛 Pos[1]=109.980000，x/z 与 compartment 对齐，compartment `Passengers` 计数 1；静置多次采样 Y 恒为 109.980000，不再出现旧逻辑的 world-Y 叠加（约 220+）。
+  - 鸡（bb 0.4×0.7，小体型分支）`/ride` 上座：所在 compartment Y=110.100000，鸡 Y=109.780000（=110.1−0.57+0.45−0.2），多次采样恒定。
+  - `tp` 船体到 990.5 / 992.5：牛、鸡随船同步平移且 Y 不变，证明由 compartment 链统一驱动。`tp` 船体 yaw 0→90：牛、鸡按旋转后的座位偏移重新落位，Y 不变，生物 yRot 被夹在船体 ±105° 内（牛相对角 −90 合法，故世界 yaw 保持 0）。
+  - 清理：`kill` 测试牛/鸡/船 → 掉落物 3 个已清、scoreboard `mt_test` 已删；恢复游戏 tick 后复查测试点 30 格内 `alekiships:compartment_empty`、`vehicle_part`、`minecraft:item`、非玩家实体均为 0；世界回 screen=none。
+- 验证边界：以上为同进程集成服务端的数值验证；客户端远程插值路径在两次传送包与整段运行中无异常，但“肉眼不抖/不粘滞”的连续帧观感、真实海上长航、本地玩家驾驶/乘客两种视角、多人远程客户端、女仆本人上座与旧修正对比仍属**未完整实机验证**，等待 sensei 验收。

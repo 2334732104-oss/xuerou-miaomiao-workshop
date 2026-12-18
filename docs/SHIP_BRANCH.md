@@ -43,6 +43,27 @@
 
 - [x] 非玩家乘客竖直位置：dev 2.0.0 的 `EmptyCompartmentEntity#positionRider` 把世界坐标 Y 当局部 Y，TLM 女仆会飞到甲板上空；已在 `AlekiShipSeatPositionMixin` 修正（目前只动 EntityMaid，玩家/其他生物不动）。
 - [x] 船主离开后女仆安全下船、重新登船与背包右键复用：`MaidShipHandler` + 现有 `MaidInteractClientHandler`。
+- [x] 统一乘员稳定层（第一项，2026-12-18）：玩家与所有生物共用的确定性座位几何 + 船体网络插值恢复。详见下方“统一乘员稳定层”与 `docs/VALIDATION_LOG.md`。
+
+## 统一乘员稳定层（2026-12-18，已部署 live，局部验证）
+
+> 状态：代码已编译并部署到 live，服务端座位几何与服务端跟随已做实机命令验证；客户端视觉（是否肉眼完全不抖）与长航仍需 sensei 实机验收。整条船分支依然是实验分支。
+
+### 根因与改动
+
+1. **玩家每隔一帧被抬高 5 cm（周期 2 tick）**：`EmptyCompartmentEntity#positionRider` 用乘客上一 tick 的世界眼位与 compartment 本 tick 的 Y 比较来加 `localY`。对静止 Sloop 座位，这个反馈环的稳态是 `localY = 0.05 ↔ 0` 交替；对玩家眼睛高度 1.62 恰好 ±0.05 格。船体起伏/加速时还会单向累积、不回弹。
+   - 改为无记忆的确定性几何：`ShipRiderStability.positionRider` 只使用当前 compartment 变换与乘客自身眼高/附件；Sloop 座位稳定抬升 0.05（与旧代码“抬起”相位一致），Rowboat 座位沿用原高度。
+2. **除女仆外所有生物坐骑世界 Y 被算两遍**：旧 mixin 只对 `EntityMaid` 事后纠正。新 `AlekiShipPassengerSeatMixin` 在 `positionRider` 入口统一接管玩家、女仆、普通生物、盔甲架与加农炮 helper，局部 Y 只取“座位附件 + 乘客脚部附件”。女仆结果与旧修正公式一致；牛/鸡等原版生物不再飞上天。
+3. **船体远程呈现没有插值**：`AbstractVehicle` 有 `tickLerp()` 与 `lerpSteps/lerpX…` 字段，但从未覆写 `lerpTo()`，继承的 `Entity#lerpTo` 直接瞬移。新增 `EntityShipHullNetworkMixin` + `AlekiShipHullStabilityMixin`：仅对实现了 `ShipHullLerpAccess` 的船体把网络目标写入原有字段，`tickLerp` 以 1/steps 指数插值，并实现 `lerpTarget*()` 以便连续相对移动包平滑叠 target；本地预测接管时清空全部 lerp 残余。
+4. **远程客户端二次模拟**：非本地控制的船体在客户端仍跑风/浮力/控制并叠加 synced `deltaRotation`。`AlekiShipRemoteTickMixin` 在远程呈现时停掉客户端 float/wind/control 外推；`Entity#move` 对远程呈现的船体不再本地位移。`tickLerp` 对 yaw 预减 `deltaRotation`，抵消 `AbstractAlekiBoatEntity#tick` 末尾无条件的 `+deltaRotation`，保证本 tick 最终 yaw 就是插值结果。本地驾驶员自己的预测客户端不受影响；Sloop 空闲 10 秒交还服务端权威的机制保留（本地有驾驶员时不取消 `tickControlBoat`，让输入轮询仍可把空闲计时清零）。
+5. **compartment 的 lerp 残余**：`AlekiShipCompartmentLerpMixin` 对骑在 `VehiclePart` 上的 compartment 停用其独立网络 lerp 并清零残余；位置只由 `VehiclePart#positionRider` 每 tick 统一摆放。
+
+### 设计取舍 / 潜在风险（待验收）
+
+- 低通阻尼采用船模原本意图的指数插值（每 tick 向最新 target 收敛 1/steps），没有在权威位置之上再叠二阶滤波，避免额外滞后和“粘滞感”。`partialTick` 渲染仍由原版以各实体 `xo/yo/zo → x/y/z` 线性插值完成；修正后各级实体历史锚点均由同一船体变换生成。
+- 远程呈现客户端不再本地跑船的物理；若其他模组依赖客户端本地船的 `deltaMovement/status` 做特效，可能需要观察。
+- 玩家眼高按当前 pose 取；若玩家在船上处于非 STANDING 姿态导致眼高异常，座位高度可能随之变化。
+- 未改动第三方船模 jar；保留 `AlekiShipsCompat` 缺船模静默禁用。
 
 ### 待逐项处理（已知/源码可见）
 
