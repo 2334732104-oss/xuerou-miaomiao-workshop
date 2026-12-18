@@ -44,3 +44,12 @@ TLM 原版 `touhou_little_maid:feed` 在当前完整环境能把熟牛排喂给�
 - 进一步检查 decompiled TLM 发现 `MaidWorkMealTask`：在不睡眠、`maid.getTask().enableEating(maid)` 为真且 `FavorabilityManager.canAdd("work_meal")` 可加分时，会从主手/背包找 `DefaultMaidWorkMeal.isWorkMeal(stack)` 的食物并由女仆自己吃掉，`DefaultMaidWorkMeal.onMaidEat` 给女仆好感度加WORK_MEAL点数。该类存在于原版TLM，并非我们的 MaidTweaks/Maidguard 添加。
 - 这正好解释Round37/38：测试给女仆主手放的是可食用熟牛排；当她处于可eating的WORK/idle任务时，会自行消耗1块作为工作餐/好感度奖励，因此 **mainCount 8→7 与主人Food无变化可以同时发生，并非喂主人耗材未生效，也不是物品被吞**。Round38 idle-watch/count7不再减少，符合TLM工作餐加分冷却/上限（未逐项读取其内部CD数值）。我们在Round38把该单块列为“去向待查”是诚实当时信息；Round39按TLM源码路径更新为**自治工作餐解释（high confidence，未直接读好感度数值）**，撤回把它暗示成feed主人异常的因果，仅保留满血低饱食下feed未继续的实际行为观察。
 - 真正主人喂食证据仍是Round37后段：Health10(<半血)、Food0、main7时，→main6/Food8→main4/Food20，3块喂养到饱并回血。早期first beef是女仆自己工作餐的可能与后续source一致。后续验证feed主人时应在喂食前临时将食物放非主手/背包且了解TLM仍可找背包，或先让WORK_MEAL加分达上限，或改用一个不可自行食用的对照，避免把女仆工作餐算成主人消耗。
+
+## Round40 直接隔离实证：idle女仆在主人创造满饱食时自行吃掉一块熟牛排
+
+- 为验证Round39工作餐解释，创建新临时女仆 `85a3e1a9-a8e3-4d7f-a3fa-ff10fc8faf29`，Agent设 homeMode=false、schedule=ALL、task=idle。此时主人保持 **creative、Health20、Food20，从未施加hunger effect，也没有设置feed任务**。
+- vanilla status log确认 `2026-12-19 06:15:00 cmd item replace … weapon.mainhand with minecraft:cooked_beef 8` 成功result1。随后未对女仆做其它物品操作；Agent读回 **`maidTask=touhou_little_maid:idle, mainHand=minecraft:cooked_beef, count7`**。
+- 这直接证明熟牛排数量8→7是女仆自行消耗，与主人饥饿/主人喂食无关；结合源码`MaidWorkMealTask`+`DefaultMaidWorkMeal`，Round37/38首块消耗归因为原版TLM工作餐好感奖励机制（高置信，已由隔离时间线证实数量自耗；未读取好感度内部点数）。不是物品丢失或FeedOwner吞耗。
+- 同时对Round38“满血Food1 feed/work15秒不继续喂”的定性降级：这些采样只记录了maidX和各自food/count，没有记录MaidFeedOwnerTask closeEnoughDist=2所需的完整三维距离；女仆当时在平台游走，可能未达到≤2格，因此**不能据此断言上游满血低饱食拒绝喂或存在bug**。它只说明未在那15秒窗口观察到继续喂，原因未定（接近条件/任务节律/工作餐混合均可能），不再列为疑似上游缺陷。Round37半血后真实3块喂到Food20仍为有效正向证据。
+- 探针插曲：新夹具item replace第一次即时日志未落地/Agent回包短时滞后，复读后确认命令实际成功及count7；一次Agent state请求临时30s超时，重试state正常返回。没有把超时帧当女仆异常，最终状态/命令日志清楚。证据摘要 `RT-TASK-016C-autonomous-meal-observation.json`（重建摘要非原始自动JSON）、`RT-TASK-016C-autonomous-meal-latest.log`。
+- 清理：玩家creative Health20 Food20 main空 hotbar原7件slot7/8空；gamemode creative、kill临时女仆/墓碑、clear81平台、tp回238.92,74,302.79。Agent full-level三真实hina idle/guardfalse Health40/104/40无墓碑。停服TLM备份无新增测试目录，archive污染归档删，重新拉起clean。该fixture没有施加任何真实饥饿/事故。
