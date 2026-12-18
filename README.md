@@ -33,6 +33,34 @@
 - 轮询周期为 10 客户端 tick，`server.execute`/`mc.execute` 异步，写回顺序可能晚于写入下一命令；自动化脚本需读取 `status.log`/日志确认结果而不是盲发。
 - 版本与 MC/NeoForge 映射绑定（1.21.1 / 21.1.235 联测）；升级后客户端事件/API 可能需要适配。非面向普通玩家，不承诺跨版本兼容。
 
+## 0.2.0 开发中：结构化 Agent API（无画面自动化测试）
+
+除人读的 `command.txt/status.log` 外，TermBridge 现在提供机器可读的本地文件协议，供测试脚本/芹娜直接模拟玩家行为并断言服务端结果。**它仍只属于本地开发工具，不进入任何玩法模组的正式包。**
+
+- 请求：写 `config/termbridge/agent-request.json`（UTF-8 JSON，单请求单响应）。
+- 响应：轮询读取 `config/termbridge/agent-response.json`（临时文件原子替换）。`id` 原样回传，`ok` 布尔，成功时 `data`，失败时 `error`。
+- 一次只处理一个请求；客户端每 10 tick（约 0.5 秒）检查请求，真正的动作在 integrated server 线程执行。脚本需等待响应出现/更新，不要盲发下一请求。
+
+请求示例：
+
+```json
+{"id":"smoke-1","action":"state","radius":8,"type":"touhou_little_maid:maid","tag":"optional"}
+```
+
+支持动作（0.2.0 首版）：
+
+| action | 参数 | 行为 |
+|---|---|---|
+| `state` | 可选 `radius`(默认8)、`type`、`tag` | 只读返回 tick、玩家 UUID/名/维度/坐标/朝向/血量/模式/选中快捷栏/主副手/快捷栏9格/护甲/脚下方块，以及范围内实体 UUID、类型、tags、位置、血量、主人 UUID、手持/护甲。 |
+| `select_slot` | `slot`: 0..8 | 设置玩家当前快捷栏选择，返回主手。 |
+| `look_at` | `x`,`y`,`z`（可省默认玩家自身） | 计算 yaw/pitch 并通过 ServerPlayer 连接同步观察方向。 |
+| `use_block` | `x`,`y`,`z`,可选 `face`(默认up)、`hand`(main/off) | 调用 `ServerPlayerGameMode.useItemOn`，走真实方块右键/`PlayerInteractEvent.RightClickBlock` 服务端入口；返回 consumesAction/result/选择后手持。 |
+| `use_item` | 可选 `hand` | 调用 `ServerPlayerGameMode.useItem`，走真实物品右键 use 入口；返回结果与手持。 |
+| `use_entity` | `uuid`,可选 `hand` | 调用 `ServerPlayer.interactOn(entity, hand)`，走实体交互入口。 |
+| `attack` | `uuid` | 调用玩家真实攻击。 |
+| `save` | 无 | `server.saveEverything(false,true,true)`，用于把账本等 SavedData 落盘后离线核对。 |
+
+
 ## 许可
 
 MIT。

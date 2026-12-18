@@ -55,6 +55,7 @@ public final class TermBridgeMod {
                         handle(mc, line);
                     }
                 }
+                AgentBridge.poll(mc);
             } catch (Throwable t) {
                 writeLog("tick error: " + t);
             }
