@@ -31,3 +31,10 @@ TLM 原版 `touhou_little_maid:feed` 在当前完整环境能把熟牛排喂给�
 - 测试故意让玩家survival短时饥饿/挨饿，Health最低观测 **10.0**（未死亡）；喂食后自然回升20。随后立即gamemode creative、instant_health saturation恢复并确认Health20/Food20/creative/主手空，effects仅原water_breathing200环境基线。
 - gamemode creative、杀临时女仆/墓碑、fill air81、tp回238.92,74,302.79；hotbar原始7件完整slot7/8空，无墓碑。Agent fulllevel三真实hina e34a/0cdf/c3b1均idle/guardfalse Health40/40/104。
 - 停服移出测试UUID备份到notes artifacts，archive污染归档删；重新拉起clean。证据 `RT-TASK-016-samples.json`、`RT-TASK-016-followup.json`、`RT-TASK-016-observed.txt`、`RT-TASK-016-PASS-latest.log`。无代码改动；是否需修复/产品变更待后续对照复现。
+
+## Round38 受控复现：早期单块消耗不在真实喂食时同步发生；饥饿任务在满血低饱食时不再喂
+
+- 新临时女仆 `ee4bc426-e58e-4e8d-ac36-6d4f0e36b390`（Round37用的975…已清理），初置主手cooked_beef count8并确认Agent读8；暂保持idle。用`gamemode survival`、`effect hunger 6 255 true`诱导：hunger消除后连续3帧均 `hungerActive=false, Food=1, Health=20`（pre-feed稳定），此阶段只查玩家没查女仆数量。
+- Agent设`task=touhou_little_maid:feed`后30帧约15秒：wall0.52即 `maidTask=feed, nonCore=work, mainCount=7, Food=1, Health=20`，hunger全程false；至wall15.02始终 count7、Food1、Health20，女仆在平台漫游，任务feed/work无变化。也就是**初置8→开启feed后首帧已7，且持续15秒未把Food从1提高**；单块消失的具体时刻未能确定（可能pre-feed阶段），但并非观察到的成功喂养，也不再测试满血低饱食时继续消耗。
+- 随后将任务切回idle，24帧约12秒：main始终cooked_beef count7，Food1/Health20不变，说明该阶段idle没有继续消耗，也没有发生成功喂食。此前Round37只在Health降到10（约半血）后才看到7→6→4、Food0→8→20、Health回升；结合TLM `MaidFeedOwnerTask`源码中`dying = health/max <0.5`仅影响LOWEST优先级、一般LOW仍应可喂，实际行为与源码意图存在差异/或另有消耗路径，本轮不把它定成我方缺陷；归为上游TLM/集成待查行为。对真实玩家而言：**半血以下确能喂起来，但满血低饱食是否应自动喂食及那1块消失原因需后续隔离/向upstream报告**。
+- 清理：立即creative+instant_health/saturation恢复，Agent确认Health20/Food20/creative/手空/effects仅water_breathing200原基线；杀ee4…/墓碑、clear81、tp回基地。hotbar原始7件完整slot7/8空；三真实hina idle/guardfalse Health40/104/40无墓碑。停服备份ee4…移到artifacts，archive污染归档删；重启clean。证据`RT-TASK-016B-*`及`RT-TASK-016B-followup-latest.log`。
