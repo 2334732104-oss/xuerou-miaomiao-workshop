@@ -4,6 +4,8 @@
   "maidtweaks.bell.maid_dead": "铃铛没有回应——她已经离开了。带上她的胶片，去家里的床边右键把她唤回来吧",
   "maidtweaks.bed_revive.no_space": "床边没有足够的安全空间来让女仆落脚",
   "maidtweaks.bed_revived": "%s 在床上睁开眼，回到了你身边",
+  "maidtweaks.film.revive_already_alive": "她已经在你身边了——这张胶片先收好吧",
+  "maidtweaks.film.revive_stale": "这张胶片已经过期了，她现在以灵魂账本里的最新状态为准",
   "maidtweaks.sleepy.0": "呼啊……主人，我有点困了……",
   "maidtweaks.sleepy.1": "眼皮好重……再跟一小会儿，就一小会儿……",
   "maidtweaks.sleepy.2": "哈欠……人家想睡觉了啦……",

@@ -4,6 +4,8 @@
   "maidtweaks.bell.maid_dead": "The bell is silent - she is gone. Take her film home and right-click a bed to call her back",
   "maidtweaks.bed_revive.no_space": "There is not enough safe space beside the bed for the maid to stand",
   "maidtweaks.bed_revived": "%s opens her eyes by the bed and is back at your side",
+  "maidtweaks.film.revive_already_alive": "She is already at your side - better keep this film safe",
+  "maidtweaks.film.revive_stale": "This film is out of date - her soul ledger now holds the latest state",
   "maidtweaks.sleepy.0": "Yawn... Master, I am getting a little sleepy...",
   "maidtweaks.sleepy.1": "My eyelids are so heavy... Just a little longer, I will keep following...",
   "maidtweaks.sleepy.2": "Haaah... I really want to sleep now...",

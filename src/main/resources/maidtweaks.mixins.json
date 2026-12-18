@@ -8,6 +8,7 @@
     "MaidBedTaskMixin",
     "MaidClearSleepTaskMixin",
     "ServantBellMixin",
+    "ItemFilmMixin",
     "MaidNodeEvaluatorMixin",
     "NodeEvaluatorAccessor",
     "LivingEntitySleepMixin",

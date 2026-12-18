@@ -12,6 +12,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -88,6 +89,15 @@ public final class MaidKeepInventoryHandler {
         if (!active()) return;
         EntityMaid maid = event.getMaid();
         CompoundTag snapshot = DEATH_SNAPSHOTS.remove(maid.getUUID());
+        // Keep the film and the soul ledger on one body: when the ledger has
+        // the authoritative DEAD snapshot, embed exactly those fields.
+        if (maid.level() instanceof ServerLevel serverLevel) {
+            CompoundTag rec = MaidSoulArchive.get(serverLevel.getServer()).record(maid.getUUID());
+            if (rec != null && rec.getInt("State") == MaidSoulArchive.STATE_DEAD) {
+                CompoundTag authoritative = rec.getCompound("Snapshot");
+                if (!authoritative.isEmpty()) snapshot = authoritative.copy();
+            }
+        }
         if (snapshot == null) return;
         try {
             CompoundTag filmData = event.getData();
