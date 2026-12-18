@@ -1,6 +1,7 @@
 package com.serina.maidtweaks;
 
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidDeathEvent;
+import com.github.tartaricacid.touhoulittlemaid.api.event.MaidTickEvent;
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidAndItemTransformEvent;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.github.tartaricacid.touhoulittlemaid.world.backups.MaidBackupsManager;
@@ -168,10 +169,17 @@ public final class MaidSoulArchiveEvents {
         if (!(event.getLevel() instanceof ServerLevel level) || !(event.getEntity() instanceof EntityMaid maid)) return;
         if (!MaidConfig.ENABLED.get()) return;
         UUID id = maid.getUUID();
-        LIVE.remove(id);
-        LAST_REFRESH_TICK.remove(id);
-        if (IN_TRANSFER.contains(id)) return;
-        if (maid.isAlive()) DORMANT.put(id, new WeakReference<>(maid));
+        if (IN_TRANSFER.contains(id) || !maid.isAlive()) {
+            LIVE.remove(id);
+            LAST_REFRESH_TICK.remove(id);
+            return;
+        }
+        // EntityLeaveLevelEvent also fires when an alive entity merely ends
+        // client tracking due to distance (e.g. TLM home-mode teleport).
+        // Keep the weak live handle + dormant marker; a tick removes dormant
+        // and resumes heartbeats without waiting for a chunk reload.
+        LIVE.put(id, new WeakReference<>(maid));
+        DORMANT.put(id, new WeakReference<>(maid));
         try {
             MinecraftServer server = level.getServer();
             // isRemoved() may already be true during chunk unload; saveWithoutId still works on this object.
@@ -180,6 +188,25 @@ public final class MaidSoulArchiveEvents {
             }
         } catch (Throwable t) {
             MaidTweaksMod.LOGGER.warn("[maidtweaks] soul archive leave snapshot failed: {}", t.toString());
+        }
+    }
+
+    /**
+     * Cheap re-acquire only while a dormant marker exists. No NBT work here;
+     * this exists because leaving tracking range is not entity removal and
+     * does not produce a new EntityJoinLevelEvent when she ticks again.
+     */
+    @SubscribeEvent
+    public static void onDormantMaidTicks(MaidTickEvent event) {
+        if (DORMANT.isEmpty()) return;
+        EntityMaid maid = event.getMaid();
+        if (!(maid.level() instanceof ServerLevel level)) return;
+        UUID id = maid.getUUID();
+        if (DORMANT.remove(id) == null) return;
+        MinecraftServer server = level.getServer();
+        if (server != null) {
+            LIVE.put(id, new WeakReference<>(maid));
+            LAST_REFRESH_TICK.put(id, (long) server.getTickCount());
         }
     }
 
@@ -219,6 +246,7 @@ public final class MaidSoulArchiveEvents {
                     }
                     continue;
                 }
+                if (DORMANT.containsKey(id)) continue; // truly unloaded/inactive: freeze mirror
                 long last = LAST_REFRESH_TICK.getOrDefault(id, Long.MIN_VALUE / 2);
                 if ((long) now - last < IMMEDIATE_REFRESH_TICKS) continue;
                 LAST_REFRESH_TICK.put(id, (long) now);
