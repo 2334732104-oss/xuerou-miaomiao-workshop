@@ -16,6 +16,7 @@
     "MaidFollowOwnerTaskMixin",
     "SchedulePosMixin",
     "EntityMaidTeleportMixin",
+    "EntityMaidSleepRecordMixin",
     "MaidConfigManagerMixin",
     "EntityMaidRestrictionMixin",
     "MaidBrainStrollMixin",
