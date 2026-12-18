@@ -27,3 +27,9 @@
 - `kill mt_load` result12，区域墓碑result10；随后Agent type=tombstone发现另2个在基地下方(243.5,73,301.5)/(242.5,74,303.5)，按精确UUID清除，合计12个测试墓碑。可能有的合成女仆在平台边活动/落至地面，未逐一归因；不将平台边界行为当自然地形结论。
 - fill air清225块平台；玩家保留 `(238.92,74,302.79)` creative Health20/Food20主手空；最终Agent fulllevel只列出真实e34a/c3b1/0cdf三只idle Health40/104/40，无tombstone/tag mt_load残留。
 - 停服TLM未新增测试备份目录（短窗未触发自动备份），仅四真实；污染账本归档 `archive-after-RT-PERF-001-polluted.dat` 后删除并重启clean。日志 `RT-PERF-001-latest.log`。
+
+## Round30：沉淀可重复工具 `tools/roadtest_harness.py`
+
+- 新增stdlib脚本，复用`agent_client.py`：`state`读取筛选状态；`tasks`枚举TLM/附属注册任务；`bench`短窗采样tick/RTT并输出JSON（失败也落盘并返回非0）；`sweep`对已存在的唯一tag临时女仆逐项切换UID，在显式`--allow-owner-teleport`许可下于两个给定主人坐标间切换并记录before/after。脚本不创建/删除夹具，明确标注state-level非真实产出/伤害/视觉签核，不自动清TLM备份/账本。
+- py_compile通过；在干净live(termbridge已加载但世界尚未open时)bench正确记录ok=false无integrated server并exit1，证明不虚报；随后open世界05:31:26 ready：`tasks` ok=true count45首idle末touhou_lost_maid:gun_attack；`bench --samples 6` 6/6 ok、每count3真实女仆、tick率20.25、平均RTT0.094s。此为脚本烟测，不替代RT-PERF-001先前对照数据，也不把20.25当性能提升。
+- 脚本提交见git log；无游戏数据变更/无测试夹具。
