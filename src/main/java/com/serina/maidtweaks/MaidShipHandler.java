@@ -8,8 +8,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.behavior.BehaviorUtils;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -18,25 +18,23 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 /**
  * Companion riding for aleki's Nifty Ships.
  *
- * A Nifty Ships passenger sits in an EmptyCompartmentEntity nested under a
- * VehiclePart, so vanilla/TLM "board the owner's vehicle" logic cannot target
- * the ship directly. This handler mirrors the aircraft behaviour:
- * - when the owner is aboard a ship and a following, rideable maid is close to
- *   a free non-pilot compartment, seat her there;
- * - while nearby but not yet in reach, let her walk toward the free seat;
- * - when the owner has left the ship, dismount her safely instead of carrying
- *   her away or leaving her stuck inside the hull.
+ * Safety-first boarding for maids:
+ * - while the owner is aboard a ship, maids are never deliberately path-found
+ *   toward a moving seat at the deck edge (this caused falls into water);
+ * - a following, rideable maid boards directly when she is close, already on
+ *   the ship's footprint, or has fallen into water near the ship;
+ * - while a passenger she has navigation/walk targets cleared so TLM cannot
+ *   slide/moonwalk on the deck;
+ * - after the owner leaves the ship she is dismounted to a safe location.
  *
- * Passenger maids are intentionally ignored by MaidFollowHandler because
- * EntityMaid#canBrainMoving() is false while riding; sleep/bed logic is likewise
- * skipped while aboard. The ship mod stays optional (reflection bridge).
+ * The ship mod stays optional (reflection bridge in AlekiShipsCompat).
  */
 @EventBusSubscriber(modid = MaidTweaksMod.MODID)
 public final class MaidShipHandler {
     private static final int CHECK_INTERVAL_TICKS = 5;
     private static final int OWNER_AWAY_GRACE_TICKS = 20;
-    private static final double BOARD_RADIUS = 7.0;
-    private static final double WALK_TO_SHIP_RADIUS = 16.0;
+    private static final double BOARD_RADIUS = 12.0;
+    private static final double RESCUE_RADIUS = 24.0;
     private static final Map<UUID, Integer> OWNER_AWAY_TICKS = new ConcurrentHashMap<>();
 
     private MaidShipHandler() {
@@ -69,6 +67,8 @@ public final class MaidShipHandler {
         boolean maidOnShip = AlekiShipsCompat.isShip(maidRoot);
 
         if (maidOnShip) {
+            // Clear TLM drive-by-wire while aboard: no path/walk target on deck.
+            lockPassenger(maid);
             if (ownerOnShip && maidRoot == ownerRoot) {
                 OWNER_AWAY_TICKS.remove(id);
                 return;
@@ -93,23 +93,50 @@ public final class MaidShipHandler {
         Entity seat = AlekiShipsCompat.findFreePassengerSeat(ownerRoot, maid.position());
         if (seat == null) return;
 
-        if (maid.distanceToSqr(seat) <= BOARD_RADIUS * BOARD_RADIUS) {
+        double seatDist2 = maid.distanceToSqr(seat);
+        boolean onShipFootprint = isInsideShipFootprint(maid, ownerRoot);
+        boolean inWaterNearShip = maid.isInWater()
+                && maid.distanceToSqr(ownerRoot) <= RESCUE_RADIUS * RESCUE_RADIUS;
+
+        // Never send her on a long walk toward a moving deck-edge seat.
+        // Board directly when close, already on the ship's footprint, or when
+        // rescuing her from water beside the ship.
+        if (seatDist2 <= BOARD_RADIUS * BOARD_RADIUS || onShipFootprint || inWaterNearShip) {
+            String reason = onShipFootprint ? "on-ship-footprint"
+                    : inWaterNearShip ? "water-rescue" : "near-seat";
             boolean boarded = maid.startRiding(seat, true);
             if (boarded) {
-                MaidTweaksMod.LOGGER.info("[maidtweaks] ship board maid={} seat={} ship={} dist={}",
+                lockPassenger(maid);
+                if (inWaterNearShip) {
+                    maid.fallDistance = 0.0F;
+                }
+                MaidTweaksMod.LOGGER.info("[maidtweaks] ship board maid={} seat={} ship={} dist={} reason={}",
                         id, seat.getId(), ownerRoot.getId(),
-                        String.format("%.1f", Math.sqrt(maid.distanceToSqr(seat))));
+                        String.format("%.1f", Math.sqrt(seatDist2)), reason);
             }
-            return;
         }
+    }
 
-        if (maid.distanceToSqr(ownerRoot) <= WALK_TO_SHIP_RADIUS * WALK_TO_SHIP_RADIUS) {
-            try {
-                BehaviorUtils.setWalkAndLookTargetMemories(maid, seat,
-                        MaidConfig.FOLLOW_WALK_SPEED.get().floatValue(), 1);
-            } catch (Throwable ignored) {
+    /** True when the entity is within the ship's horizontal bounds and near its vertical span (deck/walk area). */
+    private static boolean isInsideShipFootprint(Entity entity, Entity ship) {
+        AABB box = ship.getBoundingBox();
+        double margin = 0.75;
+        return entity.getX() >= box.minX - margin && entity.getX() <= box.maxX + margin
+                && entity.getZ() >= box.minZ - margin && entity.getZ() <= box.maxZ + margin
+                && entity.getY() >= box.minY - 0.5 && entity.getY() <= box.maxY + 1.5;
+    }
+
+    /** Stops TLM navigation/walk tasks while a passenger on a moving ship (server side). */
+    private static void lockPassenger(EntityMaid maid) {
+        try {
+            if (!maid.getNavigation().isDone()) {
+                maid.getNavigation().stop();
             }
+            maid.getBrain().eraseMemory(MemoryModuleType.WALK_TARGET);
+            maid.getBrain().eraseMemory(MemoryModuleType.PATH);
+        } catch (Throwable ignored) {
         }
+        maid.setSprinting(false);
     }
 
     private static void dismountFromShip(EntityMaid maid, Entity ship, String reason) {
