@@ -75,7 +75,7 @@
 | Agent Windows响应发布竞态 | 已修复复测 | polling占用导致AccessDenied丢响应；重命名重试25×10ms；正式批量0错误 |
 | Agent实体列表漏项 | 已修复复测 | 改ServerLevel.getAllEntities；20/20次返回三真实女仆；单次RT10瞬态字段null仍记录，不能保证每瞬态零缺失 |
 | 路试harness | 工具实测 | py_compile/help/tasks45/bench失败不虚报/bench6of6/sweep实机7of7状态保持；不自动建清夹具，不替代真实产出 |
-| 性能 | 仅短窗烟测 | 真3+12额外idle，5.5s采样平均20.00ticks/s、Agent12/12；基线也20；RTT受预热/轮询相位影响不比较优劣；未测GC/内存/密集战斗/长时 |
+| 性能 | 仅短窗/两分钟基线烟测 | 真3+12额外idle，5.5s采样平均20.00ticks/s、Agent12/12；Round51真3基线120/120次成功约117s平均20.01tps、每帧count3、工作集+780MiB未辨别GC/JIT，详见ROADTEST-RT-PERF-002；均非生产长时，未测GC/泄漏/密集战斗/多人 |
 | 构建完整性 | 静态/load审计 | Unification2.0.0 333条目/0class/generated332全hash一致/加载182 modifiers+19587 recipes；未逐类实际配方 |
 | 视觉/GUI/粒子/动画 | 未验 | 终端实机数值与日志、账本；无画面截图验收；模型/粒子/音效/actionbar玩家实际可见性不声称通过 |
 | 多人/专服/真实长时/跨维载具/相机照片副本 | 未验 | 仍开放；不拿单人短窗结果冒充 |
