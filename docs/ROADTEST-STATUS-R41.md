@@ -1,4 +1,4 @@
-# 女仆微调 / Maidguard 路试覆盖总账（Round41建立，截至Round53更新）
+# 女仆微调 / Maidguard 路试覆盖总账（Round41建立，截至Round54更新）
 
 > 本表是**证据分级账本**，不是“通过率”。任何 `state-only` 只说明任务被选中后进入WORK/移动测试未把任务改掉；不等于真实生产、寻路、伤害、耗材或视觉通过。没有 `Stable Release`；以下未验项保持开放。
 
@@ -39,7 +39,8 @@
 | maid_restaurant:waiter | state-only | 无真实送餐/服务 |
 | maidsoulkitchen:compat_melon / berries_farm / fruit_farm / feed_animal_t / fd_cooking_pot / fd_cutting_board / fd_skillet / cd_cuisine_skillet | state-only（8项） | 均选中后work/移动保持；无真实厨房产出 |
 | maidsoulkitchen:furnace | owner-move + 工种工位隔离 + 护卫恢复 | 运行时TaskFurnace类；guard打断后回原附属任务且剑入包；非home模式主人移动未再被拽离Y121工位；未真实熔炼产出 |
-| maid_useful_task:maid_tree / locate / revive_player | state-only（3项） | 无真实伐木/定位/救援行为 |
+| maid_useful_task:maid_tree | **真实世界/库存产出（Round54）** | 原版worldgen真实橡树主干4根oak_log逐格确认存在→约20s全消失，女仆背包oak_log4、主手铁斧保留、task maid_tree/work/Health20；另有stick6/sapling1/acorn2但启动前有来源未明item实体，副产物全量独占归因保留；未测其它树种/工具报废/长期 |
+| maid_useful_task:locate / revive_player | state-only（2项） | 无真实定位/救援行为 |
 | maid_storage_manager:storage_manage | state-only | 无真实仓储搬运/排序 |
 | maidspell:spell_combat_far | 仅接管选择观测 | 一次弓在场guard日志选SpellCombatFarTask(ammo=null)，未证明法术实际伤害/耗蓝 |
 | maidspell:spell_combat_melee | 未实跑 | 未做附魔书/法术输出 |
@@ -48,14 +49,14 @@
 
 ### 覆盖数量（仅为证据等级计数，不是通过率）
 
-- **有真实世界/库存/互动效果实证：15项**（ranged_attack、crossbow_attack、trident_attack、danmaku_attack、grass、snow、melon、cocoa、sugar_cane、honey、shears、milk、torch、feed_animal、extinguishing）＝注册工种约33.3%。ranged_attack的护卫/多威胁/睡眠/跟随等为额外深链，不重复计任务数。
+- **有真实世界/库存/互动效果实证：16项**（ranged_attack、crossbow_attack、trident_attack、danmaku_attack、grass、snow、melon、cocoa、sugar_cane、honey、shears、milk、torch、feed_animal、extinguishing、maid_useful_task:maid_tree）＝注册工种约35.6%。ranged_attack的护卫/多威胁/睡眠/跟随等为额外深链，不重复计任务数。
 - **部分真实互动：2项**（feed 半血后成功；gun_attack 真实TACZ参战但未隔离耗材）。
 - **同工种跨逻辑深链但非完整生产：4项**（attack/farm/fishing/maidsoulkitchen:furnace；含护卫恢复、工位隔离、睡眠唤醒等）。
-- **仅状态级选中/WORK/移动保持：18项**（原版1 `board_games` + 附属17）。
+- **仅状态级选中/WORK/移动保持：17项**（原版1 `board_games` + 附属16）。
 - **仅idle游荡正向烟测：1项**。
 - **仅战斗任务接管选择观测：1项**（spell_combat_far）。
 - **尚无直接实跑证据：4项**（全部来自附属：spell_melee 1 + lost3 3）；TLM原版22项均至少有直接实跑记录，但证据等级不同。
-- 合计15+2+4+18+1+1+4=45。任何计数都不能解释为“稳定通过率”；restart后日志证据与本次live状态均已保留，历史旧版本结果须按当时记录。
+- 合计16+2+4+17+1+1+4=45。任何计数都不能解释为“稳定通过率”；restart后日志证据与本次live状态均已保留，历史旧版本结果须按当时记录。
 
 ## 二、跨任务逻辑/基础设施验收摘要
 
@@ -82,4 +83,4 @@
 
 ## 三、出门条结论
 
-截至Round53：没有发布Stable GitHub Release。Maidguard beta.5与MaidTweaks soul-ledger修复构建已经过上述多轮实机；45工种有15项真实效果/互动实证，TLM原版22项均至少有直接实跑，但多项附属及高级战斗/载具/多人/长期性能/视觉未覆盖，且RT10单帧观测等透明边界仍在。稳定发布需继续补关键真实产出/附属/误伤/性能并逐项签核，不以状态扫描或正向烟测替代。
+截至Round54：没有发布Stable GitHub Release。Maidguard beta.5与MaidTweaks soul-ledger修复构建已经过上述多轮实机；45工种有16项真实效果/互动实证（含首个附属真实伐木产出maid_tree），TLM原版22项均至少有直接实跑，但多数附属及高级战斗/载具/多人/长期性能/视觉未覆盖，且RT10单帧观测等透明边界仍在。稳定发布需继续补关键真实产出/附属/误伤/性能并逐项签核，不以状态扫描或正向烟测替代。
