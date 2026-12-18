@@ -118,6 +118,24 @@ final class AgentBridge {
                 } catch (Throwable t) {
                     throw new IllegalStateException("maid_tasks unavailable: " + t);
                 }
+            case "set_maid_task":
+                try {
+                    return setMaidTask(server, req);
+                } catch (Throwable t) {
+                    throw new IllegalStateException("set_maid_task failed: " + t);
+                }
+            case "set_maid_schedule":
+                try {
+                    return setMaidSchedule(server, req);
+                } catch (Throwable t) {
+                    throw new IllegalStateException("set_maid_schedule failed: " + t);
+                }
+            case "set_maid_home":
+                try {
+                    return setMaidHome(server, req);
+                } catch (Throwable t) {
+                    throw new IllegalStateException("set_maid_home failed: " + t);
+                }
             default:
                 throw new IllegalArgumentException("unknown agent action: " + action);
         }
@@ -285,6 +303,53 @@ final class AgentBridge {
         JsonObject out = new JsonObject();
         out.addProperty("count", tasks.size());
         out.add("tasks", tasks);
+        return out;
+    }
+
+    private static Object findMaid(MinecraftServer server, JsonObject req) throws Exception {
+        UUID id = UUID.fromString(req.get("uuid").getAsString());
+        Class<?> maidClass = Class.forName("com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid");
+        for (ServerLevel level : server.getAllLevels()) {
+            Entity e = level.getEntity(id);
+            if (e != null && maidClass.isInstance(e)) return e;
+        }
+        throw new IllegalArgumentException("maid not found in loaded levels: " + id);
+    }
+
+    private static JsonObject setMaidTask(MinecraftServer server, JsonObject req) throws Exception {
+        String uid = req.get("task").getAsString();
+        Object maid = findMaid(server, req);
+        Class<?> tm = Class.forName("com.github.tartaricacid.touhoulittlemaid.entity.task.TaskManager");
+        Object opt = tm.getMethod("findTask", ResourceLocation.class).invoke(null, ResourceLocation.parse(uid));
+        if (!(opt instanceof java.util.Optional<?> optional) || optional.isEmpty()) {
+            throw new IllegalArgumentException("unknown task uid: " + uid);
+        }
+        Object task = optional.get();
+        Class<?> taskInterface = Class.forName("com.github.tartaricacid.touhoulittlemaid.api.task.IMaidTask");
+        maid.getClass().getMethod("setTask", taskInterface).invoke(maid, task);
+        JsonObject out = new JsonObject();
+        out.addProperty("task", uid);
+        return out;
+    }
+
+    private static JsonObject setMaidSchedule(MinecraftServer server, JsonObject req) throws Exception {
+        String name = req.get("schedule").getAsString().toUpperCase(Locale.ROOT);
+        Object maid = findMaid(server, req);
+        Class<?> scheduleClass = Class.forName("com.github.tartaricacid.touhoulittlemaid.entity.ai.brain.MaidSchedule");
+        @SuppressWarnings({"unchecked", "rawtypes"})
+        Object schedule = Enum.valueOf((Class<? extends Enum>) scheduleClass, name);
+        maid.getClass().getMethod("setSchedule", scheduleClass).invoke(maid, schedule);
+        JsonObject out = new JsonObject();
+        out.addProperty("schedule", name);
+        return out;
+    }
+
+    private static JsonObject setMaidHome(MinecraftServer server, JsonObject req) throws Exception {
+        boolean enabled = req.get("enabled").getAsBoolean();
+        Object maid = findMaid(server, req);
+        maid.getClass().getMethod("setHomeModeEnable", boolean.class).invoke(maid, enabled);
+        JsonObject out = new JsonObject();
+        out.addProperty("homeMode", enabled);
         return out;
     }
 
