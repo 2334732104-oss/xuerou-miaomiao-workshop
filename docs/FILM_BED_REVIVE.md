@@ -34,6 +34,17 @@
 - 全局 `general.enabled=false` 时停用。
 - 旧自动回床版留下的 `fallbackToWorldSpawn` 已废弃；新版没有任何世界出生点自动复活逻辑，若旧配置文件还留着该键会被 NeoForge 清理/忽略。
 
+## 默认死亡不掉落（maidKeepInventory，实现补充）
+
+`MaidKeepInventoryHandler`（同为 `@EventBusSubscriber`，只走 TLM 公开事件，不取消死亡、不改 TLM 类、无 Mixin）：
+
+1. `MaidDeathEvent` `LOWEST`：若 `[maidKeepInventory] enabled=true` 且事件未被取消，调用 `maid.saveWithoutId(snapshot)` 做观察性快照（UUID→CompoundTag，只在本次死亡同步调用期间短暂存在；超过256条防御性清理）。不调用 `event.setCanceled`。TLM 护符提前取消死亡的路径不会发此事件，照原版消耗护符。
+2. `MaidAndItemTransformEvent.ToItem`（TLM `ItemFilm.maidToFilm` 内，原版已剔除物品字段之后）：取出该女仆快照，把 `MaidBackpackType/MaidInventory/MaidBaubleInventory/MaidHideInventory/MaidTaskInventory/MaidExperience/ArmorItems/HandItems/MaidBackpackData` 有则复制写回事件提供的可变 `data`。TLM 随后把这份 data 设进胶片 `MAID_INFO`，原版祭坛/神龛与我们的床边右键复活都从同一胶片读取。
+3. `MaidTombstoneEvent` `HIGHEST`：TLM 原版已把物品抽出插入墓碑并放入胶片后、`addFreshEntity(tombstone)` 之前，遍历 `tombstone.getItems()`，把非 `ItemFilm` 的非空槽清空，只留胶片。这样物品只存在胶片里一份，不复制；墓碑照常生成并可通过原版交互取回胶片。
+4. 日志：`keepInventory embedded <n> owned data group(s) into film for <uuid>` / `keepInventory left <n> carried stack(s) inside film; removed duplicates from tombstone for <uuid>`。若 `enabled=false`，以上监听全部直接 return，恢复 TLM 原版（物品在墓碑、胶片只有人）。
+5. 配置新增 `[maidKeepInventory] enabled = true`（默认开启，受 `general.enabled` 约束）。
+6. 边界：只保证上述 TLM 标准字段；熔炉/储罐内容在 `MaidBackpackData` 快照里原样保留；消失诅咒不会销毁（按“什么都不掉”的有意语义）；其它模组独立死亡存储/在同事件追加的额外物品不在保证范围；**未用真实物品走完整死亡→复活实测**。
+
 ## 用起来是什么样
 
 1. 女仆按 TLM 原版死亡：墓碑照常生成，里面仍有她的胶片与其他物品。
@@ -58,5 +69,5 @@
 > 采用一次性测试女仆与原版 TLM 胶片，不触碰存档原有女仆/建筑；测试物已清理。
 
 - 初版自动回床（已废弃）：曾做过受控致死测试；按 sensei 新设计改为当前胶片右键床版本，不再作为功能或验证内容保留。
-- 当前修订版（2026-12-18 21:29–21:34）：`gradle compileJava --offline` / `jar` BUILD SUCCESSFUL；新 jar 212,907 字节，SHA256 `544994B3094D9DE306A0D9D7A5DA0D070A4B6F57F854673A9C812BAB8D49C587`；已备份并替换 live jar 重启，21:33:39 `status screen=none level=minecraft:overworld pos=238.67,74.00,302.95 integratedServer=true world=12138`，无本项目 Mixin/类加载异常；自动化配置修正后 `[maidRespawn]` 仅保留 `enabled=true`，旧 `fallbackToWorldSpawn` 已清除；jar 中已无旧 `MaidBedRespawnHandler` / `EntityMaidSleepRecordMixin`，仅有新 `MaidFilmBedReviveHandler`。
+- 当前修订版（2026-12-18 21:29–21:34）：`gradle compileJava --offline` / `jar` BUILD SUCCESSFUL；最终含默认死亡不掉落修订的 jar 216,293 字节，SHA256 `6CADF99BD6AB14B8952158225839C09709B9DB1952BE3848080AD5CA035C0C1C`（此前仅胶片右键床的中间构建 212,907/544994B3… 已备份）；已备份并替换 live jar 重启，21:33:39 `status screen=none level=minecraft:overworld pos=238.67,74.00,302.95 integratedServer=true world=12138`，无本项目 Mixin/类加载异常；自动化配置修正后 `[maidRespawn]` 仅保留 `enabled=true`，旧 `fallbackToWorldSpawn` 已清除；jar 中已无旧 `MaidBedRespawnHandler` / `EntityMaidSleepRecordMixin`，仅有新 `MaidFilmBedReviveHandler`。
 - **尚未实测**：右键床事件在真实游戏客户端的完整点击流程、真实 TLM 死亡墓碑取胶片、胶片消耗与床边重生观感。本轮没有向 sensei 的真实存档/角色背包里塞测试物，也没有模拟右键点击；因此只标“编译+启动冒烟”，不冒充受控游戏内通过。建议 sensei 下次进测试存档用一只可牺牲的测试女仆按真实流程验收，或明确允许芹娜用单独测试角色/创造物品做点击自动化。
