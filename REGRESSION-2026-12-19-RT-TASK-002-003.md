@@ -37,3 +37,12 @@
 - 随后数秒内再次回床：最终 Agent `sleeping=true`、task fishing、schedule DAY、homeMode true、rest、Health20、位置 `(228.5,79.5625,308.5)`；原始日志 `[maidtweaks] maid 1c14… goes to sleep at BlockPos{x=228,y=79,z=308}`。证明一次夜间护卫不会让女仆永久失眠/卡在 attack 或消耗原工种。
 - 说明：Agent采样文件 `RT-TASK-004-sleeping-before.json` 实为触发后的第一帧，已更名 `RT-TASK-004-after-trigger.json`；`RT-TASK-004-before-sleep-observed.json` 是从触发前终端轮询重建的摘要，非原始落盘。原始通过日志 `RT-TASK-004-night-latest.log`、`observed.txt`、`sleep-logs.txt` 为准。
 - 清理：恢复 daytime3427、玩家 creative 回基地、杀测试 maid/tombstone/zombie、真实女仆天亮醒来并安全回到基地、清临时床与平台。最终玩家 Health20/Food20/main空，三只真实 hina 女仆 idle/DAY/无护卫/未睡、Health40/104/40。停服备份仅四真实，污染账本归档删除。此条仅覆盖单只睡眠女仆+近战护卫唤醒，不代表白天睡觉、无法到达床位、持续多威胁或其它工种恢复边界均已验收。
+
+## RT-TASK-006（2026-12-19 04:23–04:24）：原版弓术 ranged_attack 专科被护卫接管后恢复
+
+- 环境 live：MaidTweaks followfix 57FE2F3E… tip2a71207、Maidguard beta.4 570FDEAB…、TermBridge hardened FE25B4B6… tipc0f9b0b。
+- 临时 owned无名默认女仆 `38641a5d-3949-430c-9127-5ff18c7f43df`，主手 `minecraft:bow`；尝试放箭到container.0失败（女仆非vanilla container，未成功装箭，所以本次没有验证箭矢消耗/命中）。Agent设 home=false、schedule=ALL、task=`touhou_little_maid:ranged_attack`。BEFORE：task ranged_attack、`TaskBowAttack`、ALL/home false、activities=[core,work]、nonCore=work、主手 bow、Health20。
+- NoAI/Invulnerable测试僵尸 mt_rt6_mob + 对主人mob_attack 1触发：DURING `guardActive=true`，日志 `enters guard (task=maidspell:spell_combat_far, weapon=minecraft:bow/null/ammo=null, dist=3)`，Agent读到task=`maidspell:spell_combat_far`、class `SpellCombatFarTask`、schedule ALL/home false、target=测试僵尸、主手bow、Health20。说明跨附属武器评分选择了MaidSpell远战任务（不是TLM TaskBowAttack）；ammo=null，因无箭且是NoAI靶，仅作任务接管观测，不宣称实际法术/箭矢伤害生效。
+- 结束后：live `maidTask=touhou_little_maid:ranged_attack`、class `TaskBowAttack`、ALL/home false、[core,work]/work、guardActive=false、target null、主/副手空、Health20；日志 `leaves guard -> touhou_little_maid:ranged_attack, mainhand=minecraft:air`。
+- 心跳后账本：state0 gen1 periodic1 snapTask `touhou_little_maid:ranged_attack`、schedule ALL、HandItems [null,null]、MaidInventory slot0 bow1、maidguard_active absent。证明恢复原远程工种、弓安全入背包、无目标残留、账本更新。未验证实际射击命中/箭耗尽/远程弹药切换；属于状态与装备恢复通过，不是远程战斗全行为通过。
+- 清理：杀临时女仆/墓碑/测试僵尸、单层平台fill air90、玩家恢复238.92,74,302.79 creative Health20/Food20主手空；三真实hina女仆 idle/guardfalse Health40/104/40；停服移出测试UUID备份、污染账本归档删除、重启clean。证据本地ROADTEST-EVIDENCE-20261219/RT-TASK-006-*。
