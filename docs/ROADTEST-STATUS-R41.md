@@ -1,4 +1,4 @@
-# 女仆微调 / Maidguard 路试覆盖总账（Round41建立，截至Round50更新）
+# 女仆微调 / Maidguard 路试覆盖总账（Round41建立，截至Round52更新）
 
 > 本表是**证据分级账本**，不是“通过率”。任何 `state-only` 只说明任务被选中后进入WORK/移动测试未把任务改掉；不等于真实生产、寻路、伤害、耗材或视觉通过。没有 `Stable Release`；以下未验项保持开放。
 
@@ -19,7 +19,7 @@
 | sugar_cane | **真实世界/库存效果（Round50干净重测023C）** | 有支撑沙+邻水+4株两节8块全部预验证、无旧掉落；约52s窗口收3列顶节，背包sugar_cane3恰对应产出，4株底节全保留，第4列顶节仍在未收3/4；未测再生/长期产能。Round49无效/污染试跑拒计留档023-ABORTED |
 | melon | **真实世界/库存效果（Round47）** | 人工attached_melon_stem旁4个melon，约20秒收完3个：女仆主手melon_slice12、背包melon_seeds7、task melon/work/Health20；第4个未收完由清理移除(result1，不计产出)；未测生长循环/长时间/种植 |
 | cocoa | **真实世界农业效果（Round48）** | 人工jungle_log+初始3个成熟cocoa[age=2]，女仆无携带豆；约20s后主手/背包空、task cocoa/work、地面无掉落，但独立世界计数清理得到9个cocoa。仅本身3株掉落才能扩种→真实采收/再种植；无中间帧，未声称精确收获量/长期产能 |
-| honey | state-only | 未做蜂巢/蜜脾等 |
+| honey | **真实库存/世界效果（Round52）** | 人工满级beehive[honey_level=5]+主手玻璃瓶3；约15s后主手瓶3→2、副手honey_bottle1、蜂巢独立state level5→0，task honey/work/Health20；无蜜蜂实体/未测剪刀蜜脾/连续多瓶/自然酿造 |
 | grass | **真实世界效果** | 16株short_grass全被清除(放置16→审计残留0)，任务保持grass/work；未验花/高草/双格/掉落入女仆包 |
 | snow | **真实世界效果（Round46）** | 预置16层snow[layers=1]经约20秒全部清除，初始fill result16→独立残留审计result0；任务snow/work/Health20，空手无掉落/女仆库存空；仅开放石台，未测自然积雪群系/多层/铲子耐久/雪球收益 |
 | feed | **部分真实互动** | Health10半血时熟牛排7→4、玩家Food0→8→20、Health回升至10..20；原版女仆工作餐会自治吃样品已隔离；满血低饱食窗口未证明，不再列为疑似缺陷 |
@@ -48,14 +48,14 @@
 
 ### 覆盖数量（仅为证据等级计数，不是通过率）
 
-- **有真实世界/库存/互动效果实证：14项**（ranged_attack、crossbow_attack、trident_attack、danmaku_attack、grass、snow、melon、cocoa、sugar_cane、shears、milk、torch、feed_animal、extinguishing）＝注册工种约31.1%。ranged_attack的护卫/多威胁/睡眠/跟随等为额外深链，不重复计任务数。
+- **有真实世界/库存/互动效果实证：15项**（ranged_attack、crossbow_attack、trident_attack、danmaku_attack、grass、snow、melon、cocoa、sugar_cane、honey、shears、milk、torch、feed_animal、extinguishing）＝注册工种约33.3%。ranged_attack的护卫/多威胁/睡眠/跟随等为额外深链，不重复计任务数。
 - **部分真实互动：2项**（feed 半血后成功；gun_attack 真实TACZ参战但未隔离耗材）。
 - **同工种跨逻辑深链但非完整生产：4项**（attack/farm/fishing/maidsoulkitchen:furnace；含护卫恢复、工位隔离、睡眠唤醒等）。
-- **仅状态级选中/WORK/移动保持：19项**（原版2 + 附属17）。
+- **仅状态级选中/WORK/移动保持：18项**（原版1 `board_games` + 附属17）。
 - **仅idle游荡正向烟测：1项**。
 - **仅战斗任务接管选择观测：1项**（spell_combat_far）。
 - **尚无直接实跑证据：4项**（全部来自附属：spell_melee 1 + lost3 3）；TLM原版22项均至少有直接实跑记录，但证据等级不同。
-- 合计14+2+4+19+1+1+4=45。任何计数都不能解释为“稳定通过率”；restart后日志证据与本次live状态均已保留，历史旧版本结果须按当时记录。
+- 合计15+2+4+18+1+1+4=45。任何计数都不能解释为“稳定通过率”；restart后日志证据与本次live状态均已保留，历史旧版本结果须按当时记录。
 
 ## 二、跨任务逻辑/基础设施验收摘要
 
@@ -82,4 +82,4 @@
 
 ## 三、出门条结论
 
-截至Round50：没有发布Stable GitHub Release。Maidguard beta.5与MaidTweaks soul-ledger修复构建已经过上述多轮实机；45工种有14项真实效果/互动实证，TLM原版22项均至少有直接实跑，但多项附属及高级战斗/载具/多人/长期性能/视觉未覆盖，且RT10单帧观测等透明边界仍在。稳定发布需继续补关键真实产出/附属/误伤/性能并逐项签核，不以状态扫描或正向烟测替代。
+截至Round52：没有发布Stable GitHub Release。Maidguard beta.5与MaidTweaks soul-ledger修复构建已经过上述多轮实机；45工种有15项真实效果/互动实证，TLM原版22项均至少有直接实跑，但多项附属及高级战斗/载具/多人/长期性能/视觉未覆盖，且RT10单帧观测等透明边界仍在。稳定发布需继续补关键真实产出/附属/误伤/性能并逐项签核，不以状态扫描或正向烟测替代。
