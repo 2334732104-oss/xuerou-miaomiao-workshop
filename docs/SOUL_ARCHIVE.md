@@ -16,7 +16,7 @@
 
 - `PlayerLoggedInEvent`：为玩家分配隐藏 Account ID。
 - **性能优先（不再监听每女仆每 tick 的 `MaidTickEvent`）**：生命周期事件即时处理。`EntityJoinLevelEvent` 校验代号并登记内存弱索引；低于权威代号的旧副本立即 `discard()` 并取消加入。`EntityLeaveLevelEvent` 抓住最后快照（即使卸载时 `isRemoved()` 已为真，只要 `isAlive()` 仍尽量序列化）。单个全局 `ServerTickEvent.Post` 每秒只过一道廉价闸门（20 tick 取模），仅对到期的在线女仆调用心跳镜像；单女仆心跳上限 10 秒一次（200 tick），不是每 tick/每秒。
-- **去重提交**：在线心跳仍可能序列化用于比较，但 `Generation/State/LastPeriodic/Snapshot` 与账本完全一致时不替换记录、不 `setDirty()`；只有真实变化或定期档到点才提交 SavedData。
+- **去重提交**：在线心跳仍可能序列化用于比较，但 `Generation/State/LastPeriodic/LastPeriodicWall/Snapshot` 与账本完全一致时不替换记录、不 `setDirty()`；只有真实变化或定期档到点才提交 SavedData。
 - `EntityJoinLevelEvent`：新加入的女仆若代号低于账本 → 判为旧投影，`discard()` + 取消加入；若是死亡后经胶片/备份重新回来的活女仆 → 代号晋升并重新镜像。
 - `EntityLeaveLevelEvent`：区块卸载/离开世界前抓最终完整快照（被传送/召回主动丢弃期间由 `IN_TRANSFER` 保护，不覆盖账本）。
 - `MaidDeathEvent` LOWEST（只观察，绝不取消）：死亡前抓完整快照，账本标 `DEAD`，供死亡回滚/胶片复活未来直接读取；TLM 原版死亡、墓碑、护符仍照常。
@@ -42,11 +42,11 @@
 ## 每个女仆的五份存档：一份即时快照 + 四份定期存档
 
 - **即时快照**：记录里的 `Snapshot` 是最新已提交的一份。生命周期事件（加入/卸载/死亡/召回）立即刷新；在线女仆由全局低频调度做至多每 10 秒一次的心跳刷新，内容没变不重复提交；卸载/离开世界前再抓最终快照；摇铃召回时若源活体会先抓摇铃瞬间状态再刷新；死亡前观察快照覆盖为 `DEAD` 回滚点。摇铃正常召回始终使用这份即时快照（活体时取更新鲜的现场值），不用旧定期存档。
-- **四份定期存档**：记录里的 `Periodic` 是一个最多 4 项的列表，每项 `{Snapshot(完整 NBT), Gen, Time(tick)}`。女仆已加载且存活时每 `PERIODIC_SNAPSHOT_INTERVAL_TICKS = 1200 tick`（约 60 秒）在即时镜像时顺便把当前即时快照复制进定期列表；新女仆首次登记会建立第一份。列表超过 4 项时 `remove(0)` 丢弃最旧定期档，最新一份追加在末尾，多余的自动刷新覆盖。
+- **四份定期存档**：记录里的 `Periodic` 是一个最多 4 项的列表，每项 `{Snapshot(完整 NBT), Gen, Time(tick), WallTime(epoch millis)}`。女仆已加载且存活时每 `PERIODIC_SNAPSHOT_INTERVAL_MILLIS = 60000` 毫秒（约 60 秒）在即时镜像时顺便把当前即时快照复制进定期列表；调度以 **wall-clock + `LastPeriodicWall`** 为准，不再依赖服务器 `tickCount` 跨重启保持连续（tick 每次重开从 0 数，旧实现会导致定期档卡住）。旧档缺 `WallTime/LastPeriodicWall` 时升级后首个心跳到期补一份。新女仆首次登记会建立第一份。列表超过 4 项时 `remove(0)` 丢弃最旧定期档，最新一份追加在末尾，多余的自动刷新覆盖。
 - **总数上限**：每个女仆的 `Maids[uuid]` 记录只有 `Snapshot` 1 份 + `Periodic` ≤4 份 = **最多 5 份存档**。不是全局文件轮转；不同女仆各自拥有五份。死亡/召回更新即时快照，四份定期历史保留；召回后新代号即时快照重建，旧定期档保留为历史恢复点（未来回滚集成时恢复旧定期档需把代号升到高于当前权威值，避免旧快照被淘汰）。
 - 全部 5 份都存在灵魂账本的持久 SavedData 中，随存档保存/读档；重启后仍在。旧版本单快照记录没有 `Periodic` 时按空列表兼容，下次镜像自动开始补齐。
 - 备份不另写世界外部散文件（上一版全局 `soul_ledger_backups/slot-0..4.dat` 的试行方案按 sensei 新定义废弃，不再生成/轮转）。主 `.dat` 由原版 SavedData 机制负责落盘；当前代码只在内存中轮转各档，并 `setDirty()` 让世界保存。
-- **仅编译通过**：尚未实机等待 60 秒观察 4 份定期档轮转、重启读回 5 份、或执行从某份旧定期档回滚；这些留待真实女仆在线验收。
+- **阶段性运行证据**：2026-12-19 凌晨实机确认旧记录升级后立即补一份 wall-clock 定期档，原先 tick 字段保留作调试；满 4 份后的最旧覆盖与从旧定期档恢复仍留待后续自动回归。此前已观察同一女仆 `Periodic` 1→2→3、重启读回、死亡/召回保留历史；见交接记录。
 
 ### 老女仆一次性接入（TLM 备份种子）
 
@@ -60,3 +60,15 @@
 - **未安装灵魂账本 / 账本无该女仆记录**：完全以原版 TLM 胶片 `MAID_INFO` 为准，祭坛、神龛、女仆微调床边复活都按原版流程从胶片数据生成；账本首次见到新实体后自动登记账号/代号并开始镜像，不破坏老胶片/老存档。
 - **已安装且账本有记录**：UUID 为权威索引；胶片只当钥匙/凭证，身体数据取账本即时快照（普通复活取 `DEAD` 死亡前完整快照；显式回滚取指定 `Periodic` 槽并抬代号）。死亡时账本完整快照与胶片保持同步（`maidToFilm` 阶段用同一份账本快照写入胶片，取代独立临时快照来源）；成功复活后账本更新 `ACTIVE, Gen+1` 并镜像新实体；复发/过期胶片 preflight 拒绝且不扣胶片/祭品；所有入口串行事务避免并发重复。
 - **死亡后摇铃**：`MaidSoulArchive.isRecordedDead` 为真时，`ServantBellMixin.trySummon` 不召回、不搜索、不加载、不落回 TLM 原版摇铃，也不播放成功铃声；只给主人动作栏提示 `maidtweaks.bell.maid_dead`（中文：铃铛没有回应——她已经离开了。带上她的胶片，去家里的床边右键把她唤回来吧），并进入短冷却返回 handled。已死女仆不是可召唤单位；只有胶片复活/回滚成功后才重新 ACTIVE 响应摇铃。该提示与床边复活功能合并后语义完整；当前分支单独安装时提示会指向尚未并入的床边功能。
+
+## 2026-12-19 02:00–02:07 Agent API 真实用户入口回归（最终 wall-clock 构建 12FC3670…）
+- 使用 TermBridge 0.2.0 文件 Agent API + `tools/agent_client.py`，未用 CUA/画面。测试女仆为命令生成的 Owner=本地玩家、无自定义名、默认模型、标签 `mt_agent_1`，空快捷栏8放临时绑定铃/胶片，结束后全部清理。
+- 自动登记：UUID `f81912fd-9115-4d6b-a4fe-92d711c0195c`，隐藏 Account 一致，ACTIVE Gen1，Periodic 自动建立。装备主手钻石剑、铁胸甲、钻石头盔。
+- loaded recall：`use_item` 真实触发仆人铃 `use`→mixin→archive.recall；Agent 返回 `SUCCESS/consumesAction=true`，实体同 UUID 到主人身边、Health20、剑仍持有，Gen1→2。
+- unloaded recall：命令传送到(4200,121,4200)等待30s，Agent state 范围内0只；`use_item` 后同 UUID 回主人处，Gen2→3。跨维：传送到 the_nether 后 `use_item`，同 UUID 回主世界主人处，Gen3→4。无 precheck/拒绝日志。
+- 死亡：命令 `damage ...1000 generic`；日志 `stored death rollback snapshot`、`keepInventory embedded 9 ... left 3 carried stacks ... removed duplicates`；保存后记录 DEAD Gen4，Periodic3保留，快照含剑/铁胸甲/钻石头盔。
+- 死亡后摇铃：Agent `select_slot8`+`use_item` 返回服务端 SUCCESS/消耗动作 true，但 Agent state 实体数0、铃仍持有、账本仍DEAD；日志 `bell refused: maid f819... is DEAD; revival hint shown to owner`。不复活、不吞铃、不落回原版实体搜索。
+- 复活：命令把 tombstone 唯一胶片复制进空快捷栏8（测试夹具），Agent state 确认主手 film count1；Agent `use_block x248 y121 z305 hand main face up` 返回 consumesAction=true/SUCCESS，主手清空；日志 `bed revive player=... maid=f819... bedHead=(248,121,306) pos=(249.500,121.000,306.500)`。Agent state同UUID、Health20、主手钻石剑、胸前铁甲、头盔钻石；保存账本 `DEAD Gen4 → ACTIVE Gen5`，Periodic3保留，snapUUID同原UUID。
+- 复活后再摇铃：给空快捷栏重新放绑定同 UUID 的测试铃，Agent `use_item` 成功，同UUID回到主人身边，账本继续 ACTIVE。证明死亡拒绝仅对DEAD，不永久拉黑。
+- wall-clock定期档：真实在线女仆实机记录 `LastPeriodicWall` 在重启后立即到期补档，之后约每60s新增；达到4档后下一次自动删除最旧，实例三只均稳定 Periodic=4、时间递增。旧档升级时缺字段自动补一份（无迁移阻断）。验证后清理再启，干净账本中在线真实女仆重新以 wall-clock 开启 Periodic1。
+- 清理：测试期间 TLM 自动备份也曾写入 `mt_agent_1`/遗留 c5 的备份目录；已再次移出测试 UUID 目录并重写 index.dat 只保留真实4只，删除被测试污染的 archive 后干净重启。最终 Agent state：玩家(238.92,74,302.79)、主手空、快捷栏7/8空、原装备保留；附近只有真实 hina 标签女仆；离线解析账本 Accounts1/Maids4，无任何 mt_agent/mt_auto UUID。

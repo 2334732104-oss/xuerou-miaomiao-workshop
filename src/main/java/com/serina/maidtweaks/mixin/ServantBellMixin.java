@@ -6,6 +6,7 @@ import com.serina.maidtweaks.MaidConfig;
 import com.serina.maidtweaks.MaidSoulArchive;
 import com.serina.maidtweaks.MaidSoulArchiveEvents;
 import com.serina.maidtweaks.MaidSummonUtil;
+import com.serina.maidtweaks.MaidTweaksMod;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.network.chat.Component;
@@ -74,6 +75,7 @@ public abstract class ServantBellMixin {
         if (archive.isRecordedDead(player.getUUID(), id)) {
             player.displayClientMessage(Component.translatable("maidtweaks.bell.maid_dead"), true);
             player.getCooldowns().addCooldown((Item) (Object) this, 10);
+            MaidTweaksMod.LOGGER.info("[maidtweaks] bell refused: maid {} is DEAD; revival hint shown to owner", id);
             return true;
         }
         EntityMaid live = MaidSoulArchiveEvents.live(id);
