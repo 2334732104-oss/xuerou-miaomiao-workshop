@@ -18,6 +18,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.saveddata.SavedData;
@@ -368,6 +369,13 @@ public final class MaidSoulArchive extends SavedData {
             return null;
         }
         long newGen = recGen + 1L;
+        // A weak handle/discard only fixes the in-memory projection. The old
+        // copy can still be persisted in the remote chunk that held her when
+        // the bell was used. Load that recorded chunk now, retire every stored
+        // copy of this UUID, and write the removal before creating the new
+        // authoritative generation; otherwise the remote copy resurrects when
+        // the owner later visits/reloads it.
+        purgeRecordedStoredCopies(player.server, maidId, rec);
         CompoundTag forgeData = snapshot.contains("NeoForgeData", Tag.TAG_COMPOUND)
                 ? snapshot.getCompound("NeoForgeData") : new CompoundTag();
         forgeData.putLong(KEY_GEN, newGen);
@@ -396,14 +404,19 @@ public final class MaidSoulArchive extends SavedData {
         copy.moveTo(player.getX(), player.getY(), player.getZ(), player.getYRot(), 0.0F);
         MaidSoulArchiveEvents.beginTransfer(maidId);
         try {
-            if (live != null) {
-                live.discard();
-            }
+            if (live != null) live.discard();
             if (!destination.addFreshEntity(copy)) {
                 MaidTweaksMod.LOGGER.warn("[maidtweaks] soul recall precheck: addFreshEntity rejected id={} usableLive={} dormant={}",
                         maidId, usableLive, dormant != null);
                 copy.discard();
                 return null;
+            }
+            try {
+                // Persist both sides immediately: retirement of the old
+                // remote entity and arrival of the authoritative generation.
+                destination.save(null, true, true);
+            } catch (Throwable t) {
+                MaidTweaksMod.LOGGER.warn("[maidtweaks] soul recall post-save failed for {}: {}", maidId, t.toString());
             }
             MaidSummonUtil.arrive(copy, player);
             CompoundTag stored = newRecord(maidId, rec.getUUID("Owner"), account, newGen, STATE_ACTIVE, copy, player.server.getTickCount());
@@ -423,6 +436,48 @@ public final class MaidSoulArchive extends SavedData {
             MaidTweaksMod.LOGGER.warn("[maidtweaks] soul archive recall failed for {}: {}", maidId, t.toString());
             if (!copy.isRemoved()) copy.discard();
             return null;
+        } finally {
+            MaidSoulArchiveEvents.endTransfer(maidId);
+        }
+    }
+
+    /** Retire persisted copies in the chunk recorded by the ledger, not just loaded projections. */
+    private static void purgeRecordedStoredCopies(MinecraftServer server, UUID maidId, CompoundTag rec) {
+        String dim = rec.getString("Dim");
+        if (dim.isEmpty() || !rec.contains("X") || !rec.contains("Z")) return;
+        ResourceLocation key = ResourceLocation.tryParse(dim);
+        ServerLevel oldLevel = key == null ? null : server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, key));
+        if (oldLevel == null) return;
+        List<EntityMaid> hints = new java.util.ArrayList<>();
+        EntityMaid h = MaidSoulArchiveEvents.live(maidId); if (h != null) hints.add(h);
+        h = MaidSoulArchiveEvents.dormant(maidId); if (h != null && !hints.contains(h)) hints.add(h);
+        // Archive coordinates can lag behind a weak/dormant remote entity; use
+        // both recorded and live-handle coordinates, and check both dimensions.
+        List<ServerLevel> levels = new java.util.ArrayList<>();
+        List<int[]> chunks = new java.util.ArrayList<>();
+        levels.add(oldLevel); chunks.add(new int[]{((int)Math.floor(rec.getDouble("X"))) >> 4, ((int)Math.floor(rec.getDouble("Z"))) >> 4});
+        for (EntityMaid hint : hints) {
+            if (hint.level() instanceof ServerLevel hl && hint.getPersistentData() != null) {
+                levels.add(hl); chunks.add(new int[]{hint.chunkPosition().x, hint.chunkPosition().z});
+            }
+        }
+        MaidSoulArchiveEvents.beginTransfer(maidId);
+        try {
+            for (int i = 0; i < levels.size(); i++) {
+                ServerLevel lv = levels.get(i); int[] cc = chunks.get(i);
+                lv.getChunk(cc[0], cc[1]);
+                List<EntityMaid> stale = new java.util.ArrayList<>();
+                for (Entity e : lv.getAllEntities()) {
+                    if (e instanceof EntityMaid m && maidId.equals(m.getUUID())) stale.add(m);
+                }
+                for (EntityMaid m : stale) m.discard();
+                if (!stale.isEmpty()) {
+                    MaidTweaksMod.LOGGER.info("[maidtweaks] soul recall retired {} stored projection(s) id={} level={} chunk={},{}",
+                            stale.size(), maidId, lv.dimension().location(), cc[0], cc[1]);
+                }
+            }
+        } catch (Throwable t) {
+            MaidTweaksMod.LOGGER.warn("[maidtweaks] soul recall stored-copy purge failed id={}: {}", maidId, t.toString());
         } finally {
             MaidSoulArchiveEvents.endTransfer(maidId);
         }
