@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.schedule.Activity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
@@ -254,6 +255,7 @@ public final class MaidGuardHandler {
         GuardState created = new GuardState(previousTask, previousSchedule, previousMain, previousOff,
                 weaponInv, weaponSlot, shieldInv, shieldSlot, tick);
         created.maidRef = new WeakReference<>(maid);
+        maid.getPersistentData().putBoolean("maidguard_active", true);
         return created;
     }
 
@@ -261,15 +263,25 @@ public final class MaidGuardHandler {
         if (state.previousSchedule != null) {
             maid.setSchedule(state.previousSchedule);
         }
-        IMaidTask idleTask = findByUid("touhou_little_maid:idle");
-        IMaidTask nextTask = idleTask != null ? idleTask : state.previousTask;
+        // Road test RT-TASK-001: always returning to idle silently destroyed a
+        // specialist job (farm -> guard -> idle). Restore the task the maid had
+        // before guard; only fall back to idle if no previous task was captured.
+        IMaidTask nextTask = state.previousTask;
+        if (nextTask == null) nextTask = findByUid("touhou_little_maid:idle");
         if (nextTask != null) {
             maid.setTask(nextTask);
             maid.refreshBrain(level);
         }
         ItemStack current = maid.getMainHandItem();
         maid.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-        returnToInventory(maid, state.weaponInv, state.weaponSlot, current);
+        if (state.weaponInv != null) {
+            returnToInventory(maid, state.weaponInv, state.weaponSlot, current);
+        } else if (!current.isEmpty()) {
+            // Road test RT-TASK-001 follow-up: when the armed weapon was already
+            // held in the main hand, weaponInv is null. returnToInventory(null)
+            // dropped it on the floor; stow it into the maid inventory instead.
+            storeItem(maid, current);
+        }
         if (!state.previousMain.isEmpty() && !ItemStack.isSameItemSameComponents(state.previousMain, current)) {
             storeItem(maid, state.previousMain);
         }
@@ -280,13 +292,17 @@ public final class MaidGuardHandler {
             returnToInventory(maid, state.shieldInv, state.shieldSlot, shield);
         }
         maid.setTarget(null);
+        // EntityMaid#getTarget reads Brain ATTACK_TARGET memory; setTarget(null)
+        // alone leaves the stale zombie target observable after guard.
+        maid.getBrain().eraseMemory(MemoryModuleType.ATTACK_TARGET);
         maid.getPersistentData().remove("maidguard_active");
         try {
             Class<?> sleepHandler = Class.forName("com.serina.maidtweaks.MaidSleepHandler");
             sleepHandler.getMethod("reevaluate", EntityMaid.class).invoke(null, maid);
         } catch (Throwable ignored) {
         }
-        LOGGER.info("[maidguard] {} leaves guard -> idle, mainhand={}", maid.getUUID(),
+        LOGGER.info("[maidguard] {} leaves guard -> {}, mainhand={}", maid.getUUID(),
+                nextTask == null ? "none" : nextTask.getUid(),
                 net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(maid.getMainHandItem().getItem()));
     }
 
