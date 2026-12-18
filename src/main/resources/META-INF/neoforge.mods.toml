@@ -1,0 +1,23 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "termbridge"
+version = "0.1.0"
+displayName = "Terminal Bridge"
+description = '''Local terminal bridge. Write commands to config/termbridge/command.txt to open a world, execute server commands, or query status without focusing the game window.'''
+
+[[dependencies.termbridge]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.0,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.termbridge]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "CLIENT"
