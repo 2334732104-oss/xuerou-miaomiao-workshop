@@ -1,41 +1,30 @@
-# 女仆护卫 (Maid Guard)
+# 女仆护卫 (Maid Guard) · 1.0.3-beta.5
 
-> ## 状态：⚠️ 测试版（Beta）· 核心护卫实机可用，新特性仍需回归
->
-> - **版本**：`1.0.3-beta`。较早的 1.0.0 / 1.0.1 / 1.0.2 稳定标签版本已从 Releases 下架，由本版本取代；历史提交保留在 git 历史中。
-> - **分支来源**：从「女仆微调」拆出的独立护卫模组分支，与 Maid Tweaks 通过 NBT 标记 `maidguard_active` 松耦合；不要求同时安装 Maid Tweaks。
-> - **本版改进**：事件驱动护卫（主人/女仆被锁定或受击、睡眠中唤醒）、强制 WORK 保证武器任务运行、TACZ/近战/弓弩/三叉戟/弹幕/法术统一评分与远程优先、TACZ 弹药匹配、小型目标增伤与破甲、1.0.3-beta 新增中立怪过滤、和平苦力怕忽略、安全待机收枪与可选联动重新评估回床。
-> - **已知/潜在问题**：1.0.3-beta 的中立怪过滤、安全待机恢复仍需继续实机回归；中立识别依赖 TLM `NeutralMob`/苦力怕微调 NBT，其他模组自定义中立怪可能误判；和平苦力怕按类名识别，上游改类名会失效；回床联动依赖可选反射调用，未装 Maid Tweaks 时只回到 idle；同时护卫数量上限、追击距离上限、低血量撤退尚未实现。详见 [KNOWN_ISSUES.md](KNOWN_ISSUES.md) 与 [RELEASE_NOTES.md](RELEASE_NOTES.md)。
-> - **构建产物**：`build/libs/maidguard-1.0.3-beta.jar`（测试版构建，使用前先备份存档）。
+> **状态：⚠️ Beta测试版，核心护卫局部实机通过；不是Stable。** 女仆附加子系统的**独立可选战斗同伴模组**，不是MaidTweaks内置功能，也不要求先装MaidTweaks才能运行。先备份存档。
 
-从「女仆微调」拆分出的独立护卫模组。主人被怪物锁定/攻击时，附近女仆切换武器反击。
+- 当前发布：[maidguard-v1.0.3-beta.5](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/releases/tag/maidguard-v1.0.3-beta.5)
+- 产物：`maidguard-1.0.3-beta.5.jar`，30,872字节，SHA-256 `1FB798AE946B524972627F1A661FF1BC23DDCD9C26C2E310A4EBC963E3C6C897`。
+- 环境：Minecraft 1.21.1 / NeoForge 21.1.x / Java21 / Touhou Little Maid [1.5.4,1.6)；TACZ等枪械为可选联动。客户端与服务端都装才生效。
+- 发布边界：[docs/RELEASE-NOTES-v1.0.3-beta.5.md](docs/RELEASE-NOTES-v1.0.3-beta.5.md)；注意事项[KNOWN_ISSUES.md](KNOWN_ISSUES.md)；版本记录[CHANGELOG.md](CHANGELOG.md)。
 
-## 功能
+## 这个模组做什么
 
-- 事件驱动：怪物锁定主人或女仆、主人被攻击时触发
-- 睡觉中的女仆也会被叫醒参战
-- 护卫期间强制 WORK 活动，保证枪械/近战任务真正运行
-- 统一攻击评分：TACZ 枪械、近战（含 Sharpness/Smite/Bane）、弓、弩、三叉戟、弹幕、法术
-- 远程优先；远程评分低于近战时改用近战
-- TACZ 弹药匹配与创造弹药盒测试支持
-- 小型目标额外伤害与按目标护甲的破甲追加伤害（可配置）
-- 与女仆微调通过 NBT 标记 `maidguard_active` 松耦合
+- 主人或女仆被敌对目标锁定/攻击时，附近女仆被唤醒并进入护卫；中立生物未激怒不主动攻击，和平苦力怕忽略，战斗结束后安全收枪待机。
+- 统一评估TACZ枪械、近战附魔、弓/弩/三叉戟、特定弹幕/法术等武器；远程优先，评分不占优时改近战；按目标类型/护甲做可配置增伤/破甲。
+- 护卫结束恢复接管前的任务、活动、装备和库存状态，不只是永久停在idle；不同任务/弓弩/枪械分别做局部恢复验证，不宣称全部附属任务已覆盖。
+- **beta.5关键修复**：护卫中主手武器因使用发生耐久变化时，切枪不再把原弓/武器复制或覆盖丢失；隔离弓测试验证不复制。
 
-## 依赖
+## 与女仆子系统其它模块怎样联动
 
-- Minecraft 1.21.1
-- NeoForge 21.1.x
-- [Touhou Little Maid](https://modrinth.com/mod/touhou-little-maid) `[1.5.4,1.6)`
-- TACZ 可选
+- **MaidTweaks主体**：通过TLM/NBT标记`maidguard_active`松耦合。MaidTweaks的可选睡眠/回床逻辑能识别护卫标记不抢控制；未装MaidTweaks时只由本模组回到待机/原任务逻辑，不假定有微调功能。两者是独立jar，升级任一方后应当重新测试同场“护卫→恢复/换班”兼容组合。
+- **灵魂账本/胶片床边复活/死亡不掉落**已在MaidTweaks主线内，不是护卫模组职责；不要另装旧soul/respawn jar。
+- **MaidSpell/TACZ/弓弩附属**：通过武器任务/弹药/事件兼容进入护卫，TACZ内部状态和恢复有局部实测；逐发弹药/DPS/误伤归因未全验。
+- **TermBridge**：开发测试桥，不是依赖。**Voxy Flight View**已拆为独立非女仆实验模块，与护卫无关。
+
+## 已实现/尚未实现
+
+已实现的是事件驱动护卫、安全收枪、局部任务装备恢复、beta.5防武器复制等。**尚未实现**：文礼Civilis家园边界弹性守卫/限深驱离；女仆受伤自食回血、存活且低于10%短暂无敌脱战回床、健康队友换岗、女仆互救；玩家仅战斗伤害低于20%的2–4人急救；玩家脱战时边打边退掩护+给主人回血。它们只在[docs/PROPOSALS-2026-12-19.md](docs/PROPOSALS-2026-12-19.md)留档，不在当前jar中。
 
 ## 构建
 
-```bash
-./gradlew build
-```
-
-产物：`build/libs/maidguard-1.0.3-beta.jar`
-
-## 许可
-
-MIT。拆分自 Maid Tweaks。
+`./gradlew build` 或离线 `gradle jar`；产物`build/libs/maidguard-1.0.3-beta.5.jar`。源码整合自女仆子系统，早先从MaidTweaks拆出独立维护；MIT。
