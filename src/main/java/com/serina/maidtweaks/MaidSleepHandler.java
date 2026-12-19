@@ -113,6 +113,23 @@ public final class MaidSleepHandler {
         }
         boolean periodic = server.getTickCount() % 40 == 0;
         for (ServerLevel level : server.getAllLevels()) {
+            // Toggling home mode through the config flag does not itself create
+            // a configured work anchor. Give an unconfigured home-mode worker
+            // her current post (not a random nearby bed), so non-follow work
+            // tasks can start immediately just like a following professional.
+            if (periodic) {
+                for (EntityMaid hm : level.getEntities(EntityMaid.TYPE, MaidSleepHandler::needsHomeWorkAnchor)) {
+                    try {
+                        var sp = hm.getSchedulePos();
+                        BlockPos anchor = hm.blockPosition();
+                        sp.setWorkPos(anchor);
+                        sp.setIdlePos(anchor);
+                        sp.setConfigured(true);
+                        MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} initialized home work anchor at {}", hm.getUUID(), anchor);
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
             boolean crossed;
             if (periodic) {
                 MaidSleepHandler.applySchedule(level);
@@ -790,6 +807,13 @@ public final class MaidSleepHandler {
         return "idle".equals(maid.getTask().getUid().getPath());
     }
 
+    private static boolean needsHomeWorkAnchor(EntityMaid maid) {
+        if (!maid.isHomeModeEnable() || maid.getTask() == null) return false;
+        if ("idle".equals(maid.getTask().getUid().getPath())) return false;
+        var sp = maid.getSchedulePos();
+        return sp != null && !sp.isConfigured();
+    }
+
     
 
     
@@ -825,10 +849,22 @@ public final class MaidSleepHandler {
 
     private static void maybeBindHomeBed(ServerLevel level, EntityMaid maid) {
         try {
+            // Bed binding is a convenience only for a home-mode escort that
+            // has no profession. Never claim a working maid's unconfigured
+            // schedule and never overwrite her farm/work/idle anchors with a
+            // nearby bed: TaskNormalFarm and other TLM jobs search around the
+            // scheduled work position. Doing so silently leaves her in
+            // task=farm/work while standing still away from all crops.
+            if (!MaidSleepHandler.isHomeIdleMaid(maid)) return;
             var schedulePos = maid.getSchedulePos();
             if (schedulePos == null || schedulePos.isConfigured()) return;
             BlockPos bed = MaidSleepHandler.findNearbyBed(level, maid, false);
             if (bed == null) return;
+            // Nearby-bed search is broad (home radius). Binding an unrelated
+            // bed across the base made it the work/idle/sleep anchor, so a
+            // later assigned farm job searched around that remote bed and
+            // stood still. Only claim a genuinely local bed while idle/unconfigured.
+            if (bed.distSqr(maid.blockPosition()) > 64.0) return;
             MaidSleepHandler.assignOwnBed(maid, bed);
             MaidSleepHandler.restoreHomeRestriction(maid);
             MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} bound home point to bed at {}", (Object)maid.getUUID(), (Object)bed);
@@ -902,4 +938,3 @@ public final class MaidSleepHandler {
     private record Retry(WeakReference<EntityMaid> maid, long deadline, int attempts) {
     }
 }
-

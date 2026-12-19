@@ -1,6 +1,7 @@
 package com.serina.maidtweaks.mixin;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
+import com.serina.maidtweaks.MaidConfig;
 import com.serina.maidtweaks.MaidHomeArea;
 import com.serina.maidtweaks.MaidSleepHandler;
 import java.util.Optional;
@@ -31,7 +32,9 @@ public abstract class MaidBrainStrollMixin {
             require = 0
     )
     private static BehaviorControl<PathfinderMob> maidtweaks$villagerRandomStroll(float speed, int xzDistance, int yDistance) {
-        return MaidBrainStrollMixin.maidtweaks$boundedStroll(0.4f, 10, 7);
+        // Idle/random-stroll replacement only. Match MaidIdleRoamHandler:
+        // previous 0.40 reduced by 10% to 0.36; follow/player speeds untouched.
+        return MaidBrainStrollMixin.maidtweaks$boundedStroll(MaidConfig.ROAM_WALK_SPEED.get().floatValue(), 10, 7);
     }
 
     private static OneShot<PathfinderMob> maidtweaks$boundedStroll(float speed, int xzDistance, int yDistance) {

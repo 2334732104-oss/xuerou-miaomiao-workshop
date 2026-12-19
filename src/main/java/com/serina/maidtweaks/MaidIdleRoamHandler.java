@@ -32,7 +32,9 @@ public final class MaidIdleRoamHandler {
     private static final int STROLL_INTERVAL_MIN = 50;
     private static final int STROLL_INTERVAL_MAX = 70;
     private static final int STUCK_CHECKS = 4;
-    private static final double WALK_SPEED = 0.4;
+    // Idle roaming only: 10% slower than the previous 0.40. Follow and player
+    // movement speeds are separate settings and stay unchanged.
+    private static final double WALK_SPEED = 0.36;
     private static final Map<UUID, Long> NEXT_ROAM = new ConcurrentHashMap<>();
     private static final Map<UUID, Integer> STUCK_COUNTER = new ConcurrentHashMap<>();
 
@@ -87,7 +89,8 @@ public final class MaidIdleRoamHandler {
         if (now < next) return;
         Vec3 target = MaidIdleRoamHandler.pickIdleTarget(maid);
         if (target != null) {
-            maid.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(target, (float) WALK_SPEED, 0));
+        double roamSpeed = MaidConfig.ROAM_WALK_SPEED.get();
+        maid.getBrain().setMemory(MemoryModuleType.WALK_TARGET, new WalkTarget(target, (float) roamSpeed, 0));
             long interval = STROLL_INTERVAL_MIN
                     + maid.getRandom().nextInt(STROLL_INTERVAL_MAX - STROLL_INTERVAL_MIN + 1);
             NEXT_ROAM.put(id, now + interval);

@@ -18,6 +18,7 @@
     "MaidFollowOwnerTaskMixin",
     "SchedulePosMixin",
     "EntityMaidTeleportMixin",
+    "EnderPocketGuardMixin",
     "MaidConfigManagerMixin",
     "EntityMaidRestrictionMixin",
     "MaidBrainStrollMixin",

@@ -10,8 +10,10 @@ public final class MaidConfig {
 
     // 通用
     public static final ModConfigSpec.BooleanValue ENABLED;
+    public static final ModConfigSpec.BooleanValue ENDER_POCKET_ENABLED;
     public static final ModConfigSpec.IntValue IDLE_BOUNDARY_MARGIN;
     public static final ModConfigSpec.BooleanValue DYNAMIC_ROAM_CENTER;
+    public static final ModConfigSpec.DoubleValue ROAM_WALK_SPEED;
     public static final ModConfigSpec.BooleanValue FOLLOW_WALK_ENABLED;
     public static final ModConfigSpec.DoubleValue FOLLOW_WALK_SPEED;
     public static final ModConfigSpec.IntValue FOLLOW_WALK_DISTANCE;
@@ -95,6 +97,10 @@ public final class MaidConfig {
                 .defineInRange("idleBoundaryMargin", 4, 0, 16);
         DYNAMIC_ROAM_CENTER = b.comment("游荡范围圆心跟随主人移动（默认 true）")
                 .define("dynamicRoamCenter", true);
+        ROAM_WALK_SPEED = b.comment("Idle roaming walk speed ONLY (default 0.36 = old 0.40 - 10%; follow/player speeds separate)")
+                .defineInRange("roamWalkSpeed", 0.36, 0.1, 0.6);
+        ENDER_POCKET_ENABLED = b.comment("Enable MaidSpell Ender Pocket remote maid inventory/UI integration (default false)")
+                .define("enderPocketEnabled", false);
         FOLLOW_WALK_ENABLED = b.comment("安全状态下主人移动时女仆走路/小跑跟随（默认 true）")
                 .define("safeFollowEnabled", true);
         FOLLOW_WALK_SPEED = b.comment("跟随移动速度（默认 0.6）")
