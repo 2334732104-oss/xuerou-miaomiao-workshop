@@ -21,3 +21,10 @@
 
 - `maidtweaks-1.0.3-beta.5.jar`，244,743字节，SHA-256 `F475A9C94CE3DFEC3F508721F02673A353C88811441989161D6E746ABEC8BD6B`。
 - beta.4（71965BD4…）保留历史归档，不覆盖其附件；beta.5为当前推荐测试构建。Stable继续HOLD。
+
+## 追加实测（Round147，最终beta.5同一哈希）
+
+- 新临时farm探针在关闭橡木栅栏门围栏内，`home=true/DAY/farm`自动绑床248,121,301；夜间17000实际`sleeps in vanilla bed`，Pos到床边，门仍关闭但睡后已复位。
+- 保存正常退出并**重载同一个beta.5最终哈希**：Agent重载后仍找到探针在床边(248.5,121.56,301.5)、`activity=rest, sleeping=true, task=farm, home=true, Health20`；没有因关门/重载丢失睡眠或复制探针。
+- 设早晨6000后5秒：`sleeping=false, activity=work, task=farm, main=iron_hoe ×1, Health20`，门恢复关闭，证明休息状态持久化与醒来恢复工作活动。探针/围栏已清，临时关闭的自然生成已恢复true，三真实女仆awake/idle健康40/104/40、测试墓碑0、账本仅三真实。
+- 此测试证明真实打包版回床、真睡、跨正常重载睡眠、醒后work；醒后再次穿回围栏内侧由前节A414通用候选轨迹证明，最终beta.5仅版本元数据差异，不冒称每个长时巡走场景全签。
