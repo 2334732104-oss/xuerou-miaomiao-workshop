@@ -9,7 +9,7 @@ TermBridge是女仆附加子系统自动化路试的**开发观测/执行工具*
 1. `config/termbridge/command.txt` → `status.log`：查询/`open`单人世界/执行服务端`cmd`或客户端`ccmd`/`quit`。
 2. **Agent API**：`agent-request.json` UTF-8单请求 → `agent-response.json`单响应，无网络端口，供Python脚本模拟输入与读取状态。
 
-当前live产物是**20,755字节、SHA-256 `8EC1B32AE66A22FED87D1385BEECA48880C9FC677FC177C42AD036C5986E44F7`**的0.1.0文件名构建（内含后续观察/Agent修复）；GitHub旧`termbridge-v0.1.0`附件为早期归档，不等同此live哈希。需要新工具包时应从`termbridge`分支源码重新构建。
+当前归档产物是**20,755字节、SHA-256 `8EC1B32AE66A22FED87D1385BEECA48880C9FC677FC177C42AD036C5986E44F7`**的0.2.0构建（内含后续观察/Agent修复）；可在[`termbridge-v0.2.0` 预发布归档](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/releases/tag/termbridge-v0.2.0) 或本分支 `dist/termbridge-0.2.0.jar` 取得，并可从本分支源码重建。GitHub旧`termbridge-v0.1.0`附件（7,423 bytes）为早期归档，不等同此哈希。
 
 ## 当前新修复（不是旧版说明）
 
