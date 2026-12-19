@@ -82,7 +82,7 @@ public final class MaidSleepHandler {
     private static final int SLEEPY_PROMPT_MAX = 480;
     private static final int SLEEPY_LINE_COUNT = 8;
 
-    private record DoorAssist(WeakReference<EntityMaid> maid, long openedAt) {
+    private record DoorAssist(WeakReference<EntityMaid> maid, long openedAt, boolean bedWalk) {
     }
 
     private MaidSleepHandler() {
@@ -510,7 +510,8 @@ public final class MaidSleepHandler {
             BlockPos pos = globalPos.pos();
             double distanceSqr = owner == null ? Double.MAX_VALUE : owner.distanceToSqr(Vec3.atCenterOf(pos));
             boolean stillComing = owner != null && owner.isAlive() && owner.level() == level && !owner.isSleeping()
-                    && owner.getPersistentData().getBoolean(GOING_TO_BED) && distanceSqr <= 9.0;
+                    && distanceSqr <= 9.0
+                    && (!entry.getValue().bedWalk() || owner.getPersistentData().getBoolean(GOING_TO_BED));
             if (stillComing && now - entry.getValue().openedAt() < 200L) {
                 continue;
             }
@@ -555,11 +556,42 @@ public final class MaidSleepHandler {
                         && !state.getValue(FenceGateBlock.POWERED)) {
                     level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, true), 10);
                     level.gameEvent(maid, GameEvent.BLOCK_OPEN, pos);
-                    DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now));
+                    DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now, true));
                 } else if (state.getBlock() instanceof DoorBlock door && door.type().canOpenByHand()
                         && !state.getValue(DoorBlock.OPEN) && !state.getValue(DoorBlock.POWERED)) {
                     door.setOpen(maid, level, state, pos, true);
-                    DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now));
+                    DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now, true));
+                }
+            }
+        }
+        // Awake maids returning to work can meet the same closed-gate blind spot as
+        // the bedtime route. Only assist a maid who is actually walking (not idling
+        // beside a door), only within player reach, and only hand-openable doors.
+        for (ServerLevel level : server.getAllLevels()) {
+            for (EntityMaid maid : level.getEntities(EntityMaid.TYPE, maid -> maid.isAlive() && !maid.isSleeping()
+                    && !maid.getPersistentData().getBoolean(GOING_TO_BED)
+                    && maid.getDeltaMovement().horizontalDistanceSqr() > 1.0E-4)) {
+                BlockPos origin = maid.blockPosition();
+                for (BlockPos mutable : BlockPos.betweenClosed(origin.offset(-3, -1, -3), origin.offset(3, 1, 3))) {
+                    BlockPos pos = mutable.immutable();
+                    if (maid.position().distanceToSqr(Vec3.atCenterOf(pos)) > 9.0) {
+                        continue;
+                    }
+                    GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
+                    if (DOOR_ASSISTS.containsKey(globalPos)) {
+                        continue;
+                    }
+                    BlockState state = level.getBlockState(pos);
+                    if (state.getBlock() instanceof FenceGateBlock && !state.getValue(FenceGateBlock.OPEN)
+                            && !state.getValue(FenceGateBlock.POWERED)) {
+                        level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, true), 10);
+                        level.gameEvent(maid, GameEvent.BLOCK_OPEN, pos);
+                        DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now, false));
+                    } else if (state.getBlock() instanceof DoorBlock door && door.type().canOpenByHand()
+                            && !state.getValue(DoorBlock.OPEN) && !state.getValue(DoorBlock.POWERED)) {
+                        door.setOpen(maid, level, state, pos, true);
+                        DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now, false));
+                    }
                 }
             }
         }
