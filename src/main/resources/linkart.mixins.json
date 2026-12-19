@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.github.vini2003.linkart.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractMinecartMixin",
+    "EntityMixin",
+    "MinecartAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

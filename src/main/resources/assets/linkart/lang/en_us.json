@@ -1,0 +1,7 @@
+{
+  "tag.item.linkart.linkers": "Minecart Linkers",
+  "linkart.link.success": "Linked minecart to %s",
+  "linkart.link.failed": "Cannot link these minecarts",
+  "linkart.unlink.success": "Unlinked minecart",
+  "linkart.unlink.failed": "Cannot unlink that minecart"
+}
