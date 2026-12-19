@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "name": "mishanguc-connector-compat",
+  "displayName": "迷上城建 × Sinytra Connector 跨加载器兼容方案",
+  "status": "measured-compatible-beta-manual-review-pending",
+  "testedAt": "2026-12-20",
+  "minecraft": {
+    "version": "1.21.1",
+    "loader": "NeoForge",
+    "loaderVersion": "21.1.235",
+    "java": 21
+  },
+  "artifacts": [
+    {
+      "id": "mishanguc",
+      "role": "Official upstream Fabric mod; added unchanged to the NeoForge mods directory",
+      "required": true,
+      "upstreamName": "Mishang Urban Construction / 迷上城建",
+      "version": "1.6.6+mc1.21.1",
+      "filename": "mishanguc-1.6.6+mc1.21.1.jar",
+      "size": 6314065,
+      "sha256": "4EB5EDD9EB19882D0097EC69D213A7440F857687D10D6FA1F518A2B50A8A70BB",
+      "license": "LGPL-3.0-only",
+      "projectUrl": "https://modrinth.com/mod/mishang-urban-construction",
+      "sourceUrl": "https://github.com/SolidBlock-cn/mishanguc",
+      "downloadUrl": "https://cdn.modrinth.com/data/rItLmRo4/versions/GQgs9lks/mishanguc-1.6.6%2Bmc1.21.1.jar",
+      "acceptedHashes": [
+        "4EB5EDD9EB19882D0097EC69D213A7440F857687D10D6FA1F518A2B50A8A70BB"
+      ],
+      "validatedInRealFullModpack": true,
+      "redistributedHere": false
+    },
+    {
+      "id": "connector",
+      "role": "Sinytra Connector translation layer; existing full-pack dependency, not authored by this project",
+      "required": true,
+      "upstreamName": "Sinytra Connector",
+      "version": "2.0.0-beta.17+1.21.1",
+      "filename": "connector-2.0.0-beta.17+1.21.1-full.jar",
+      "size": 4573245,
+      "sha256": "270B2D385BE50932419B7D57D4F4BF7328D70E08D0DD9D88ADEFDB3C5D08A986",
+      "license": "MIT",
+      "projectUrl": "https://github.com/Sinytra/Connector/releases/tag/2.0.0-beta.17%2B1.21.1",
+      "downloadUrl": "https://github.com/Sinytra/Connector/releases/download/2.0.0-beta.17%2B1.21.1/connector-2.0.0-beta.17%2B1.21.1-full.jar",
+      "acceptedHashes": [
+        "270B2D385BE50932419B7D57D4F4BF7328D70E08D0DD9D88ADEFDB3C5D08A986",
+        "CA70B57DF3A7A4E8D211FEA7FF3AE77E768482AF374F26BF953FF5FD755564F0"
+      ],
+      "validationNote": "The real full-modpack acceptance run used the already-installed, localized-name copy with size 4573244 and SHA256 CA70…64F0. The canonical GitHub release asset with SHA256 270B…A986 was verified in a clean loader startup only, not in the full 326-mod pack. Neither file is bundled here.",
+      "redistributedHere": false
+    },
+    {
+      "id": "ffapi",
+      "role": "Forgified Fabric API; existing full-pack dependency, not authored by this project",
+      "required": true,
+      "upstreamName": "Forgified Fabric API",
+      "version": "0.116.15+2.3.4+1.21.1",
+      "filename": "forgified-fabric-api-0.116.15+2.3.4+1.21.1.jar",
+      "size": 5613327,
+      "sha256": "024D6DBD53F94F351F56801AE8C2F8D33122F8B4CF89FF217F70814B68ED0822",
+      "license": "Apache-2.0",
+      "projectUrl": "https://modrinth.com/mod/forgified-fabric-api",
+      "sourceUrl": "https://github.com/Sinytra/ForgifiedFabricAPI",
+      "downloadUrl": "https://cdn.modrinth.com/data/Aqlf1Shp/versions/K4hHKnnI/forgified-fabric-api-0.116.15%2B2.3.4%2B1.21.1.jar",
+      "acceptedHashes": [
+        "024D6DBD53F94F351F56801AE8C2F8D33122F8B4CF89FF217F70814B68ED0822"
+      ],
+      "validatedInRealFullModpack": true,
+      "redistributedHere": false
+    }
+  ],
+  "incompatibleCombinations": [
+    {
+      "artifact": "Forgified Fabric API 0.116.15+2.3.6+1.21.1",
+      "reason": "Its nested modules require NeoForge 21.1.262 or above; NeoForge 21.1.235 fails during mod pre-load. Keep 2.3.4 for this tested runtime unless the loader and whole pack are revalidated."
+    }
+  ],
+  "environmentalValidationOnly": [
+    {
+      "name": "Photon v1.4",
+      "role": "Shaderpack active during full-modpack visual/runtime acceptance; not a dependency of MishangUC or Connector",
+      "bundled": false
+    }
+  ],
+  "notBundled": [
+    "Third-party mod jars",
+    "Modpack configuration files",
+    "World saves",
+    "Screenshots or raw logs containing private environment details"
+  ]
+}
