@@ -183,9 +183,16 @@ final class AgentBridge {
         // ServerLevel#getAllEntities enumerates the whole loaded level. The old
         // player-AABB getEntities path intermittently omitted an alive real maid
         // that was moving/following (vanilla selector and ledger still had her).
-        Iterable<Entity> candidates = p.level() instanceof ServerLevel sl
-                ? sl.getAllEntities() : p.level().getEntities(p, box, e -> true);
+        // Union both server enumeration views. getAllEntities can miss a
+        // transient projection, while AABB getEntities previously missed a
+        // moving real maid. Neither source alone is authoritative; UUID
+        // de-duplication keeps exactly one row per loaded entity.
+        java.util.List<Entity> candidates = new java.util.ArrayList<>();
+        if (p.level() instanceof ServerLevel sl) for (Entity e : sl.getAllEntities()) candidates.add(e);
+        for (Entity e : p.level().getEntities(p, box, e -> true)) candidates.add(e);
+        java.util.Set<java.util.UUID> seen = new java.util.HashSet<>();
         for (Entity candidate : candidates) {
+            if (!seen.add(candidate.getUUID())) continue;
             if (candidate.isRemoved() || !box.intersects(candidate.getBoundingBox())) continue;
             if (!typeFilter.isEmpty() && !BuiltInRegistries.ENTITY_TYPE.getKey(candidate.getType()).toString().equals(typeFilter)) continue;
             if (!tagFilter.isEmpty() && !candidate.getTags().contains(tagFilter)) continue;
