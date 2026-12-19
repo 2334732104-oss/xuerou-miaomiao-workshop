@@ -1,6 +1,12 @@
 # Changelog
 
-> 当前入口：`1.0.3-beta.3`，主线整合测试版。Beta先备份；旧条目/旧哈希的测试成绩不自动继承。
+> 当前入口：`1.0.3-beta.4`，主线整合测试版。Beta先备份；旧条目/旧哈希的测试成绩不自动继承。
+
+## 1.0.3-beta.4（2026-12-19）回床手开栅栏门/典型门修复
+
+- `MaidSleepHandler`优先可达床、严格探测失败时保留provisional候选让真实Brain重试；回床途中定向打开附近未供能`FenceGateBlock`与`DoorBlock.type().canOpenByHand()`（橡木/铜等），睡下/离开/取消/超时恢复关闭；铁门/红石门不越权。TLM三真实女仆`OpenDoor/OpenFenceGate`本就true，问题在自研睡眠可达预检/休息路线未开。
+- 代表实测：关闭橡木栅栏门、关闭橡木门、关闭铜门分别约2.5/3.5/2.7秒穿过到床`sleeping=true`且门自动关回；关闭铁门12秒内rest不睡且门仍关，负向符合玩家不能徒手开。`R144-*`。
+- 产物`maidtweaks-1.0.3-beta.4.jar`244,305bytes SHA-256 `71965BD4B9C7F9A4D35E4BF22B21E4CD5F1FECA8C3CB94AE8E8D4AD29DCF6A26`。逻辑实测在同源代码诊断哈希；最终仅版本串更新、重build/启动冒烟。未重签九项全矩阵或长时跨重载。
 
 ## 1.0.3-beta.3（2026-12-19）主线整合
 

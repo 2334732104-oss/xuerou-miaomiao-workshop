@@ -19,6 +19,7 @@ import java.util.function.Predicate;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,8 +39,11 @@ import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.schedule.Activity;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -68,6 +72,8 @@ public final class MaidSleepHandler {
     private static final String FALLBACK_ORIGINAL = "maidtweaks_bed_original_schedule";
     private static final String GOING_TO_BED = "maidtweaks_going_to_bed";
     private static final Map<UUID, BlockPos> BED_TARGETS = new HashMap<UUID, BlockPos>();
+    /** Player-hand-openable door/gate positions temporarily opened only for a maid walking to bed. */
+    private static final Map<GlobalPos, DoorAssist> DOOR_ASSISTS = new HashMap<GlobalPos, DoorAssist>();
     private static final Map<UUID, Long> NEXT_SLEEPY_PROMPT = new ConcurrentHashMap<UUID, Long>();
     private static final Map<UUID, Long> PEER_SLEEP_GRACE = new ConcurrentHashMap<UUID, Long>();
     private static final int SLEEPY_PROMPT_FIRST_MIN = 60;
@@ -75,6 +81,9 @@ public final class MaidSleepHandler {
     private static final int SLEEPY_PROMPT_MIN = 240;
     private static final int SLEEPY_PROMPT_MAX = 480;
     private static final int SLEEPY_LINE_COUNT = 8;
+
+    private record DoorAssist(WeakReference<EntityMaid> maid, long openedAt) {
+    }
 
     private MaidSleepHandler() {
     }
@@ -105,6 +114,7 @@ public final class MaidSleepHandler {
             return;
         }
         MinecraftServer server = event.getServer();
+        MaidSleepHandler.tickDoorAssists(server);
         if (!FALLBACKS.isEmpty()) {
             MaidSleepHandler.tickFallbacks(server);
         }
@@ -478,6 +488,83 @@ public final class MaidSleepHandler {
                 && !maid.getNavigation().isDone();
     }
 
+    /**
+     * Bed routing uses TLM navigation, whose door behavior is not active in every
+     * schedule/rest combination (notably a home-mode worker switching from farm
+     * to sleep). Help only a maid already walking to her bed: briefly open nearby
+     * doors/gates a player could open by hand, then restore them after she passes
+     * or the walk is cancelled/times out. Iron/redstone-only doors stay closed.
+     */
+    private static void tickDoorAssists(MinecraftServer server) {
+        long now = server.getTickCount();
+        Iterator<Map.Entry<GlobalPos, DoorAssist>> iterator = DOOR_ASSISTS.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<GlobalPos, DoorAssist> entry = iterator.next();
+            GlobalPos globalPos = entry.getKey();
+            ServerLevel level = server.getLevel(globalPos.dimension());
+            if (level == null) {
+                iterator.remove();
+                continue;
+            }
+            EntityMaid owner = entry.getValue().maid().get();
+            BlockPos pos = globalPos.pos();
+            double distanceSqr = owner == null ? Double.MAX_VALUE : owner.distanceToSqr(Vec3.atCenterOf(pos));
+            boolean stillComing = owner != null && owner.isAlive() && owner.level() == level && !owner.isSleeping()
+                    && owner.getPersistentData().getBoolean(GOING_TO_BED) && distanceSqr <= 9.0;
+            if (stillComing && now - entry.getValue().openedAt() < 200L) {
+                continue;
+            }
+            BlockState state = level.getBlockState(pos);
+            if (state.getBlock() instanceof FenceGateBlock && state.getValue(FenceGateBlock.OPEN)
+                    && !state.getValue(FenceGateBlock.POWERED)) {
+                level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, false), 10);
+                level.gameEvent(owner, GameEvent.BLOCK_CLOSE, pos);
+            } else if (state.getBlock() instanceof DoorBlock door && door.type().canOpenByHand()
+                    && state.getValue(DoorBlock.OPEN) && !state.getValue(DoorBlock.POWERED)) {
+                door.setOpen(owner, level, state, pos, false);
+            }
+            iterator.remove();
+        }
+        for (Map.Entry<UUID, BlockPos> target : BED_TARGETS.entrySet()) {
+            EntityMaid maid = null;
+            ServerLevel level = null;
+            for (ServerLevel candidateLevel : server.getAllLevels()) {
+                Entity entity = candidateLevel.getEntity(target.getKey());
+                if (entity instanceof EntityMaid candidate) {
+                    maid = candidate;
+                    level = candidateLevel;
+                    break;
+                }
+            }
+            if (maid == null || !maid.isAlive() || maid.isSleeping()
+                    || !maid.getPersistentData().getBoolean(GOING_TO_BED)) {
+                continue;
+            }
+            BlockPos origin = maid.blockPosition();
+            for (BlockPos mutable : BlockPos.betweenClosed(origin.offset(-3, -1, -3), origin.offset(3, 1, 3))) {
+                BlockPos pos = mutable.immutable();
+                if (maid.position().distanceToSqr(Vec3.atCenterOf(pos)) > 9.0) {
+                    continue;
+                }
+                GlobalPos globalPos = GlobalPos.of(level.dimension(), pos);
+                if (DOOR_ASSISTS.containsKey(globalPos)) {
+                    continue;
+                }
+                BlockState state = level.getBlockState(pos);
+                if (state.getBlock() instanceof FenceGateBlock && !state.getValue(FenceGateBlock.OPEN)
+                        && !state.getValue(FenceGateBlock.POWERED)) {
+                    level.setBlock(pos, state.setValue(FenceGateBlock.OPEN, true), 10);
+                    level.gameEvent(maid, GameEvent.BLOCK_OPEN, pos);
+                    DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now));
+                } else if (state.getBlock() instanceof DoorBlock door && door.type().canOpenByHand()
+                        && !state.getValue(DoorBlock.OPEN) && !state.getValue(DoorBlock.POWERED)) {
+                    door.setOpen(maid, level, state, pos, true);
+                    DOOR_ASSISTS.put(globalPos, new DoorAssist(new WeakReference<EntityMaid>(maid), now));
+                }
+            }
+        }
+    }
+
     private static boolean recentlyAttempted(EntityMaid maid) {
         Long last = SLEEP_ATTEMPT.get(maid.getUUID());
         return last != null && maid.level().getGameTime() - last < 100L;
@@ -555,9 +642,14 @@ public final class MaidSleepHandler {
             if (reachable) {
                 return bed;
             }
-            if (firstAvailable == null && (!requireReachable || !homeMode)) {
-                // Following maids (including those in a home area) must not stay outside just
-                // because a temporary path test failed; target the nearby bed and let follow yield.
+            if (firstAvailable == null) {
+                // Keep looking for a bed that passes the strict reachability probe, but retain
+                // this candidate as a fallback. The probe cannot model TLM's DOOR behaviour:
+                // a closed fence gate is traversable because MaidInteractWithDoor opens it while
+                // the maid follows her path. Returning null here left a sleepy home maid stranded
+                // in a fenced field until a player opened the gate by hand. Give the real
+                // navigation/Brain a chance to path and open the gate; genuinely unreachable
+                // beds are still handled by the existing retry/give-up fallback.
                 firstAvailable = bed;
             }
         }
@@ -565,7 +657,7 @@ public final class MaidSleepHandler {
             if (!homeMode && hadRestriction && oldCenter != null) {
                 maid.restrictTo(oldCenter, Math.round(oldRadius));
             }
-            if (!homeMode && requireReachable) {
+            if (requireReachable) {
                 MaidTweaksMod.LOGGER.info("[maidtweaks] maid {} targets nearby bed {} despite unreachable path test (homeArea={}, center={})",
                         (Object)maid.getUUID(), (Object)firstAvailable, homeArea, center);
             }

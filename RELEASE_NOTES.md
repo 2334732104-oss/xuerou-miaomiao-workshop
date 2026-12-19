@@ -1,6 +1,10 @@
 # 女仆微调 · 当前版本更新说明
 
-> 当前：**1.0.3-beta.3 主线整合测试版**；非Stable。请先备份并在测试存档验证。详细发布边界见[docs/RELEASE-NOTES-v1.0.3-beta.3.md](docs/RELEASE-NOTES-v1.0.3-beta.3.md)。
+> 当前：**1.0.3-beta.4 主线整合＋回床门修复测试版**；非Stable。请先备份并在测试存档验证。当前详细说明见[docs/RELEASE-NOTES-v1.0.3-beta.4.md](docs/RELEASE-NOTES-v1.0.3-beta.4.md)。
+
+## 1.0.3-beta.4（2026-12-19）
+
+**修复**：不跟随家园farm女仆夜间知道要睡却卡在关闭栅栏门内直到人工开门。严格可达床探测失败不再丢弃全部候选；回床途中只对`GOING_TO_BED`女仆附近3格临时打开未供能栅栏门与玩家徒手可开的`DoorBlock`（木/铜），睡下/离开/取消/超时关回；铁门/红石不越权。实测关闭oak_fence_gate、oak_door、copper_door均到床真睡且门复关，iron_door负向不睡保持关闭。产物244,305bytes，SHA-256 `71965BD4B9C7F9A4D35E4BF22B21E4CD5F1FECA8C3CB94AE8E8D4AD29DCF6A26`，详见beta.4说明。前一节beta.3以下为历史归档。
 
 ## 1.0.3-beta.3（2026-12-19）
 

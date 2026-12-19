@@ -1,13 +1,13 @@
-# 女仆微调 (Maid Tweaks) · 1.0.3-beta.3
+# 女仆微调 (Maid Tweaks) · 1.0.3-beta.4
 
-> **状态：⚠️ Beta 测试版，不是 Stable。** 当前主线是整套女仆附加子系统的主体模组。新哈希 `0FC1E33D…` 已完成整合构建和单实例启动/旧存档加载冒烟；更深的真实玩法矩阵仍按下文边界继续验收。先备份存档、在测试存档验证；不要把Beta当零风险。
+> **状态：⚠️ Beta 测试版，不是 Stable。** 当前主线是整套女仆附加子系统的主体模组。`beta.4`修复夜间回床不会开栅栏门/典型手开门，并已实机验证关闭橡木栅栏门、橡木门、铜门可到床睡眠、离开后关门，关闭铁门保持不可开负向。先备份存档、在测试存档验证；不要把Beta当零风险。
 
 ## 本版是什么
 
 **一个主线 jar 已包含**工作/日程睡眠、不跟随家园工作锚、跟随/游泳、胶片床边复活、女仆默认死亡不掉落、灵魂账本、召回旧副本退役等。原`soul-ledger`与`maid-respawn`是已并入的开发历史，**不要再叠加安装它们的旧jar**。与独立可选战斗模组 **MaidGuard** 通过TLM/NBT协作；与TermBridge测试桥、汉化/互通配套层分工见[仓库主页联动关系](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/blob/main/README.md)。
 
-- 下载：[beta.3 整合测试预发布](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/releases/tag/maidtweaks-v1.0.3-beta.3)
-- 附件：`maidtweaks-1.0.3-beta.3.jar`，241,497字节，SHA-256 `0FC1E33D59F5F49D90493DEF5AF6F022BB59CC9BDF046D5E963A237FB29CD32A`。
+- 下载：beta.4栅栏门修复预发布（`maidtweaks-v1.0.3-beta.4`，发布由归档流程上传）；上一版已发布归档为[beta.3](https://github.com/2334732104-oss/xuerou-miaomiao-workshop/releases/tag/maidtweaks-v1.0.3-beta.3)。
+- 附件：`maidtweaks-1.0.3-beta.4.jar`，244,305字节，SHA-256 `71965BD4B9C7F9A4D35E4BF22B21E4CD5F1FECA8C3CB94AE8E8D4AD29DCF6A26`。
 - 环境：Minecraft 1.21.1 / NeoForge 21.1.x / Java21 / Touhou Little Maid [1.5.4,1.6)。客户端服务端行为分工与历史模组兼容见[KNOWN_ISSUES](KNOWN_ISSUES.md)。
 - 当前版说明：[RELEASE_NOTES.md](RELEASE_NOTES.md)；版本记录：[CHANGELOG.md](CHANGELOG.md)。
 
@@ -22,6 +22,7 @@
 
 ### 工作、睡眠、跟随与安全
 
+- **回床自动开玩家可开的门（beta.4）**：去床途中临时打开附近未供能栅栏门、玩家可徒手开的门（木/铜等由`canOpenByHand()`判断），睡下或离开/取消后恢复关上；铁门/仅红石门不越权。详见[beta.4说明](docs/RELEASE-NOTES-v1.0.3-beta.4.md)。
 - 按班次弹性睡眠：白班DAY从世界时间13000允许小睡，夜班NIGHT在0–8000，ALL不主动自然睡；同班32格内看到同伴去睡也有同步/宽限，日出/恢复窗口会醒。
 - **不跟随家园工作锚修复**：仅idle家园女仆可自动绑床且限局部8格；非idle未配置的工作女仆以当前位置初始化Work/Idle，不再被远处床覆盖工作点。局部床归属/占用/其他女仆竞争分离处理，测试不得再污染真实女仆SleepPos。
 - **仅idle自研游荡**步行速度默认0.36（旧0.40降10%），可配置0.1–0.6；不改跟随速度、玩家速度或其它移动。
