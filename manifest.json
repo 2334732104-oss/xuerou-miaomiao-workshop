@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "mishanguc-connector-compat",
   "displayName": "迷上城建 × Sinytra Connector 跨加载器兼容方案",
-  "status": "measured-compatible-beta-manual-review-pending",
+  "status": "archived-historical-compatibility-validation-not-recommended-for-new-deployments",
   "testedAt": "2026-12-20",
   "minecraft": {
     "version": "1.21.1",

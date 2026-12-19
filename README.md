@@ -2,7 +2,7 @@
 
 **MishangUC Connector Compatibility · NeoForge 1.21.1**
 
-> ⚠️ **配套实测可用（Beta）**：官方 MishangUC 1.6.6 Fabric 包已经在一套真实的 326 模组 NeoForge 1.21.1 整合包中完成自动验收，覆盖全量登记、代表性运行交互、工具/方块实体和保存重载。**人工玩法终审仍待作者完成**；本分支不是通用跨加载器保证，不是 Stable 发布，也不包含或重新分发任何第三方 jar。
+> 🧊 **已归档的历史兼容层原型 · 不再维护、不再推荐部署。** 本仓库现转入**原生 NeoForge 移植**路线，不再继续开发或依赖 Sinytra Connector/Forgified Fabric API 兼容层。这里保留的是此前官方 MishangUC 1.6.6 经 Connector 在真实 326 模组 NeoForge 1.21.1 整包中完成全量登记、代表性交互与保存重载自动验收的**历史记录、指纹清单和只读校验工具**；不是 Stable，人工终审未完成，也不含或再分发第三方 jar。已有部署可作技术参考，新项目请优先选择上游原生 NeoForge 版本或本仓库的原生移植。
 
 ## 这个分支解决什么
 
