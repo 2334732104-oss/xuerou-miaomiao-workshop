@@ -18,3 +18,7 @@ R56重复回归发现未加载召回后出现额外同tag女仆。R58带日志�
 ## 残余与发布状态
 
 修复解决了本轮可复现的远端持久副本复活；仍有独立观察：R56污染期间Agent列表漏列vanilla已计数的tagged实体，候选通过阶段的查询正常但未据此断言该问题永久修复；跨维度旧副本复活专测、损坏/离线区块恢复、多人并发召回仍未做。Stable仍HOLD；候选为修复构建，发布前需继续门禁回归。此前R55就绪报告中的旧MaidTweaks hash57FE…已被本候选F18…取代，其余三产物hash不变；原57FE备份可回滚。
+
+## Round64 追加：跨维度旧位置重载复核
+
+R62强化回归正常重启后（08:05 ready，overworld tagged0/total3），在候选F18…上对跨维召回测试曾使用的下界坐标做独立重载：`execute in minecraft:the_nether run forceload add 100 100`成功，等待后 `execute in minecraft:the_nether if entity @e[type=touhou_little_maid:maid,tag=mt_agent_reg]` 返回 **result=0**；该维度全体EntityMaid计数4(含不带测试tag的自然/敌对实体，未把它们当测试副本)。随后 `forceload remove 100 100`成功，主世界全体仍result3。故跨维召回后旧下界位置强制重载未复活测试副本；仍未模拟损坏区块/多人并发。
