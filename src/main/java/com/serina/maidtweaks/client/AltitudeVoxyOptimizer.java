@@ -50,8 +50,7 @@ public final class AltitudeVoxyOptimizer {
         double y = mc.player.getY();
         boolean active = cfg.enabled && airborne;
 
-        boolean pauseBackground = cfg.enabled && cfg.pauseBackgroundWorkAtCloudBase
-                && !cfg.preserveFlightChunkLoading && active && y >= cfg.cloudBaseY;
+        boolean pauseBackground = cfg.enabled && cfg.pauseBackgroundWorkAtCloudBase && active && y >= cfg.cloudBaseY;
         BackgroundWorkPauser.setPaused(pauseBackground);
 
         float targetSub = baseSubDivision;
@@ -89,13 +88,7 @@ public final class AltitudeVoxyOptimizer {
                 targetSub = AltitudeOptimizerConfig.lerpFloat(mildSub, maxSub, t);
             }
 
-            if (active && y > cfg.startAltitudeY && cfg.preserveFlightChunkLoading) {
-            // Keep a far, coarse horizon: boost Voxy section distance instead of cutting it to 1-3,
-            // while the subdivision interpolation above still coarsens silhouette/LOD precision.
-            targetSection = Math.max(baseSectionDistance, cfg.flightVoxySectionRenderDistance);
-        }
-
-        if (Float.isNaN(appliedSubDivision) || Math.abs(targetSub - appliedSubDivision) >= 0.5f) {
+            if (Float.isNaN(appliedSubDivision) || Math.abs(targetSub - appliedSubDivision) >= 0.5f) {
                 subDivisionField.setFloat(voxyConfig, targetSub);
                 appliedSubDivision = targetSub;
                 changed = true;
