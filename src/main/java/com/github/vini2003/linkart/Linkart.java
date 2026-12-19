@@ -3,6 +3,7 @@ package com.github.vini2003.linkart;
 import com.github.vini2003.linkart.api.LinkableMinecart;
 import com.github.vini2003.linkart.utility.CartOperation;
 import com.github.vini2003.linkart.utility.CartUtils;
+import com.github.vini2003.linkart.utility.TrainControl;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import org.slf4j.Logger;
 
 import java.util.HashMap;
@@ -36,7 +38,14 @@ public class Linkart {
 
     public Linkart(IEventBus modEventBus) {
         NeoForge.EVENT_BUS.addListener(Linkart::onEntityInteract);
+        NeoForge.EVENT_BUS.addListener(Linkart::onLevelTick);
         LOGGER.info("Linkart native NeoForge port initialized");
+    }
+
+    private static void onLevelTick(LevelTickEvent.Post event) {
+        if (event.getLevel() instanceof ServerLevel serverLevel) {
+            TrainControl.onLevelTick(serverLevel);
+        }
     }
 
     private static LinkableMinecart linkable(AbstractMinecart cart) {

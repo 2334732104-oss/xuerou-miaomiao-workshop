@@ -1,9 +1,11 @@
 package com.github.vini2003.linkart.mixin;
 
 import com.github.vini2003.linkart.api.LinkableMinecart;
+import com.github.vini2003.linkart.api.LinkartEmuControlled;
 import com.github.vini2003.linkart.utility.CartUtils;
 import com.github.vini2003.linkart.utility.CollisionUtils;
 import com.github.vini2003.linkart.utility.LinkartConfig;
+import com.github.vini2003.linkart.utility.TrainControl;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.nbt.CompoundTag;
@@ -23,6 +25,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.UUID;
@@ -32,7 +35,7 @@ import java.util.UUID;
  * Adds persistent chain relationships and the towing constraint.
  */
 @Mixin(AbstractMinecart.class)
-public abstract class AbstractMinecartMixin extends Entity implements LinkableMinecart {
+public abstract class AbstractMinecartMixin extends Entity implements LinkableMinecart, LinkartEmuControlled {
     @Unique private static final double LINKART_SAFE_SPEEDUP_THRESHOLD = 0.4D;
     @Unique private static final double LINKART_SMOOTH_SPEEDUP_AMOUNT = 0.2D;
     @Unique private static final double LINKART_SAFE_SPEEDUP_DIFFERENCE = 0.02D;
@@ -43,6 +46,7 @@ public abstract class AbstractMinecartMixin extends Entity implements LinkableMi
     @Unique private @Nullable UUID linkart$followingUUID;
     @Unique private @Nullable UUID linkart$followerUUID;
     @Unique private ItemStack linkart$itemStack = ItemStack.EMPTY;
+    @Unique private double linkartemu$targetSpeed = 0.0D;
 
     protected AbstractMinecartMixin(EntityType<?> type, Level level) {
         super(type, level);
@@ -73,6 +77,10 @@ public abstract class AbstractMinecartMixin extends Entity implements LinkableMi
             target = "Lnet/minecraft/world/entity/vehicle/AbstractMinecart;move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V",
             ordinal = 0))
     private Vec3 linkart$modifiedMovement(Vec3 movement) {
+        if (TrainControl.isManagedTrain((AbstractMinecart) (Object) this)) {
+            this.linkart$lastMovementLength = movement.length();
+            return movement;
+        }
         if (this.linkart$lastMovementLength < movement.length()) {
             double targetMovementLength = movement.length();
             if (targetMovementLength != 0.0D) {
@@ -85,6 +93,9 @@ public abstract class AbstractMinecartMixin extends Entity implements LinkableMi
 
     @WrapOperation(method = "moveMinecartOnRail", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(DDD)D"))
     private double linkart$skipVelocityClamping(double value, double min, double max, Operation<Double> original) {
+        AbstractMinecart self = (AbstractMinecart) (Object) this;
+        double emuLimit = TrainControl.emuSpeedLimit(self);
+        if (emuLimit > 0.0D) return Mth.clamp(value, -emuLimit, emuLimit);
         if (linkart$getFollowing() != null) {
             AbstractMinecart following = linkart$getFollowing();
             while (((LinkableMinecart) (Object) following).linkart$getFollowing() != null) {
@@ -94,6 +105,17 @@ public abstract class AbstractMinecartMixin extends Entity implements LinkableMi
             return Mth.clamp(value, -parentMaxSpeed, parentMaxSpeed);
         }
         return original.call(value, min, max);
+    }
+
+    /**
+     * Vanilla multiplies a ridden cart's rail displacement by 0.75. A native EMU must behave the same whichever
+     * coupled seat the driver chooses, so managed consists always use the normal 1.0 displacement factor.
+     */
+    @Redirect(method = "moveMinecartOnRail", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/vehicle/AbstractMinecart;isVehicle()Z"))
+    private boolean linkartemu$uniformMovedSpeed(AbstractMinecart cart) {
+        if (TrainControl.isManagedTrain(cart)) return false;
+        return cart.isVehicle();
     }
 
     @Inject(method = "tick", at = @At("HEAD"))
@@ -144,6 +166,9 @@ public abstract class AbstractMinecartMixin extends Entity implements LinkableMi
         if (!item.isEmpty()) {
             compoundTag.put("LK-ItemStack", item.save(this.level().registryAccess()));
         }
+        if (linkartemu$targetSpeed > 0.0D) {
+            compoundTag.putDouble("LK-EmuTargetSpeed", linkartemu$targetSpeed);
+        }
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("RETURN"))
@@ -153,6 +178,10 @@ public abstract class AbstractMinecartMixin extends Entity implements LinkableMi
         if (compoundTag.contains("LK-ItemStack", Tag.TAG_COMPOUND)) {
             linkart$setLinkItem(ItemStack.parse(this.level().registryAccess(), compoundTag.getCompound("LK-ItemStack"))
                     .orElse(ItemStack.EMPTY));
+        }
+        if (compoundTag.contains("LK-EmuTargetSpeed", Tag.TAG_DOUBLE)) {
+            linkartemu$setTargetSpeed(Math.max(0.0D, Math.min(TrainControl.MAX_TARGET_SPEED,
+                    compoundTag.getDouble("LK-EmuTargetSpeed"))));
         }
     }
 
@@ -194,5 +223,15 @@ public abstract class AbstractMinecartMixin extends Entity implements LinkableMi
     @Override
     public void linkart$setLinkItem(ItemStack linkItem) {
         this.linkart$itemStack = linkItem == null ? ItemStack.EMPTY : linkItem;
+    }
+
+    @Override
+    public double linkartemu$getTargetSpeed() {
+        return this.linkartemu$targetSpeed;
+    }
+
+    @Override
+    public void linkartemu$setTargetSpeed(double targetSpeed) {
+        this.linkartemu$targetSpeed = targetSpeed;
     }
 }
