@@ -33,3 +33,10 @@
 - 需覆盖已配置/未配置锚、床近/远/无床、主人近/远/移动、DAY/ALL/NIGHT/REST、睡眠唤醒返回、守卫打断恢复、区块重载、工具材料缺少/耗尽、多女仆竞争、跨附属重载等组合。
 - 新功能家园守卫×文礼Civilis文明区边界、限深驱离/弹性部署/返岗尚未实现；本报告不宣称。
 - 原完整53项回归、性能长时/多人/视觉等未在本新候选上全量重签，Stable继续HOLD。
+
+## 追加（R86–R102）：换班睡眠与测试污染纠正
+
+- R86 新临时不跟随 DAY farm home=true 在午夜18000立即sleeping=true，实际goes to sleep在临时床；只证明全新临时贴床场景。
+- R94/R97先工作后夜间出现rest不睡，当时误疑路径/资格故障；诊断日志显示临时女仆loose候选仅远处(228,79,309)。离线历史账本追溯到根因：真实follow-mode c3b1在前序临时床测试中SleepPos被写成临时床(244,121,305)，后续新女仆因床占用/归属被跳过。R94/R97不作为已确认普通单宅产品缺陷，仅保留为交叉污染夹具失败证据；需要测试床隔离、莫再写真实女仆SleepPos。
+- R100用vanilla data merge恢复c3b1历史原值 Work/Idle(228,79,308), Sleep(228,79,309),Configured1；移除诊断源码/恢复非诊断C952候选，清污染archive/测试备份/index；重启仅三真实。早晨5602三真实均sleeping=false、idle、Health40/104/40。
+- R101干净条件重跑同临时女仆ad95a6c0…：早晨先工作约22s taskfarm/work/home true；time18000后约4s activity=rest、sleeping=true、日志goes to sleep at(244,121,305)；time5291早晨4s后sleeping=false、taskfarm/work/home true。离线存档实际wheat12/seeds22，任务保持。测试污染已归档/清账/移备份/重置索引并单main重启。只签孤立床场景工作→睡→醒回岗通过；多女仆抢同床/无床/床远/跨重载持续睡仍未全验，Stable HOLD。
