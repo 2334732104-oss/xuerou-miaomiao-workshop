@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import re
 from pathlib import Path
 import struct
 import sys
@@ -108,6 +109,16 @@ class Regression:
                     return line
         raise TimeoutError("no termbridge cmd result for " + command)
 
+    def vanilla_tag_count(self):
+        """Authoritative server selector count; Agent list is not the oracle."""
+        r = self.cmd(f'execute if entity @e[type=touhou_little_maid:maid,tag={self.tag}]')
+        if "ok=false result=0" in r:
+            return 0
+        m = re.search(r"result=(\d+)", r)
+        if not m:
+            raise AssertionError("cannot parse vanilla selector count: " + r)
+        return int(m.group(1))
+
     def save(self):
         r = self.agent({"action": "save"})
         assert r["ok"] and r["data"]["saved"], r
@@ -160,6 +171,7 @@ class Regression:
         time.sleep(1.5)
         found = self.state(radius=8, type="touhou_little_maid:maid", tag=self.tag)["entities"]
         self.check(len(found) == 1, "generated exactly one tagged disposable maid", report)
+        self.check(self.vanilla_tag_count() == 1, "vanilla selector confirms exactly one disposable before recall", report)
         ent = found[0]
         mid = ent["uuid"]
         self.check(ent.get("owner") == owner and ent["mainHand"].get("item") == "minecraft:diamond_sword" and ent["health"] == 20.0, "tamed owned default maid with marker gear", report)
@@ -179,6 +191,7 @@ class Regression:
         time.sleep(0.8)
         found = self.state(radius=8, type="touhou_little_maid:maid", tag=self.tag)["entities"]
         self.check(len(found) == 1 and found[0]["uuid"] == mid and abs(found[0]["x"] - 248.5) < 4 and found[0]["health"] == 20.0, "loaded recall kept same UUID, health and came near owner", report)
+        self.check(self.vanilla_tag_count() == 1, "loaded recall vanilla count stays one (no extra stored copy)", report)
         self.save(); rec = self.archive_records()[mid]
         self.check(rec["State"] == 0 and rec["Gen"] == 2, "loaded recall advanced Gen1→2", report)
         # Unloaded recall.
@@ -191,6 +204,13 @@ class Regression:
         time.sleep(0.8)
         found = self.state(radius=8, type="touhou_little_maid:maid", tag=self.tag)["entities"]
         self.check(len(found) == 1 and found[0]["uuid"] == mid, "unloaded recall recreated same UUID near owner", report)
+        self.check(self.vanilla_tag_count() == 1, "unloaded recall vanilla count stays one (no extra stored copy)", report)
+        # Force a fresh server-side load of the old remote chunk while still
+        # alive. A copy left in that saved chunk would reuse the same tag.
+        self.cmd('forceload add 4200 4200')
+        time.sleep(3)
+        self.check(self.vanilla_tag_count() == 1, "reloading old remote chunk does not resurrect a duplicate tagged maid", report)
+        self.cmd('forceload remove 4200 4200')
         self.save(); rec = self.archive_records()[mid]
         self.check(rec["Gen"] == 3 and ustr(rec["Snapshot"].get("UUID")) == mid, "unloaded recall advanced to Gen3 with same identity", report)
         # Cross-dimension recall.
@@ -201,6 +221,7 @@ class Regression:
         time.sleep(0.8)
         found = self.state(radius=8, type="touhou_little_maid:maid", tag=self.tag)["entities"]
         self.check(len(found) == 1 and found[0]["uuid"] == mid, "cross-dim recall returned same UUID to overworld owner", report)
+        self.check(self.vanilla_tag_count() == 1, "cross-dim recall vanilla count stays one", report)
         self.save(); rec = self.archive_records()[mid]
         self.check(rec["Gen"] == 4, "cross-dim recall advanced to Gen4", report)
         # Death snapshot.
