@@ -1,0 +1,13 @@
+.gradle/
+build/
+run/
+logs/
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+libs/
+
+gh_auth.log
+push_attempt.log
